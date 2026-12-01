@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=124">
+<link rel="stylesheet" href="style.css?v=125">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -95,6 +95,7 @@
     <button id="one" class="btn btn-ghost draw-btn"><span class="d-main">1回引く</span><span class="d-sub">FREE</span></button>
     <button id="ten" class="btn btn-main draw-btn"><span class="d-main">10連で出会う</span><span class="d-sub">FREE · 10枚</span></button>
   </div>
+  <button class="nom-btn" id="nom-open" type="button"><span class="nom-seal" aria-hidden="true">指名</span><span class="nom-t"><b>推しの指名パック</b><small>出会った推しを1枚確定 ・ 10,000pt ・ 1日1回</small></span><span class="nom-go" aria-hidden="true">›</span></button>
   <div class="pickup" id="pickup"></div>
   <div class="tiers-mini"><div class="tm-head"><span>レア度ごとの出会い</span><button id="rates-open" class="text-btn">提供割合</button></div><div id="tiers" class="tiers"></div><p class="tm-note">※レアリティはX（旧Twitter）のフォロワー数をもとにしています</p></div>
   <p class="draw-note">課金なし ／ 1回引くは無料・10連は毎日1回無料（2回目から30pt）<br>1枚1pt・ダブり2pt・SSR+3pt・UR+10pt</p>
@@ -268,9 +269,10 @@
 
 <script src="perf.js?v=1"></script>
 <script src="roster.js?v=43"></script>
-<script src="app.js?v=112"></script>
+<script src="app.js?v=113"></script>
 <script src="bgm.js?v=6"></script>
 <script src="atr.js?v=1"></script>
+<script src="nominate.js?v=1"></script>
 <script src="request.js?v=2"></script>
 </body>
 </html>
