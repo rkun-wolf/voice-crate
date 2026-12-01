@@ -4,7 +4,7 @@
 const REQUEST_FORM={
   action:'https://docs.google.com/forms/d/e/1FAIpQLScobJz6GvuT2qK0oQGkSeMrhNIV8uYrAnVRBtIFn0R28ys1UQ/formResponse',
   idEntry:'entry.1147328725',   // 推しのX ID
-  nameEntry:'entry.1383901381'  // 名前(任意)
+  nameEntry:'entry.1383901381'  // 名前(フォーム側で必須なので、空なら「未記入」を送る)
 };
 
 (function(){
@@ -83,7 +83,7 @@ const REQUEST_FORM={
     btn.disabled=true;btn.classList.add('busy');say('送信中…');
     const body=new URLSearchParams();
     body.append(REQUEST_FORM.idEntry,'@'+id.toLowerCase());
-    if(REQUEST_FORM.nameEntry&&name)body.append(REQUEST_FORM.nameEntry,name);
+    if(REQUEST_FORM.nameEntry)body.append(REQUEST_FORM.nameEntry,name||'未記入');
     try{
       await fetch(REQUEST_FORM.action,{method:'POST',mode:'no-cors',body});
       st.sent.push({id,name,at:Date.now()});st.n=(st.n||0)+1;st.day=today();save();
