@@ -2175,3 +2175,12 @@ html.lite .nom-btn::after{display:none}
 .nom-cell{min-width:0}
 .nom-cell .card{width:100%!important;margin:0!important}
 .nom-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nom-cell .card{min-width:0;max-width:100%}
+/* カード上部の札が縦に折り返さないように */
+.card-top{gap:4px;min-width:0}
+.card-top small{white-space:nowrap;flex-shrink:0}
+.card-top small.is-otaku{font-family:var(--jp,"Zen Kaku Gothic New",sans-serif);letter-spacing:.02em}
+.card-top .g-top{min-width:0;overflow:hidden}
+
+.card-top small.is-otaku .t-short{display:none;font-family:var(--en)}
+:is(.card.mini,#result-grid.ten .card,#grid .card) .card-top small.is-otaku .t-full{display:none}
+:is(.card.mini,#result-grid.ten .card,#grid .card) .card-top small.is-otaku .t-short{display:inline}
