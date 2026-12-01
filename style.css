@@ -2466,3 +2466,57 @@ html.idle .news-new{animation:none}
 .gfx.s3 .y-chord i{animation:yRing 1.6s cubic-bezier(.2,.7,.3,1) var(--d) 2}
 html.lite .x-harm .hl svg{animation:none}
 html.lite .x-harm .hl path.gw{display:none}
+
+/* ---- 絆 41枚〜100枚: 共鳴(50) 運命(60) 永遠(70) 守り星(80) 一心同体(90) 唯一無二(100) ---- */
+.bd-res{inset:0;border-radius:inherit}
+.bd-res b{position:absolute;inset:-3px;border-radius:inherit;border:1.5px solid #bfeaff;opacity:.55}
+.bd-res b+b{inset:-9px;border-color:#7fd3ea;opacity:.3}
+:is(.viewer-stage,#detail-body,#result-grid:not(.ten)) .bd-res b{animation:resWave 2.4s ease-out infinite}
+:is(.viewer-stage,#detail-body,#result-grid:not(.ten)) .bd-res b+b{animation-delay:1.2s}
+@keyframes resWave{0%{transform:scale(.97);opacity:.8}100%{transform:scale(1.07);opacity:0}}
+.bd-thread{left:-9px;bottom:-4px;width:30%;aspect-ratio:3/2;transform:scaleY(-1)}
+.bd-thread svg{width:100%;height:100%;overflow:visible}
+.bd-thread path{fill:none;stroke:#ff4d6d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bd-inf{right:-8px;top:-9px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:17px;font-weight:900;line-height:1;color:#fff;background:radial-gradient(circle at 35% 30%,#e6d9ff,#8a5ad0 60%,#3a1f70);box-shadow:0 0 0 1.5px #fff,0 0 14px #b897ffcc,0 3px 6px #0008}
+.card.mini .bd-inf{width:19px;height:19px;font-size:12px;right:-6px;top:-7px}
+.bd-orbit{inset:-10px;border-radius:50%}
+.bd-orbit b{position:absolute;left:50%;top:-2px;margin-left:-8px;width:16px;height:16px;display:grid;place-items:center;font-size:15px;line-height:1;color:#ffd84a;text-shadow:0 0 8px #ffd84a,0 0 2px #fff}
+.card.mini .bd-orbit{display:none}
+:is(.viewer-stage,#detail-body,#result-grid:not(.ten)) .bd-orbit{animation:orbitSpin 7s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.bd-twin{right:28px;bottom:9px;font-size:15px;line-height:1;color:#ff9fd8;text-shadow:0 0 8px #ff9fd8}
+.bd-twin b{position:absolute;left:8px;top:-3px;color:#fff;text-shadow:0 0 8px #fff}
+.card.mini .bd-twin{font-size:11px;right:20px;bottom:6px}
+.card.mini .bd-twin b{left:6px}
+:is(.viewer-stage,#detail-body,#result-grid:not(.ten)) .bd-twin{animation:heartBeat 1.6s ease-in-out .8s infinite}
+.bge-16 .bd-hall{display:none}
+.bd-one{left:50%;bottom:-11px;translate:-50% 0;padding:3px 11px 2px;border-radius:6px;white-space:nowrap;font-family:Unbounded,var(--jp,sans-serif);font-size:9px;font-weight:900;letter-spacing:.16em;color:#fff;background:linear-gradient(90deg,#ff4d6d,#ffd84a,#6fe3b4,#7fd3ea,#b897ff,#ff9fd8);box-shadow:0 0 0 1.5px #fff,0 4px 12px #0008,0 0 16px #ffffffaa}
+.card.mini .bd-one{font-size:6.5px;padding:2px 6px 1px;bottom:-8px}
+.card.bond-3.bge-16{background:linear-gradient(165deg,#1b1626,#09070d 70%) padding-box,conic-gradient(from 200deg,#ff4d6d,#ffd84a,#6fe3b4,#7fd3ea,#b897ff,#ff9fd8,#ff4d6d) border-box;border-width:3px;box-shadow:0 0 0 2px #fff,0 0 0 4px #0b0810,0 0 36px #fffa,0 0 70px -6px #ff9fd8,0 0 110px -20px #7fd3ea!important}
+html.lite :is(.viewer-stage,#detail-body,#result-grid:not(.ten)) :is(.bd-res b,.bd-orbit,.bd-twin){animation:none}
+@media (prefers-reduced-motion:reduce){.bd-res b,.bd-orbit,.bd-twin{animation:none!important}}
+.pips i.gem.g11{background:linear-gradient(180deg,#e8fbff,#7fd3ea);box-shadow:0 0 10px #7fd3ea}
+.pips i.gem.g12{color:#fff;background:linear-gradient(180deg,#ff8a9e,#d61e45);box-shadow:0 0 10px #ff4d6d}
+.pips i.gem.g13{color:#fff;background:linear-gradient(180deg,#cdb3ff,#6a3fd0);box-shadow:0 0 10px #b897ff}
+.pips i.gem.g14{background:linear-gradient(180deg,#fff3c4,#ffd84a);box-shadow:0 0 12px #ffd84a}
+.pips i.gem.g15{background:linear-gradient(90deg,#ff9fd8,#fff,#ff9fd8);box-shadow:0 0 12px #ff9fd8}
+.pips i.gem.g16{color:#fff;background:linear-gradient(90deg,#ff4d6d,#ffd84a,#6fe3b4,#7fd3ea,#b897ff);box-shadow:0 0 0 1px #fff,0 0 14px #fff}
+.bondpop.bl-11{border-color:#bfeaff;background:linear-gradient(160deg,#0f2a36f2,#08141cf2);box-shadow:0 0 0 4px #7fd3ea44,0 20px 60px #000c,0 0 70px #7fd3eaaa}
+.bondpop.bl-12{border-color:#ff4d6d;background:linear-gradient(160deg,#3a0f1af2,#1a060cf2);box-shadow:0 0 0 4px #ff4d6d44,0 20px 60px #000c,0 0 70px #ff4d6daa}
+.bondpop.bl-13{border-color:#cdb3ff;background:linear-gradient(160deg,#241640f2,#100a20f2);box-shadow:0 0 0 4px #b897ff44,0 20px 60px #000c,0 0 70px #b897ffaa}
+.bondpop.bl-14{border-color:#ffd84a;background:linear-gradient(160deg,#101c40f2,#060a1cf2);box-shadow:0 0 0 4px #ffd84a44,0 20px 60px #000c,0 0 80px #ffd84aaa}
+.bondpop.bl-15{border-color:#fff;background:linear-gradient(160deg,#3a1630f2,#1c0a18f2);box-shadow:0 0 0 4px #ff9fd855,0 20px 60px #000c,0 0 80px #ff9fd8aa}
+.bondpop.bl-16{border:2.5px solid #fff;background:linear-gradient(160deg,#1b1626f8,#07050af8);box-shadow:0 0 0 4px #ff4d6d55,0 0 0 8px #7fd3ea33,0 20px 60px #000c,0 0 110px #ffffffcc}
+.bondpop:is(.bl-11,.bl-12,.bl-13,.bl-14,.bl-15) b{font-size:30px}
+.bondpop.bl-11 b{color:#e8fbff;text-shadow:0 0 16px #7fd3ea}
+.bondpop.bl-12 b{color:#ffd1d9;text-shadow:0 0 16px #ff4d6d}
+.bondpop.bl-13 b{color:#efe6ff;text-shadow:0 0 16px #b897ff}
+.bondpop.bl-14 b{color:#fff3c4;text-shadow:0 0 16px #ffd84a;font-size:26px}
+.bondpop.bl-15 b{color:#fff;text-shadow:0 0 16px #ff9fd8}
+.bondpop.bl-16 b{background:linear-gradient(90deg,#ff4d6d,#ffd84a,#6fe3b4,#7fd3ea,#b897ff,#ff9fd8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:32px}
+.bond-stamp.bl-11{color:#e8fbff;border-color:#bfeaff;box-shadow:0 0 0 2px #7fd3ea88,0 0 50px #7fd3eacc}
+.bond-stamp.bl-12{color:#ffd1d9;border-color:#ff4d6d;box-shadow:0 0 0 2px #ff4d6d88,0 0 50px #ff4d6dcc}
+.bond-stamp.bl-13{color:#efe6ff;border-color:#cdb3ff;box-shadow:0 0 0 2px #b897ff88,0 0 50px #b897ffcc}
+.bond-stamp.bl-14{color:#fff3c4;border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a88,0 0 60px #ffd84acc}
+.bond-stamp.bl-15{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #ff9fd8aa,0 0 60px #ff9fd8cc}
+.bond-stamp.bl-16{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #ff4d6daa,0 0 0 5px #7fd3ea66,0 0 90px #ffffffdd}
