@@ -1,7 +1,7 @@
 'use strict';
 /* VOICE CRATE v8 — 画面・演出・音を作り直した版。データ形式・保存キー・バックアップ互換は v7 と同じ。 */
 /* 収録データ(roster.js)を元の形に戻す */
-const BASE=ROSTER.map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined}));
+const BASE=ROSTER.map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined,avatarUrl:r.u||undefined}));
 const AVATARS=Object.fromEntries(ROSTER.filter(r=>Number.isInteger(r.a)).map(r=>[r.h.toLowerCase(),r.a]));
 const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=48',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=48';
 function hiUp(root){if(!root||window.__lite)return;root.querySelectorAll('.spr[data-a]').forEach(el=>{const i=+el.dataset.a,u=hiUrl(i);if(el.dataset.hi||i>=HI_N)return;el.dataset.hi='1';const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize='500% 500%';el.style.backgroundPosition=`${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`};im.src=u})}
@@ -602,10 +602,10 @@ function shareText(kind,list){if(EXTRA_KINDS.includes(kind)){const tg=[...SHARE_
   else{const nw=list.filter(a=>a._new).length;s=`VOICE CRATEで10連。\nNEW ${nw}枚、最高は【${t}】${b.name}さん。`}
   const tags=[...SHARE_TAGS];const nt=kind==='shelf'?'推しの棚':tagOf(kind==='group'?list[0].group:b.name);tags.push(nt&&!tags.includes(nt)?nt:'歌い手');
   return s+'\n'+tags.map(x=>'#'+x).join(' ')+'\n'+SHARE_URL}
-const loadImg=u=>new Promise((ok,ng)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ng;im.src=u});
+const loadImg=(u,xo)=>new Promise((ok,ng)=>{const im=new Image();if(xo)im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=ng;im.src=u});
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 async function drawIcon(c,a,x,y,s,r,hi){const i=AVATARS[key(a)];c.save();rr(c,x,y,s,s,r);c.clip();c.fillStyle='#16121c';c.fillRect(x,y,s,s);
-  if(Number.isInteger(i)){const k=i%25;let done=false;if(hi&&i<HI_N){try{const im=await loadImg(hiUrl(i));c.drawImage(im,(k%5)*400,Math.floor(k/5)*400,400,400,x,y,s,s);done=true}catch(e){}}if(!done){for(let t=0;t<2&&!done;t++){try{const im=await loadImg(atlasUrl(i)+(t?'&r='+Date.now():''));c.drawImage(im,(k%5)*192,Math.floor(k/5)*192,192,192,x,y,s,s);done=true}catch(e){}}}}c.restore()}
+  if(Number.isInteger(i)){const k=i%25;let done=false;if(hi&&i<HI_N){try{const im=await loadImg(hiUrl(i));c.drawImage(im,(k%5)*400,Math.floor(k/5)*400,400,400,x,y,s,s);done=true}catch(e){}}if(!done){for(let t=0;t<2&&!done;t++){try{const im=await loadImg(atlasUrl(i)+(t?'&r='+Date.now():''));c.drawImage(im,(k%5)*192,Math.floor(k/5)*192,192,192,x,y,s,s);done=true}catch(e){}}}}else if(a.avatarUrl){try{const im=await loadImg(a.avatarUrl,1);c.drawImage(im,x,y,s,s)}catch(e){}}c.restore()}
 function fitText(c,t,max,size,font){let z=size;const min=Math.max(14,Math.round(size*.62));do{c.font=font.replace('$',z);z-=2}while(c.measureText(t).width>max&&z>=min);let s=String(t);if(c.measureText(s).width>max){while(s.length>1&&c.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}return s}
 async function makeShareImage(kind,list){const cv=await makeShareImage0(kind,list);try{drawLvBadge(cv,kind)}catch(e){}return cv}
 async function makeShareImage0(kind,list){if(kind==='shelf')return makeShelfImage(list);if(EXTRA_KINDS.includes(kind))return makeExtraImage(kind,list);const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
