@@ -1,5 +1,11 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-01b',date:'2026.12.01',title:'リクエスト分を追加',
+   feats:[
+    ['リクエストの推しを追加','追加リクエストで届いた推しを収録しました'],
+    ['アップデート情報の改良','まだ出会っていない人のアイコンは「?」で隠すようにしました']
+   ],
+   adds:["hachimaru_bee", "azxslv", "amtk_tns", "SiMcas1127", "laiN_zr9", "amasesaku", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "9ria_00", "_mlcks", "qyth_mogumogu", "Rinkassu", "lucky_proinkya", "iani7i", "lied_lied2525", "iori_shinomiya", "bigmaumau", "_mugichaoisii", "utautaumira", "x_xnu4_", "ramune_utaite", "yukuefumei404", "shiki_49", "rukawagod", "Ka_na_u_dayo"]},
   {id:'2026-12-01',date:'2026.12.01',title:'大型アップデート',
    feats:[
     ['推しの追加リクエスト','ガチャ画面の下から、まだいない推しをX IDで送れるようになりました'],
@@ -30,7 +36,7 @@ const NEWS=[
     const people=n.adds.map(find).filter(Boolean);
     const own=people.filter(a=>{try{return owns(key(a))}catch(_){return 0}}).length;
     let m;const chips=people.map(a=>{const t=tier(a.followers),k=key(a),o=owns(k);
-      return `<button class="nw-p${o?' own':''}" data-k="${e(k)}" style="--t:${t.color}"><span class="nw-av">${avatarHtml(a)}</span><b class="rk">${e(t.id)}</b><span class="nw-n">${e(((m=a.name.replace(/[@＠].*$/,'').trim()).length>=2?m:a.name))}</span>${o?'<i class="nw-ok">出会った</i>':''}</button>`}).join('');
+      return `<button class="nw-p${o?' own':''}" data-k="${e(k)}" style="--t:${t.color}"><span class="nw-av">${o?avatarHtml(a):'<i class="nw-q" aria-label="まだ出会っていない歌い手">?</i>'}</span><b class="rk">${e(t.id)}</b><span class="nw-n">${e(((m=a.name.replace(/[@＠].*$/,'').trim()).length>=2?m:a.name))}</span>${o?'<i class="nw-ok">出会った</i>':''}</button>`}).join('');
     return `<details class="nw-e"${open?' open':''}><summary><span class="nw-d">${e(n.date)}</span><b>${e(n.title)}</b><span class="nw-s">新機能${n.feats.length} ・ 追加${people.length}名</span></summary>
       ${n.feats.length?`<h3 class="nw-h">新しい機能</h3><ol class="nw-f">${n.feats.map(([t,d])=>`<li><b>${e(t)}</b><span>${e(d)}</span></li>`).join('')}</ol>`:''}
       ${people.length?`<h3 class="nw-h">新しく入った歌い手 <small>${people.length}名(うち出会った ${own}名)</small></h3><div class="nw-g">${chips}</div><p class="nw-note">タップでカードを確認できます</p>`:''}
