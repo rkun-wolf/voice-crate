@@ -2,10 +2,10 @@
 const NEWS=[
   {id:'2026-12-01b',date:'2026.12.01',title:'リクエスト分を追加',
    feats:[
-    ['リクエストの推しを追加','追加リクエストで届いた推しのうち、歌ってみた・カバー・歌っている動画を確認できた人を収録しました'],
+    ['リクエストの推しを追加','追加リクエストで届いた推しのうち、歌ってみた・カバー動画を投稿していて、今も活動している人を収録しました'],
     ['アップデート情報の改良','まだ出会っていない人のアイコンは「?」で隠すようにしました']
    ],
-   adds:["hachimaru_bee", "amtk_tns", "SiMcas1127", "laiN_zr9", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "9ria_00", "qyth_mogumogu", "Rinkassu", "lied_lied2525", "iori_shinomiya", "bigmaumau", "_mugichaoisii", "utautaumira", "x_xnu4_", "ramune_utaite", "yukuefumei404", "shiki_49", "Ka_na_u_dayo", "azxslv", "_mlcks", "amasesaku", "iani7i", "rukawagod"]},
+   adds:["hachimaru_bee", "amtk_tns", "SiMcas1127", "laiN_zr9", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "qyth_mogumogu", "Rinkassu", "lied_lied2525", "iori_shinomiya", "_mugichaoisii", "utautaumira", "x_xnu4_", "yukuefumei404", "shiki_49", "Ka_na_u_dayo", "azxslv", "iani7i", "rukawagod"]},
   {id:'2026-12-01',date:'2026.12.01',title:'大型アップデート',
    feats:[
     ['推しの追加リクエスト','ガチャ画面の下から、まだいない推しをX IDで送れるようになりました'],
