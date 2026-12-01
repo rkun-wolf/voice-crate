@@ -21,6 +21,7 @@
   };
   const SONG_OF={gacha:'home',collection:'zukan',shelf:'shelf',profile:'home'};
   const SHOP_DIALOGS=['ptinfo','shopview'];
+  const KEEP_DIALOGS=['nom','news']; // 開いていても今のページの曲をそのまま流す
   let ac=null,out=null,verb=null,NB=null,timer=0,step=0,nextT=0,playing=false,cur='home',switching=0;
   const S16=()=>60/SONGS[cur].bpm/4;
   function init(){
@@ -96,7 +97,7 @@
   function start(song){if(!init())return;if(ac.state!=='running')ac.resume();if(song&&song!==cur){cur=song;step=0}if(playing)return;playing=true;nextT=ac.currentTime+.08;
     fadeTo(.7,1.2);clearInterval(timer);timer=setInterval(tick,60);tick()}
   function stop(){if(!ac||!playing)return;playing=false;clearInterval(timer);fadeTo(0,.5);setTimeout(()=>{try{if(!playing)ac.suspend()}catch(e){}},900)}
-  function want(){try{if(!state.sound||document.hidden||document.getElementById('intro'))return null;const od=[...document.querySelectorAll('dialog[open]')].map(d=>d.id);if(od.length)return od.every(id=>SHOP_DIALOGS.includes(id))?'shop':null;return SONG_OF[document.body.dataset.page]||null}catch(e){return null}}
+  function want(){try{if(!state.sound||document.hidden||document.getElementById('intro'))return null;const od=[...document.querySelectorAll('dialog[open]')].map(d=>d.id).filter(id=>!KEEP_DIALOGS.includes(id));if(od.length)return od.every(id=>SHOP_DIALOGS.includes(id))?'shop':null;return SONG_OF[document.body.dataset.page]||null}catch(e){return null}}
   function check(){if(switching)return;const w=want();
     if(w&&playing&&w!==cur){switching=1;stop();setTimeout(()=>{switching=0;const w2=want();if(w2)start(w2)},650);return}
     if(w&&!playing)start(w);else if(!w&&playing)stop()}
