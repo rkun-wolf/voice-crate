@@ -183,7 +183,7 @@ const OTAKU_N=3,TO_N=5;
 const isOtaku=k=>!!(state.otaku&&state.otaku.includes(k));
 /* 絆: 1枚で出会い / 3枚以上で図鑑から「オタクになる」を選ぶとオタク / オタクで5枚以上は古参 */
 /* 古参の上: 常連(7) 最前(10) 認知(15) 生涯推し(20) 殿堂(25) 伝説(30) 神推し(40)。全10段階。到達するとポイント */
-const BONDS=[{n:0,jp:'',en:''},{n:1,jp:'出会い',en:'VOICE CARD'},{n:3,jp:'オタク',en:'OTAKU'},{n:5,jp:'古参',en:'KOSAN'},{n:7,jp:'常連',en:'REGULAR',pt:50},{n:10,jp:'最前',en:'FRONT ROW',pt:100},{n:15,jp:'認知',en:'NOTICED',pt:150},{n:20,jp:'生涯推し',en:'LIFETIME',pt:200},{n:25,jp:'殿堂',en:'HALL OF FAME',pt:300},{n:30,jp:'伝説',en:'LEGEND',pt:400},{n:40,jp:'神推し',en:'GOD OSHI',pt:1000}];
+const BONDS=[{n:0,jp:'',en:''},{n:1,jp:'出会い',en:'VOICE CARD'},{n:3,jp:'オタク',en:'OTAKU'},{n:5,jp:'古参',en:'KOSAN'},{n:7,jp:'常連',en:'REGULAR',pt:50},{n:10,jp:'最前',en:'FRONT ROW',pt:100},{n:15,jp:'認知',en:'NOTICED',pt:150},{n:20,jp:'生涯推し',en:'LIFETIME',pt:200},{n:25,jp:'殿堂',en:'HALL OF FAME',pt:300},{n:30,jp:'伝説のオタク',en:'LEGEND',pt:400},{n:40,jp:'神推し',en:'GOD OSHI',pt:1000}];
 const BOND_MAX=BONDS.length-1;
 const bondLvOf=(n,ot)=>{if(!n)return 0;if(!ot||n<OTAKU_N)return 1;let lv=2;for(let i=3;i<=BOND_MAX;i++)if(n>=BONDS[i].n)lv=i;return lv};
 const bond=(n,k)=>{const lv=bondLvOf(n,!!(n>=OTAKU_N&&k&&isOtaku(k)));return {lv,label:BONDS[lv].jp,en:BONDS[lv].en}};
