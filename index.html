@@ -1,14 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a12">
+<meta name="description" content="まだ知らない歌声が、あなたの推しになる。無料の歌い手カードガチャ。">
 <title>歌い手ガチャ | VOICE CRATE</title>
-<meta name="description" content="今日の一枚が、明日の推しに。収録1,311名の歌い手カードを無料で引けるガチャ。">
+<link rel="canonical" href="https://rkun-wolf.github.io/voice-crate/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VOICE CRATE">
 <meta property="og:title" content="歌い手ガチャ | VOICE CRATE">
-<meta property="og:description" content="今日の一枚が、明日の推しに。収録1,311名の歌い手カードを無料で引けるガチャ。">
+<meta property="og:description" content="まだ知らない歌声が、あなたの推しになる。収録1,311名の歌い手カードを無料で引けるガチャ。">
 <meta property="og:url" content="https://rkun-wolf.github.io/voice-crate/">
 <meta property="og:image" content="https://rkun-wolf.github.io/voice-crate/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,13 +18,244 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@rkun_wolf">
 <meta name="twitter:title" content="歌い手ガチャ | VOICE CRATE">
-<meta name="twitter:description" content="今日の一枚が、明日の推しに。収録1,311名の歌い手カードを無料で引けるガチャ。">
+<meta name="twitter:description" content="まだ知らない歌声が、あなたの推しになる。収録1,311名の歌い手カードを無料で引けるガチャ。">
 <meta name="twitter:image" content="https://rkun-wolf.github.io/voice-crate/ogp.jpg">
-<meta http-equiv="refresh" content="0;url=https://claude.ai/artifact/LzTe7kFHK5ZQjR9iJM5LBh">
-<style>html,body{margin:0;height:100%;background:#0b0812;color:#f3eee4;font-family:system-ui,sans-serif;display:grid;place-items:center;text-align:center}a{color:#e7d3a6}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="preload" as="image" href="art/voice-pack.webp">
+<link rel="stylesheet" href="style.css?v=118">
 </head>
 <body>
-<p>歌い手ガチャへ移動しています…<br><a href="https://claude.ai/artifact/LzTe7kFHK5ZQjR9iJM5LBh">移動しないときはこちら</a></p>
-<script>location.replace('https://claude.ai/artifact/LzTe7kFHK5ZQjR9iJM5LBh')</script>
+<div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
+  <div class="intro-in">
+    <span class="disc intro-disc" aria-hidden="true"></span>
+    <div class="intro-brand">VOICE CRATE</div>
+    <div class="intro-sub">歌い手ガチャ</div>
+    <p class="intro-lead"><span>参考データでプレイできる</span><span>非公式の試作です</span></p>
+    <ul class="intro-list">
+      <li><span>本人・所属団体・Xとは</span><span>関係ありません。</span></li>
+      <li><span>情報はXの</span><span>公開プロフィールを</span><span>もとにした</span><span>参考値です。</span><span>参照元は</span><span>カード詳細で</span><span>確認できます。</span></li>
+      <li><span>レア度は</span><span>フォロワー数を</span><span>もとにしたもので、</span><span>歌唱力の評価では</span><span>ありません。</span></li>
+      <li><span>アイコンは</span><span>本人がXで</span><span>公開している</span><span>画像そのままです。</span><span>AIに取り込んで</span><span>制作・生成した</span><span>ものではありません。</span></li>
+      <li><span>記録はこのブラウザだけに</span><span>保存されます。</span></li>
+    </ul>
+    <div class="intro-bar"><i></i></div><div class="intro-tap">タップしてはじめる</div>
+  </div>
+</div>
+<script>(function(){var el=document.getElementById('intro'),done=false,ready=false;setTimeout(function(){ready=true;el.classList.add('ready')},7000);function go(){if(done||!ready)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}el.addEventListener('click',go)})();</script>
+<div class="grain" aria-hidden="true"></div>
+<div class="house-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a href="#" class="brand" aria-label="VOICE CRATE ガチャへ">
+    <span class="disc" aria-hidden="true"></span>
+    <span class="brand-text">VOICE CRATE<small>歌い手ガチャ</small></span>
+  </a>
+  <div class="top-right">
+    <button class="streak pts pt-btn" id="pt-btn" aria-label="交換所を開く"><b id="points">0</b>pt<i class="pt-shop">交換所</i></button>
+    <span class="streak" id="streak" title="連続来場日数">来場 <b>1</b>日目</span>
+    <button id="sound" class="pill sound-btn" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">音 OFF</span></button>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" aria-label="ページ">
+  <button data-page="gacha" class="active">ガチャ</button>
+  <button data-page="collection">図鑑 <span id="navcount">0</span></button>
+  <button data-page="shelf">推しの棚 <span id="shelfcount">0</span></button>
+  <button data-page="profile">マイページ</button>
+  </nav>
+
+<!-- ガチャ -->
+<section id="gacha" class="page">
+  <div class="hero-copy">
+    <button class="olv" id="olv" type="button"><b class="olv-lv">Lv.<span id="olv-n">1</span></b><span class="olv-title" id="olv-title">推し不在</span><span class="olv-bar"><i id="olv-fill"></i></span><small id="olv-num">0 / 10</small></button>
+    <h1>次の推しは、<br><em>この一枚から。</em></h1>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="beam b1" aria-hidden="true"></div>
+    <div class="beam b2" aria-hidden="true"></div>
+    <div class="beam b3" aria-hidden="true"></div>
+    <div class="stage-floor" aria-hidden="true"></div>
+    <div class="ring" aria-hidden="true"></div>
+    <div class="float-cards" id="float-cards" aria-hidden="true"></div>
+    <button id="pack" class="pack" aria-label="1回引く">
+      <span class="pack-shadow" aria-hidden="true"></span>
+      <img class="pack-art" src="art/voice-pack.webp" alt="音符が輝く銀色のガチャパック" fetchpriority="high" width="600" height="900">
+      <span class="pack-shine" aria-hidden="true"></span>
+      <strong class="pack-label"><small>VOICE CRATE</small><span>歌い手ガチャ</span></strong>
+    </button>
+    <p class="tap-hint">パックをタップで1回</p>
+  </div>
+
+  <div class="draw">
+    <button id="one" class="btn btn-ghost draw-btn"><span class="d-main">1回引く</span><span class="d-sub">FREE</span></button>
+    <button id="ten" class="btn btn-main draw-btn"><span class="d-main">10連で出会う</span><span class="d-sub">FREE · 10枚</span></button>
+  </div>
+  <div class="pickup" id="pickup"></div>
+  <div class="tiers-mini"><div class="tm-head"><span>レア度ごとの出会い</span><button id="rates-open" class="text-btn">提供割合</button></div><div id="tiers" class="tiers"></div><p class="tm-note">※レアリティはX（旧Twitter）のフォロワー数をもとにしています</p></div>
+  <p class="draw-note">課金なし ／ 1回引くは無料・10連は毎日1回無料（2回目から30pt）<br>1枚1pt・ダブり2pt・SSR+3pt・UR+10pt</p>
+
+  <div class="stats">
+    <div><b id="total">0</b><span>引いた回数</span></div>
+    <div><b id="unique">0 / 0</b><span>出会った歌い手</span></div>
+    <div><b id="best">—</b><span>最高レア度</span></div>
+  </div>
+
+  <div class="goal" id="goal">
+    <div class="goal-head"><span id="goal-text">あと10名で新しいパック</span><b id="goal-pct">0%</b></div>
+    <div class="goal-bar"><span id="goal-bar"></span></div>
+  </div>
+
+  <div class="section-title"><h2>パックを選ぶ</h2><small>タップで特徴を見る</small></div>
+  <div class="skins" id="skins"></div>
+  <div class="skin-info" id="skin-info" aria-live="polite"></div>
+
+
+  <div class="section-title recent-title" id="recent-title" hidden><h2>最近の出会い</h2><small>タップで詳細</small></div>
+  <div class="recent" id="recent"></div>
+
+  <p id="progress-text" class="progress-text"></p>
+  <aside class="notice">
+    <strong>ご利用の前に</strong>
+    <dl class="nt">
+      <dt>このサイトについて</dt>
+      <dd>参考データでプレイできる非公式のファンメイドの試作です。本人・所属団体・Xとは関係ありません。広告や課金はありません。</dd>
+      <dt>「歌い手」の範囲</dt>
+      <dd>歌ってみた・カバー動画を投稿している人です（歌ってみた・カバー動画を出しているVTuberを含みます）。追加してほしい歌い手様がいる場合は、𝕏ポスト投稿へのリプライでお知らせください。</dd>
+      <dt>掲載している情報</dt>
+      <dd>各歌い手のX（旧Twitter）の公開プロフィールをもとにしています。誤りを含むことがあります。参照元はカード詳細で確認できます。</dd>
+      <dt>アイコン</dt>
+      <dd>本人がXで公開している画像そのままです。AIに取り込んで制作・生成したものではありません。</dd>
+      <dt>フォロワー数とレア度</dt>
+      <dd>フォロワー数は主に2026年11月29日〜30日時点の参考値で、Xの最新の数とは連動していません（集計時点が分からないものも含みます）。レア度はこの数をもとに分けたもので、歌唱力の評価ではありません。</dd>
+      <dt>記録の保存</dt>
+      <dd>記録はこのブラウザだけに保存され、別の端末やURLには引き継がれません。</dd>
+    </dl>
+  </aside>
+</section>
+
+<!-- 図鑑 -->
+<section id="collection" class="page" hidden>
+  <div class="hero-copy small">
+    <div class="eyebrow">YOUR VOICE COLLECTION</div>
+    <h1>出会いの図鑑</h1>
+  </div>
+  <div class="comp" id="comp"></div>
+  <div class="artist-lookup" id="artist-lookup">
+    <input id="search" type="search" placeholder="歌い手名・X ID・グループ名で検索" aria-label="歌い手を検索" autocomplete="off">
+    <select id="filter" aria-label="レア度"><option value="all">全レア度</option><option>N</option><option>R</option><option>RR</option><option>SR</option><option>SSR</option><option>UR</option></select>
+  </div>
+  <div class="view-switch" role="group" aria-label="表示の切り替え"><button id="view-list" class="pill selected">一覧</button><button id="view-group" class="pill">グループ別</button></div>
+  <div class="collection-meta">
+    <div class="seg"><button id="all" class="pill selected">すべて</button><button id="owned" class="pill">出会ったカード</button></div>
+    <span id="count"></span>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div class="pagination"><button id="prev" class="btn btn-ghost">前へ</button><span id="pagenum"></span><button id="next" class="btn btn-ghost">次へ</button></div>
+</section>
+
+<!-- 推しの棚 -->
+<section id="shelf" class="page" hidden>
+  <div class="hero-copy small"><div class="eyebrow">OSHI SHELF</div><h1>推しの棚</h1></div>
+  <p class="shelf-intro">図鑑のカードの下にある「棚に飾る」を押すと、ガラスケースに収まります（最大12枚）。ケースをタップで全画面表示。</p>
+  <div class="cabinet"><div class="cab-crown"><span class="cab-orn" aria-hidden="true"></span><span class="cab-title">OSHI SHELF</span><span class="cab-n" id="shelf-n"></span><span class="cab-orn r" aria-hidden="true"></span></div><div class="shelf-grid" id="shelf-grid"></div><div class="cab-base" aria-hidden="true"></div><div class="cab-fx" aria-hidden="true"></div></div>
+  <div class="theme-box dress-box" id="theme-box"></div>
+  <div class="shelf-share-row"><button id="shelf-share" class="btn btn-x"><span aria-hidden="true">𝕏</span> 推しの棚を画像でポスト</button></div>
+</section>
+
+<section id="profile" class="page" hidden>
+  <div class="hero-copy small"><div class="eyebrow">MY PROFILE</div><h1>マイページ</h1></div>
+  <div id="profile-body"></div>
+</section>
+
+<footer><span class="disc small" aria-hidden="true"></span>VOICE CRATE<p>今日の一枚が、明日の推しに。</p><small>非公式ファンプロジェクト · 保存先はこのブラウザ</small><p class="takedown">掲載の取り下げは𝕏のDMへ</p><a class="credit" id="credit" href="https://x.com/rkun_wolf" target="_blank" rel="noopener">Created by <b>あーるくん。</b><span class="credit-x"><span aria-hidden="true">𝕏</span> <span id="credit-h">@rkun_wolf</span></span></a></footer>
+</main>
+
+<!-- 開封と結果 -->
+<dialog id="results">
+  <div id="charge" class="charge-scene" hidden>
+    <div class="c-dark" aria-hidden="true"></div>
+    <div class="c-beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="c-rays" aria-hidden="true"></div>
+    <div class="c-floor" aria-hidden="true"></div>
+    <div class="c-head">
+      <div id="charge-status" class="charge-status">SOUND CHECK</div>
+      <div class="charge-level" id="charge-level"></div>
+      <div class="charge-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="c-pack" id="c-pack">
+      <span class="c-pulse" aria-hidden="true"></span>
+      <div class="c-pack-inner">
+        <img class="c-pack-body" src="art/voice-pack.webp" alt="" width="600" height="900">
+        <img class="c-pack-top" src="art/voice-pack.webp" alt="" width="600" height="900">
+        <span class="c-tint c-pack-body" aria-hidden="true"></span>
+        <span class="c-tint c-pack-top" aria-hidden="true"></span>
+        <span class="c-slit" aria-hidden="true"></span>
+        <span class="c-cutline" aria-hidden="true"></span>
+        <span class="c-band" aria-hidden="true"></span>
+        <span class="c-tear-guide" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+    <p id="charge-caption" class="charge-caption"></p>
+    <div class="c-stfx" id="c-stfx" aria-hidden="true"></div>
+    <div class="c-flash" aria-hidden="true"></div>
+    <button id="skip-charge" class="pill skip">演出をスキップ</button>
+  </div>
+  <div id="cutin" class="cutin" hidden>
+    <div class="ci-bg" aria-hidden="true"></div>
+    <div class="ci-stars" aria-hidden="true"></div>
+    <div class="ci-rays" aria-hidden="true"></div>
+    <div class="ci-curtain l" aria-hidden="true"></div><div class="ci-curtain r" aria-hidden="true"></div>
+    <div class="ci-ring" aria-hidden="true"></div><div class="ci-ring r2" aria-hidden="true"></div>
+    <div class="ci-word" id="ci-word" aria-hidden="true"></div>
+    <div class="ci-title"><small id="ci-sub"></small><b id="ci-rank"></b></div>
+    <div class="ci-stage"><div class="ci-card" id="ci-card"></div></div>
+    <p class="ci-name" id="ci-name"></p>
+    <p class="ci-tap">タップで続ける</p>
+    <div class="ci-flash" aria-hidden="true"></div>
+  </div>
+  <div id="result-scene">
+    <div class="dialog-head">
+      <div><div class="eyebrow">YOUR NEW ENCOUNTER</div><h2 id="result-title">歌声との出会い</h2></div>
+      <button class="close pill round" aria-label="閉じる">×</button>
+    </div>
+    <p id="hint" class="hint">カードをタップしてめくろう</p>
+    <div class="result-body"><div id="result-grid" class="grid"></div></div>
+    <a id="single-profile" class="btn btn-ghost single-profile" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">𝕏</span> 本人のXを開く</a>
+    <div class="result-foot">
+      <p id="result-summary" class="result-summary" aria-live="polite"></p>
+      <div id="result-lv" class="result-lv" aria-live="polite"></div>
+      <div class="actions">
+        <button id="reveal" class="btn btn-ghost">すべてめくる</button>
+        <button id="share" class="btn btn-x" hidden><span aria-hidden="true">𝕏</span> ポスト</button>
+        <button id="again" class="btn btn-main">もう1回引く</button>
+      </div>
+      <div class="actions sub">
+        <a id="share-text-only" class="text-btn share-btn" target="_blank" rel="noopener noreferrer" hidden>文章だけでポスト</a>
+        <button class="close text-btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="detail" class="sheet"><div class="dialog-head"><h2>歌い手カード</h2><button class="close pill round" aria-label="閉じる">×</button></div><div id="detail-body"></div></dialog>
+<dialog id="rates" class="sheet"><div class="dialog-head"><h2 id="rates-pack">提供割合</h2><button class="close pill round" aria-label="閉じる">×</button></div><ul id="rates-feat" class="si-feat"></ul><p>まずレア度を抽選し、そのレア度の収録者から均等に選びます（パックの特徴がある場合はそれに従います）。確率は今選んでいるパックのものです。パックを切り替えると変わります。</p><div id="rates-body"></div><p>収録のないレア度を除き、残った割合を合計100%に換算しています。レア度は収録時のフォロワー数で判定します。</p></dialog>
+<dialog id="unlock" class="unlock"><div class="unlock-card"><small>NEW PACK UNLOCKED</small><b id="unlock-name"></b><p id="unlock-text"></p><button class="btn btn-main" id="unlock-ok">使ってみる</button><button class="text-btn" id="unlock-later">あとで</button><button class="share-mini" id="unlock-share">𝕏 解放をポスト</button></div></dialog>
+<dialog id="ask" class="sheet ask"><p id="ask-text"></p><div class="row-btns"><button class="btn btn-ghost" id="ask-no">やめる</button><button class="btn btn-main" id="ask-yes">はい</button></div></dialog>
+<dialog id="viewer" class="viewer" aria-label="カードを全画面で表示"><div class="viewer-glow" aria-hidden="true"></div><button class="viewer-close-top" id="viewer-close-top" aria-label="閉じる">×</button><div class="viewer-stage" id="viewer-stage"></div><div class="viewer-bar"><a class="viewer-x" id="viewer-x" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> 本人のXを開く</a><button class="pill" id="viewer-share">Xでポスト</button><button class="pill" id="viewer-detail">詳細・推しの棚</button><button class="pill" id="viewer-close">閉じる</button></div></dialog>
+<dialog id="sharebox" class="sharebox" aria-label="Xでシェア"><div class="share-in"><h2>Xでシェア</h2><img id="share-img" alt="シェア用の画像"><p id="share-status" class="share-status"></p><pre id="share-text" class="share-text"></pre><div class="share-acts"><button id="share-native" class="btn btn-main" hidden>画像ごと共有する</button><a id="share-x" class="btn btn-main share-x" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> ポストする</a><button id="share-close" class="btn btn-ghost">閉じる</button></div></div></dialog>
+<dialog id="gcomp" class="gcomp" aria-label="グループコンプリート"><div class="gc-bg" aria-hidden="true"><i class="gc-rays"></i><i class="gc-ring"></i><i class="gc-flash"></i></div><p class="gc-label">GROUP COMPLETE</p><div class="gc-cards" id="gc-cards"></div><div class="gc-title"><h2 id="gc-name"></h2><p id="gc-sub"></p></div><div class="gc-confetti" id="gc-confetti" aria-hidden="true"></div><div class="gc-bar"><button class="pill" id="gc-share">Xでポスト</button><button class="pill gc-ok" id="gc-close">閉じる</button></div></dialog>
+<dialog id="shopview" class="shopview" aria-label="交換アイテムを大きく見る"><div class="sv-in"><button class="pill round sv-close" id="shopview-close" aria-label="閉じる">×</button><div id="shopview-body"></div></div></dialog>
+<dialog id="lvinfo" class="ptinfo" aria-labelledby="lvinfo-title"><div class="pti-in"><div class="dialog-head"><div><div class="eyebrow">OTAKU LEVEL</div><h2 id="lvinfo-title">オタクレベル</h2></div><button class="pill round" id="lvinfo-close" aria-label="閉じる">×</button></div><div id="lvinfo-body"></div></div></dialog>
+<dialog id="ptinfo" class="ptinfo" aria-labelledby="ptinfo-title"><div class="pti-in"><div class="dialog-head"><div><div class="eyebrow">POINT EXCHANGE</div><h2 id="ptinfo-title">交換所</h2></div><button class="pill round" id="ptinfo-close" aria-label="閉じる">×</button></div><div id="ptinfo-body"></div><button class="btn btn-main" id="ptinfo-go">推しの棚で模様替えする</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="roster.js?v=41"></script>
+<script src="app.js?v=108"></script>
+<script src="bgm.js?v=6"></script>
 </body>
 </html>
