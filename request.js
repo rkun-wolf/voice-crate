@@ -2,9 +2,9 @@
    送り先は Googleフォーム。下の3つを埋めると、ページ内から直接送れるようになります。
    空のあいだは、Xのポスト画面に切り替えて送ってもらいます。 */
 const REQUEST_FORM={
-  action:'',      // 例: https://docs.google.com/forms/d/e/XXXX/formResponse
-  idEntry:'',     // 例: entry.1234567890 (推しのX ID)
-  nameEntry:''    // 例: entry.2345678901 (名前・任意)
+  action:'https://docs.google.com/forms/d/e/1FAIpQLScobJz6GvuT2qK0oQGkSeMrhNIV8uYrAnVRBtIFn0R28ys1UQ/formResponse',
+  idEntry:'entry.1147328725',   // 推しのX ID
+  nameEntry:'entry.1383901381'  // 名前(任意)
 };
 
 (function(){
