@@ -1,5 +1,12 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-02c',date:'2026.12.02',title:'はるもにあ参戦＋リクエスト分を追加',
+   feats:[
+    ['グループ「はるもにあ」を収録','ルウ・ゆに・いと・アオトの4人。4人そろえるとグループコンプリートになります'],
+    ['はるもにあ専用のコンプ演出','1人ずつ登場するたびに声がひとつ重なり、最後に4色の声の波がひとつの和音に溶け合います'],
+    ['リクエストの推しを追加','リクエストと指定のあった歌い手さんを収録しました']
+   ],
+   adds:["tetoramari", "W5Akm", "__black_39", "Amayo_no_hosi", "Leu_desu", "_michqn", "Lilou_ooo", "saku0706", "4rumaziki", "telo_utautau", "Rou_2434", "toketu_timidoro", "yukoma531", "Yoshizawaniki", "ryopei0_0823", "sayusugawara", "M0zu__", "fuchimame", "hauta1001", "tawasisyamo", "TorayaKyaro", "zettaro_uta", "nns_Xx04", "yuchikamisan", "RUKA_Vocalist", "yagi_dope", "hyda_mio", "_law024", "chels3288", "mikangari4", "a_nemutai_zzz", "ru0811ru", "singularity_10_", "hirarin_rin__", "minus_ageha", "tsumugi_nashiki", "_ka__T_T__ne_", "Zakuro_Shiro", "3tomo_71", "sino_9n", "uni_uni_neko", "ito110_e1", "aoto_dazo"]},
   {id:'2026-12-02b',date:'2026.12.02',title:'収録内容の調整',
    feats:[
     ['収録内容を調整','ご本人からのご連絡により、一部の掲載を取り下げました']

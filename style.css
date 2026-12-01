@@ -2438,3 +2438,31 @@ html.idle .news-new{animation:none}
 .nt-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .nt-more ul{margin:0;padding:2px 14px 12px 28px;display:grid;gap:7px}
 .nt-more li{font-size:12px;line-height:1.6;opacity:.85}
+
+/* ---- はるもにあ: 4つの声が重なって、ひとつのハーモニーになる ---- */
+.x-harm{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.x-harm .hl{position:absolute;left:0;width:100%;top:var(--y);height:54px;margin-top:-27px;opacity:0;transform:translateX(var(--sx));transition:transform 1.1s cubic-bezier(.2,.9,.3,1) calc(var(--i) * .12s),opacity .7s}
+.x-harm .hl svg{display:block;width:200%;height:100%;overflow:visible;animation:hWave calc(2.6s + var(--i) * .5s) linear infinite}
+.x-harm .hl path{fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.x-harm .hl path.gw{stroke-width:10;opacity:.22}
+.gf-harmony.s0 .x-harm .hl{opacity:.28;transform:none}
+.gf-harmony .x-harm .hl.on{opacity:1;animation:hPulse .7s cubic-bezier(.2,1.4,.4,1)}
+.gf-harmony.s3 .x-harm .hl{opacity:.9;transform:translateY(var(--dy)) scaleY(.6);transition:transform .9s cubic-bezier(.5,0,.2,1) calc(var(--i) * .05s),opacity .5s}
+.gf-harmony.s4 .x-harm .hl{opacity:.55}
+.x-harm .hm{position:absolute;left:0;right:0;top:calc(var(--below) + 8px);height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,#fff 18% 82%,transparent);box-shadow:0 0 14px #fff,0 0 34px #ffd23f;transform:scaleX(0);opacity:0;transition:transform 1s cubic-bezier(.2,.9,.3,1) .5s,opacity .4s .5s}
+.gf-harmony.s3 .x-harm .hm{transform:scaleX(1);opacity:1}
+.gf-harmony.s4 .x-harm .hm{opacity:.6}
+@keyframes hWave{to{transform:translateX(-50%)}}
+@keyframes hPulse{0%{transform:scaleY(2.4)}100%{transform:none}}
+.gf-harmony .g-card.sing .card{box-shadow:0 0 0 2px var(--vc),0 12px 34px -6px color-mix(in srgb,var(--vc) 75%,transparent);animation:hSing .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes hSing{0%{scale:1}35%{scale:1.08}100%{scale:1}}
+.gf-harmony .g-title span:nth-child(4n+1){color:#ff8a94;text-shadow:0 0 16px #ff4d5e99,0 2px 0 #0006}
+.gf-harmony .g-title span:nth-child(4n+2){color:#ffe27a;text-shadow:0 0 16px #ffd23f99,0 2px 0 #0006}
+.gf-harmony .g-title span:nth-child(4n+3){color:#9fd0ff;text-shadow:0 0 16px #6fb8ff99,0 2px 0 #0006}
+.gf-harmony .g-title span:nth-child(4n){color:#cdb3ff;text-shadow:0 0 16px #b48cff99,0 2px 0 #0006}
+.gf-harmony.s3 .g-bg2{opacity:.8}
+.y-chord{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.y-chord i{position:absolute;left:50%;top:var(--emy);width:40vw;height:40vw;margin:-20vw 0 0 -20vw;border-radius:50%;border:3px solid var(--c);opacity:0;transform:scale(.2)}
+.gfx.s3 .y-chord i{animation:yRing 1.6s cubic-bezier(.2,.7,.3,1) var(--d) 2}
+html.lite .x-harm .hl svg{animation:none}
+html.lite .x-harm .hl path.gw{display:none}

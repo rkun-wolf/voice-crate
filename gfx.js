@@ -38,6 +38,8 @@ const ICON={
   leaf:(a,b)=>S(`<path d="M50 90C20 70 14 40 30 24c10-10 20-4 20 8 0-12 10-18 20-8 16 16 10 46-20 66z" fill="${a}"/>`),
   melon:(a,b)=>S(`<path d="M8 40a42 42 0 0 0 84 0z" fill="${b}"/><path d="M14 40a36 36 0 0 0 72 0z" fill="${a}"/>${[30,42,58,70].map((x,i)=>`<ellipse cx="${x}" cy="${52+(i%2)*6}" rx="2" ry="3.4" fill="#5a3a1a"/>`).join('')}`,'0 0 100 90'),
   hood:(a,b)=>S(`<path d="M50 10c22 0 36 18 36 40v40H14V50c0-22 14-40 36-40z" fill="${a}"/><path d="M50 22c14 0 24 12 24 28v8H26v-8c0-16 10-28 24-28z" fill="${b}"/><path d="M40 58v20M60 58v20" stroke="${b}" stroke-width="3"/>`),
+  harmo:(a,b)=>S(`${[['#ff4d5e',38,38],['#ffd23f',62,38],['#6fb8ff',38,62],['#b48cff',62,62]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="${c}" fill-opacity=".62" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2"/>`).join('')}<path d="M50 34l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ffffff"/>`),
+  qnote:(a,b)=>S(`<path d="M40 76V20c10 6 24 10 30 22-8-6-18-8-24-8v42" fill="${a}"/><ellipse cx="32" cy="78" rx="14" ry="10" fill="${a}" transform="rotate(-20 32 78)"/><ellipse cx="28" cy="74" rx="4" ry="2.6" fill="${b}" opacity=".7" transform="rotate(-20 28 74)"/>`),
   polaris:(a,b)=>S(`<path d="M50 0l7 43 43 7-43 7-7 43-7-43L0 50l43-7z" fill="${a}"/><path d="M50 26l3 21 21 3-21 3-3 21-3-21-21-3 21-3z" fill="${b}"/>`),
 };
 
@@ -75,6 +77,9 @@ const GFX={
  'シクプリ':{cap:'SECRET PRISON',bg:'radial-gradient(80% 60% at 50% 40%,#1a0f14,#0b0b0b 65%)',bg2:'radial-gradient(70% 55% at 50% 40%,#ffe0e6,#8a2a3a 35%,#140a0e 70%)',c1:'#c0c0c0',c2:'#ff4d6d',em:'lock',ec:['#cfcfcf','#ff4d6d'],pt:'key',pc:['#e0e0e0','#ff8fa3'],mo:'burst',fx:'bars',en:'zoom',font:'serif',tag:'秘密の檻が、いま開く',x2:['alarm'],emv:'shake',snd:{type:'triangle',arp:[57,60,63,67,72],ch:[45,51,57,60],kind:'chain'}},
  'クレノア':{cap:'CLEENOAH',bg:'radial-gradient(80% 60% at 50% 40%,#0f2a1a,#08140c 65%)',bg2:'radial-gradient(70% 55% at 50% 40%,#f0fff4,#5ac87a 35%,#0c2414 70%)',c1:'#7fe39a',c2:'#ffffff',em:'clover',ec:['#2f8f4f','#ffffff'],pt:'leaf',pc:['#ffffff','#7fe39a','#ffb36b','#7fb8ff'],mo:'drift',fx:'rays',en:'zoom',font:'serif',tag:'4枚の葉がそろって、四つ葉になる',x2:['corners'],emv:'spin',snd:{type:'sine',arp:[72,76,79,83],ch:[60,64,67,71],kind:'bells'}},
  'めろんぱーかー':{cap:'MELON PARKA',bg:'radial-gradient(80% 60% at 50% 40%,#14331a,#0c1a0c 65%)',bg2:'radial-gradient(70% 55% at 50% 40%,#f2ffd9,#8fd65a 35%,#1a3a14 70%)',c1:'#9be36f',c2:'#ffb36b',em:'melon',ec:['#9be36f','#2a5a1a'],pt:'melon',pc:['#ffb36b','#9be36f'],mo:'fall',fx:'rays',en:'fall',font:'round',tag:'フードをかぶって、全員集合',x2:['bubbles'],emv:'bounce',snd:{type:'square',arp:[67,71,74,76,79],ch:[55,62,67,71],kind:'chip'}},
+ 'はるもにあ':{cap:'HARMONIA',bg:'radial-gradient(90% 70% at 50% 35%,#1d1430,#0b0814 62%,#050409)',bg2:'radial-gradient(55% 40% at 50% 40%,#fff3dc55,transparent 70%),radial-gradient(120% 80% at 50% 45%,transparent 30%,#07050d 85%),conic-gradient(from 225deg at 50% 42%,#a3283a,#a8801a,#2c64a8,#6a43b0,#a3283a)',c1:'#fff4e0',c2:'#ffd23f',em:'harmo',ec:['#ffffff','#ffffff'],pt:'qnote',pc:['#ff4d5e','#ffd23f','#6fb8ff','#b48cff'],mo:'rise',fx:'harmony',en:'zoom',font:'round',tag:'4つの声が重なって、ひとつのハーモニーになる',x2:['chord','bokeh'],bk:['#ff4d5e','#ffd23f','#6fb8ff','#b48cff'],emv:'pop',
+   vc:{ru0811ru:['#ff4d5e',60],uni_uni_neko:['#6fb8ff',64],ito110_e1:['#b48cff',67],aoto_dazo:['#ffd23f',71]},
+   snd:{type:'triangle',arp:[60,64,67,71,72,76,79,83],ch:[48,60,64,67,71],kind:'harmony'}},
  'すたぽら':{cap:'STARLIGHT POLARIS',bg:'radial-gradient(90% 70% at 50% 10%,#122450,#040a1c 70%)',bg2:'radial-gradient(70% 55% at 50% 35%,#fffbe8,#6a88d8 35%,#0a1430 75%)',c1:'#fff3c4',c2:'#9fd8ff',em:'polaris',ec:['#fff3c4','#ffffff'],pt:'star',pc:['#fff3c4','#9fd8ff'],mo:'drift',fx:'constellation',en:'rise',font:'serif',tag:'北極星は、いつもここで光る',x2:['flare'],emv:'rise',snd:{type:'sine',arp:[76,81,83,88,93],ch:[64,69,71,76],kind:'bells'}},
 };
 window.GFX=GFX;
@@ -95,6 +100,7 @@ function x2Html(T,lite){const out=[];const n=lite?.5:1;
     if(x==='alarm')out.push(`<div class="y-alarm"></div>`);
     if(x==='corners')out.push(`<div class="y-corners">${['#ffffff','#7fe39a','#ffb36b','#7fb8ff'].map((c,i)=>`<i style="--c:${c};--i:${i}"></i>`).join('')}</div>`);
     if(x==='bubbles')out.push(`<div class="y-bub">${Array.from({length:Math.round(14*n)},()=>`<i style="--x:${(Math.random()*100).toFixed(0)}%;--s:${(8+Math.random()*20)|0}px;--d:${(Math.random()*-4).toFixed(2)}s;--t:${(3+Math.random()*3).toFixed(1)}s"></i>`).join('')}</div>`);
+    if(x==='chord')out.push(`<div class="y-chord">${(T.pc).map((c,i)=>`<i style="--c:${c};--d:${(i*.16).toFixed(2)}s"></i>`).join('')}</div>`);
     if(x==='flare')out.push(`<div class="y-flare"><i class="h"></i><i class="v"></i><i class="o"></i></div>`);
   });return out.join('')}
 window.GFX_ART=(n,a,b)=>art(n,a,b);
@@ -115,14 +121,15 @@ function fxHtml(T,W,H,lite){
     case 'aurora':return `<div class="x-aurora">${['#6fe3b4','#7fd3ea','#b897ff'].map((c,i)=>`<i style="--c:${c};--i:${i}"></i>`).join('')}</div>`;
     case 'wings':return `<div class="x-wings"><i class="l" style="background-image:${uri(art('wing',T.ec[0],T.ec[1]))}"></i><i class="r" style="background-image:${uri(art('wing',T.ec[0],T.ec[1]))}"></i></div>`;
     case 'bars':return `<div class="x-bars">${Array.from({length:9},(_,i)=>`<i style="--x:${4+i*11.5}%;--r:${(i-4)*9}deg;--d:${Math.abs(i-4)*.04}s"></i>`).join('')}</div>`;
+    case 'harmony':{const ys=[30,40,60,70];return `<div class="x-harm">${T.pc.map((c,i)=>`<div class="hl" style="--c:${c};--y:${ys[i]}%;--dy:${((50-ys[i])/100*H).toFixed(0)}px;--i:${i};--sx:${i%2?110:-110}vw"><svg viewBox="0 0 400 40" preserveAspectRatio="none">${(()=>{let d='M0 20';const amp=[13,9,11,8][i],per=[100,66.6667,50,40][i];for(let x=0;x<=400;x+=4){d+=' L'+x+' '+(20+Math.sin(x/per*Math.PI*2)*amp).toFixed(1)}return `<path class="gw" d="${d}"/><path d="${d}"/>`})()}</svg></div>`).join('')}<i class="hm"></i></div>`}
     case 'constellation':{const P=[[18,18],[34,12],[48,20],[62,10],[80,16],[70,28],[50,6]];return `<svg class="x-const" viewBox="0 0 100 40" preserveAspectRatio="none">${P.slice(0,-1).map((p,i)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${P[i+1][0]}" y2="${P[i+1][1]}" style="--d:${i*.12}s"/>`).join('')}${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".9"/>`).join('')}</svg>`}
     default:return '';
   }
 }
 
 /* ---- 音 ---- */
-function sndIntro(T){const k=T.snd.kind;try{if(k==='wave')SFX.gWave();else if(k==='tick')SFX.gTick(8,.11,2600);else if(k==='chain')SFX.gChain();else if(k==='whoosh')SFX.gSwoosh();else if(k==='dice')SFX.gTick(6,.08,1800);else if(k==='steps')SFX.gTick(8,.16,900);else if(k==='clang')SFX.gSwoosh();else SFX.whoosh()}catch(e){}}
-function sndClimax(T){try{if(T.snd.kind==='clang')SFX.gClang();SFX.gChord(T.snd.ch,T.snd.type==='sawtooth'||T.snd.type==='square'?'triangle':T.snd.type);setTimeout(()=>{try{if(T.snd.kind==='bells'||T.snd.kind==='pad'||T.snd.kind==='strings')SFX.gBells(T.snd.arp.map(m=>m+12),.1);else SFX.gArp(T.snd.arp.map(m=>m+12),T.snd.type,.08,.022,.5)}catch(e){}},260);setTimeout(()=>{try{SFX.gxCheer()}catch(e){}},500)}catch(e){}}
+function sndIntro(T){const k=T.snd.kind;try{if(k==='harmony'){SFX.gBells([69],0);setTimeout(()=>{try{SFX.gBells([81],0)}catch(e){}},420);return}if(k==='wave')SFX.gWave();else if(k==='tick')SFX.gTick(8,.11,2600);else if(k==='chain')SFX.gChain();else if(k==='whoosh')SFX.gSwoosh();else if(k==='dice')SFX.gTick(6,.08,1800);else if(k==='steps')SFX.gTick(8,.16,900);else if(k==='clang')SFX.gSwoosh();else SFX.whoosh()}catch(e){}}
+function sndClimax(T){try{if(T.snd.kind==='clang')SFX.gClang();SFX.gChord(T.snd.ch,T.snd.type==='sawtooth'||T.snd.type==='square'?'triangle':T.snd.type);setTimeout(()=>{try{if(T.snd.kind==='bells'||T.snd.kind==='pad'||T.snd.kind==='strings'||T.snd.kind==='harmony')SFX.gBells(T.snd.arp.map(m=>m+12),.1);else SFX.gArp(T.snd.arp.map(m=>m+12),T.snd.type,.08,.022,.5)}catch(e){}},260);setTimeout(()=>{try{SFX.gxCheer()}catch(e){}},500)}catch(e){}}
 
 /* ---- 本体 ---- */
 async function gfxStage(root,g,mem,R){
@@ -153,20 +160,22 @@ async function gfxStage(root,g,mem,R){
   // カード配置
   const st=root.querySelector('.g-stage');let top=H*.16,k=0,maxH=0;const slots=[];
   const ord=[...mem];
-  rows.forEach((rc,ri)=>{for(let c=0;c<rc;c++){const a=ord[k++];const d=document.createElement('div');d.className='g-card';d.innerHTML=card(a,{mini:true,static:true,outsideX:true});st.appendChild(d);slots.push({d,ri,c,rc})}});
+  rows.forEach((rc,ri)=>{for(let c=0;c<rc;c++){const a=ord[k++];const d=document.createElement('div');d.className='g-card';d.innerHTML=card(a,{mini:true,static:true,outsideX:true});st.appendChild(d);const v=T.vc&&T.vc[String(a.handle).toLowerCase()];slots.push({d,ri,c,rc,h:a.handle,vi:v?T.pc.indexOf(v[0]):-1,vcol:v?v[0]:''})}});
   slots.forEach(s=>maxH=Math.max(maxH,s.d.getBoundingClientRect().height||cw*1.4));
   const gap=maxH*.86;top=Math.max(H*.11,(H-((rows.length-1)*gap+maxH+150))/2-20);
   slots.forEach((s,i)=>{const off=s.c-(s.rc-1)/2,x=W/2+off*cw*.86-cw/2,y=top+s.ri*gap+off*off*4;
-    s.d.style.cssText=`--x:${x}px;--y:${y}px;--r:${off*4}deg;--i:${i};--sx:${(i%2?1:-1)*W}px;z-index:${10+s.ri*10}`});
+    s.d.style.cssText=`--x:${x}px;--y:${y}px;--r:${off*4}deg;--i:${i};--sx:${(i%2?1:-1)*W}px;z-index:${10+s.ri*10}`+(s.vcol?`;--c1:${s.vcol};--vc:${s.vcol}`:'')});
   const below=top+(rows.length-1)*gap+maxH;
-  root.style.setProperty('--below',below+'px');root.style.setProperty('--emy',(top+((rows.length-1)*gap+maxH)/2)+'px');
+  root.style.setProperty('--below',below+'px');root.querySelectorAll('.x-harm .hl').forEach(el=>{const y0=parseFloat(el.style.getPropertyValue('--y'))/100*H;el.style.setProperty('--dy',(below+8-y0).toFixed(0)+'px')});root.style.setProperty('--emy',(top+((rows.length-1)*gap+maxH)/2)+'px');
   try{hiUp(st)}catch(e){}
   if(R.skip){root.classList.add('s0','s1','s2','s3','s4','end');return}
   // 1. 世界観の導入
   root.classList.add('s0');sfx(()=>sndIntro(T));await sl(900);
   // 2. メンバーのカードが順に登場
   root.classList.add('s1');
-  for(let i=0;i<slots.length;i++){slots[i].d.classList.add('in');sfx(()=>SFX.gxLand());await sl(Math.max(110,520/slots.length))}
+  for(let i=0;i<slots.length;i++){slots[i].d.classList.add('in');const v=T.vc&&T.vc[(slots[i].h||'').toLowerCase()];
+    if(v){sfx(()=>{SFX.gxLand();SFX.gBells([v[1]+12],0)});const hl=root.querySelectorAll('.x-harm .hl')[slots[i].vi];if(hl)hl.classList.add('on');slots[i].d.classList.add('sing');await sl(Math.max(300,1000/slots.length))}
+    else{sfx(()=>SFX.gxLand());await sl(Math.max(110,520/slots.length))}}
   await sl(380);
   // 3. グループ名が灯る
   root.classList.add('s2');[...g].forEach((c,i)=>{if(i%2===0)setTimeout(()=>sfx(()=>SFX.tap()),i*60)});await sl(Math.min(900,260+g.length*60));
