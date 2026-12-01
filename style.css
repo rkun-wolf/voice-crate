@@ -2184,3 +2184,121 @@ html.lite .nom-btn::after{display:none}
 .card-top small.is-otaku .t-short{display:none;font-family:var(--en)}
 :is(.card.mini,#result-grid.ten .card,#grid .card) .card-top small.is-otaku .t-full{display:none}
 :is(.card.mini,#result-grid.ten .card,#grid .card) .card-top small.is-otaku .t-short{display:inline}
+/* ===== グループ専用演出 ===== */
+#gcx.gfx{background:#05030a;--emy:40%}
+#gcx.gfx>*{pointer-events:none}#gcx.gfx .gx-foot,#gcx.gfx .gx-foot *{pointer-events:auto}
+#gcx.gfx .g-bg,#gcx.gfx .g-bg2{position:absolute;inset:0}
+#gcx.gfx .g-bg2{opacity:0;transition:opacity 1.2s ease}
+#gcx.gfx.s3 .g-bg2{opacity:.55}
+#gcx.gfx .g-rays{position:absolute;left:50%;top:var(--emy);width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,transparent 0 8deg,color-mix(in srgb,var(--c1) 22%,transparent) 10deg,transparent 12deg 24deg);opacity:0;transition:opacity 1s}
+#gcx.gfx.s3 .g-rays{opacity:.7;animation:gRay 26s linear infinite}
+@keyframes gRay{to{transform:rotate(360deg)}}
+#gcx.gfx .g-em{position:absolute;left:50%;top:var(--emy);width:min(84vw,360px);aspect-ratio:1;translate:-50% -50%;background:center/contain no-repeat;opacity:0;transform:scale(.4) rotate(-12deg);transition:transform 1s cubic-bezier(.2,1.3,.4,1),opacity .8s;z-index:2}
+#gcx.gfx .g-em.svg svg{width:100%;height:100%}
+#gcx.gfx.s0 .g-em{opacity:.95;transform:scale(1)}
+#gcx.gfx.s1 .g-em{opacity:.3;transform:scale(.92)}
+#gcx.gfx.s3 .g-em{opacity:.85;transform:scale(1.12)}
+#gcx.gfx.s4 .g-em{opacity:.5;transform:scale(1.05)}
+#gcx.gfx .g-em .mh{transform-origin:50px 50px;animation:gRev 1.4s linear infinite}
+#gcx.gfx .g-em .hh{transform-origin:50px 50px;animation:gRev 8s linear infinite}
+#gcx.gfx.s3 .g-em .mh{animation-duration:.35s}
+@keyframes gRev{to{transform:rotate(-360deg)}}
+#gcx.gfx .g-cap{position:absolute;left:0;right:0;top:calc(6% + env(safe-area-inset-top,0px));margin:0;text-align:center;font-family:Unbounded,var(--jp,sans-serif);font-size:11.5px;font-weight:800;letter-spacing:.42em;color:var(--c1);opacity:0;transform:translateY(-8px);transition:opacity .6s .2s,transform .6s .2s;z-index:30}
+#gcx.gfx.s0 .g-cap{opacity:.9;transform:none}
+/* 粒 */
+#gcx.gfx .g-parts{position:absolute;inset:0;z-index:5;overflow:hidden}
+#gcx.gfx .g-parts i{position:absolute;width:var(--s);height:var(--s);background:center/contain no-repeat;opacity:0;will-change:transform}
+#gcx.gfx .mo-fall i{left:var(--x);top:-8%}
+#gcx.gfx.s0 .mo-fall i{opacity:.9;animation:gFall var(--t) linear var(--d) infinite}
+@keyframes gFall{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(118vh) rotate(calc(var(--r) + 220deg))}}
+#gcx.gfx .mo-rise i{left:var(--x);bottom:-8%}
+#gcx.gfx.s0 .mo-rise i{opacity:.75;animation:gRise var(--t) linear var(--d) infinite}
+@keyframes gRise{from{transform:translateY(0) scale(.7)}to{transform:translateY(-118vh) scale(1.1)}}
+#gcx.gfx .mo-drift i{left:-10%;top:calc(var(--x) * .9)}
+#gcx.gfx.s0 .mo-drift i{opacity:.7;animation:gDrift calc(var(--t) * 1.6) linear var(--d) infinite}
+@keyframes gDrift{from{transform:translateX(0) rotate(0)}to{transform:translateX(125vw) rotate(var(--r))}}
+#gcx.gfx .mo-burst i{left:50%;top:var(--emy);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2)}
+#gcx.gfx.s3 .mo-burst i{animation:gBurst 1.6s cubic-bezier(.12,.7,.3,1) var(--d) forwards}
+@keyframes gBurst{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--bx),var(--by)) scale(1.2) rotate(var(--r))}}
+/* カード */
+#gcx.gfx .g-stage{position:absolute;inset:0;z-index:10}
+#gcx.gfx .g-card{position:absolute;left:0;top:0;width:var(--cw);opacity:0;transform:translate(var(--x),calc(var(--y) - 100vh)) rotate(var(--r));transition:transform .62s cubic-bezier(.2,1.15,.4,1),opacity .25s;will-change:transform}
+#gcx.gfx.en-rise .g-card{transform:translate(var(--x),calc(var(--y) + 100vh)) rotate(var(--r))}
+#gcx.gfx.en-side .g-card{transform:translate(calc(var(--x) + var(--sx)),var(--y)) rotate(calc(var(--r) * 6))}
+#gcx.gfx.en-zoom .g-card{transform:translate(var(--x),var(--y)) scale(.1) rotate(var(--r))}
+#gcx.gfx .g-card.in{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+#gcx.gfx .g-card .card{width:100%!important;margin:0!important}
+#gcx.gfx.s3 .g-card .card{box-shadow:0 0 0 1.5px var(--c1),0 14px 40px -8px color-mix(in srgb,var(--c1) 60%,transparent);transition:box-shadow .8s}
+/* 文字 */
+#gcx.gfx .g-title{position:absolute;left:12px;right:12px;top:calc(var(--below) + 22px);margin:0;text-align:center;font-size:clamp(26px,9vw,44px);line-height:1.15;color:#fff;z-index:30;text-shadow:0 0 18px color-mix(in srgb,var(--c1) 70%,transparent),0 2px 0 #0006}
+#gcx.gfx .g-title span{display:inline-block;opacity:0;transform:translateY(-18px) scale(1.3)}
+#gcx.gfx.s2 .g-title span{animation:gChar .5s cubic-bezier(.2,1.5,.4,1) calc(var(--i) * .06s) forwards}
+@keyframes gChar{to{opacity:1;transform:none}}
+#gcx.gfx.ft-serif .g-title{font-family:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;font-style:italic;font-weight:400}
+#gcx.gfx.ft-mincho .g-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;letter-spacing:.12em}
+#gcx.gfx.ft-round .g-title{font-weight:900;letter-spacing:.04em}
+#gcx.gfx.ft-mono .g-title{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.1em}
+#gcx.gfx .g-catch{position:absolute;left:16px;right:16px;top:calc(var(--below) + 22px + clamp(26px,9vw,44px) * 1.2 + 10px);margin:0;text-align:center;font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--c2);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;z-index:30;text-shadow:0 1px 8px #000a}
+#gcx.gfx.s3 .g-catch{opacity:1;transform:none}
+#gcx.gfx .g-sub{position:absolute;left:0;right:0;top:calc(var(--below) + 22px + clamp(26px,9vw,44px) * 1.2 + 38px);margin:0;text-align:center;font-size:11.5px;letter-spacing:.1em;color:#ffffffb0;opacity:0;transition:opacity .6s;z-index:30}
+#gcx.gfx.s4 .g-sub{opacity:1}
+#gcx.gfx .g-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50}
+#gcx.gfx.s3 .g-flash{animation:gFlash .7s ease-out}
+@keyframes gFlash{0%{opacity:.85}100%{opacity:0}}
+/* 仕掛け */
+.x-waves{position:absolute;left:0;right:0;bottom:0;height:20vh;z-index:6;overflow:hidden}
+.x-waves i{position:absolute;left:0;bottom:calc(var(--i) * -3vh);width:200%;height:16vh;opacity:calc(.75 - var(--i) * .18);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20q25-16 50 0t50 0 50 0 50 0V40H0z' fill='%237fd3ea'/%3E%3C/svg%3E") repeat-x 0 0/50% 100%;animation:gWave calc(5s + var(--i) * 2s) linear infinite;transform-origin:bottom}
+.gf-waves.s3 .x-waves i{animation-duration:2.2s}
+@keyframes gWave{to{transform:translateX(-50%)}}
+.x-swords i{position:absolute;left:50%;top:var(--emy);width:min(56vw,230px);aspect-ratio:1;margin:calc(min(56vw,230px) / -2) 0 0 calc(min(56vw,230px) / -2);background:center/contain no-repeat;opacity:0;z-index:4;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.x-swords .l{transform:translateX(-80vw) rotate(-45deg)}.x-swords .r{transform:translateX(80vw) rotate(45deg)}
+.gf-swords.s3 .x-swords i{opacity:.95}.gf-swords.s3 .x-swords .l{transform:rotate(-45deg)}.gf-swords.s3 .x-swords .r{transform:rotate(45deg)}
+.x-paint i{position:absolute;left:var(--x);top:var(--y);width:34vw;max-width:170px;aspect-ratio:1;margin-left:-17vw;background:center/contain no-repeat;opacity:0;transform:scale(0) rotate(0);z-index:3}
+.gf-paint.s3 .x-paint i{animation:gSplat .5s cubic-bezier(.2,1.6,.4,1) var(--d) forwards}
+@keyframes gSplat{to{opacity:.85;transform:scale(1) rotate(25deg)}}
+.x-staff i{position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c1) 70%,transparent) 20% 80%,transparent);transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.8,.3,1);z-index:3}
+.gf-staff.s0 .x-staff i{transform:scaleX(1)}
+.x-steps i{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;background:center/contain no-repeat;opacity:0;transform:rotate(var(--r)) scale(.6);z-index:6}
+.gf-steps.s0 .x-steps i{animation:gStep .35s ease-out var(--d) forwards}
+@keyframes gStep{to{opacity:.85;transform:rotate(var(--r)) scale(1)}}
+.x-meteor i{position:absolute;left:var(--x);top:var(--y);width:2px;height:120px;background:linear-gradient(180deg,transparent,#fff);transform:rotate(40deg) translateY(-30vh);opacity:0;z-index:3}
+.gf-meteor.s0 .x-meteor i{animation:gMet var(--t) linear var(--d) infinite}
+@keyframes gMet{0%{opacity:0;transform:rotate(40deg) translateY(-30vh)}15%{opacity:1}100%{opacity:0;transform:rotate(40deg) translateY(110vh)}}
+.x-curtain i{position:absolute;top:0;bottom:0;width:52%;z-index:45;background:repeating-linear-gradient(90deg,#7a0a1c 0 18px,#a3122b 18px 30px,#5a0614 30px 40px);transition:transform 1s cubic-bezier(.6,0,.3,1) .15s}
+.x-curtain .l{left:0}.x-curtain .r{right:0}
+.gf-curtain.s0 .x-curtain .l{transform:translateX(-102%)}.gf-curtain.s0 .x-curtain .r{transform:translateX(102%)}
+.x-orbs{position:absolute;left:50%;top:var(--emy);width:0;height:0;z-index:4;opacity:0;transition:opacity .6s}
+.gf-orbs.s0 .x-orbs{opacity:1;animation:gRay 6s linear infinite}
+.gf-orbs.s3 .x-orbs{animation-duration:1.6s}
+.x-orbs i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;transform:rotate(calc(var(--i) * 60deg)) translateY(min(-38vw,-150px))}
+.x-split i{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--c2);transform:scaleY(0);transition:transform .8s;z-index:3}
+.gf-split.s0 .x-split i{transform:scaleY(1)}
+.gf-split.s3 .x-split i{transform:scaleY(1) rotate(180deg)}
+.x-aurora i{position:absolute;left:-30%;right:-30%;top:calc(4% + var(--i) * 7%);height:26%;opacity:0;z-index:2;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 45%,transparent) 50%,transparent);border-radius:50%;transition:opacity 1.2s}
+.gf-aurora.s0 .x-aurora i{opacity:.8;animation:gAur calc(6s + var(--i) * 2s) ease-in-out infinite alternate}
+@keyframes gAur{from{transform:translateX(-8%) skewY(-4deg)}to{transform:translateX(8%) skewY(4deg)}}
+.x-wings i{position:absolute;top:var(--emy);width:min(62vw,290px);aspect-ratio:1;margin-top:calc(min(62vw,290px) / -1.5);background:center/contain no-repeat;opacity:0;z-index:3;transition:transform .9s cubic-bezier(.2,1.2,.4,1),opacity .5s}
+.x-wings .l{right:calc(50% + 40px);transform-origin:100% 80%;transform:scaleX(-1) scale(.1) rotate(30deg)}
+.x-wings .r{left:calc(50% + 40px);transform-origin:0 80%;transform:scale(.1) rotate(-30deg)}
+.gf-wings.s3 .x-wings i{opacity:.95}.gf-wings.s3 .x-wings .l{transform:scaleX(-1) rotate(-8deg)}.gf-wings.s3 .x-wings .r{transform:rotate(-8deg)}
+.x-bars i{position:absolute;top:-4%;bottom:-4%;left:var(--x);width:10px;z-index:40;border-radius:5px;background:linear-gradient(90deg,#6a6a6a,#e0e0e0 40%,#8a8a8a);box-shadow:0 0 12px #000c;transition:transform .9s cubic-bezier(.4,0,.2,1) var(--d),opacity .9s var(--d)}
+.gf-bars.s3 .x-bars i{transform:translateY(-110vh) rotate(var(--r));opacity:0}
+.gf-bars.s3 .x-bars i:nth-child(even){transform:translateY(110vh) rotate(var(--r))}
+.x-const{position:absolute;left:4%;right:4%;top:2%;width:92%;height:22%;z-index:3}
+.x-const line{stroke:var(--c1);stroke-width:.25;stroke-dasharray:40;stroke-dashoffset:40;opacity:.8}
+.x-const circle{fill:#fff;opacity:0}
+.gf-constellation.s0 .x-const line{animation:gDraw .8s ease var(--d) forwards}
+.gf-constellation.s0 .x-const circle{opacity:1;transition:opacity .6s .3s}
+@keyframes gDraw{to{stroke-dashoffset:0}}
+/* 軽量モード: 動き続けるものを止める */
+html.lite #gcx.gfx .g-rays,html.lite .x-aurora i,html.lite .x-waves i{animation:none!important}
+@media (prefers-reduced-motion:reduce){#gcx.gfx *{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* 演出の更新のお知らせ */
+.gfx-notice{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:99990;translate:-50% 0;display:flex;align-items:center;gap:10px;width:min(92vw,420px);padding:12px 16px;border-radius:16px;border:1.5px solid #f2c86f;background:linear-gradient(110deg,#2a1d10f5,#1a1220f5);color:#f4ead2;font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 34px #000c,0 0 24px #f2c86f55;animation:gnIn .6s cubic-bezier(.2,1.5,.4,1)}
+.gfx-notice::after{content:'';position:absolute;inset:-1.5px;border-radius:16px;box-shadow:0 0 0 2px #f2c86f;opacity:0;animation:gnPulse 1.8s ease-in-out infinite;pointer-events:none}
+.gn-ic{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#1a1206;font-size:16px;background:linear-gradient(180deg,#fff3c4,#f2c86f 60%,#c99a45)}
+.gn-t{display:grid;gap:2px}.gn-t b{font-size:14px;font-weight:900;color:#fff3c4}.gn-t small{font-size:11.5px;color:#d8cfe0}
+@keyframes gnIn{from{opacity:0;transform:translateY(30px)}}
+@keyframes gnPulse{50%{opacity:1}}
+
+#gcx.gfx .gx-foot{z-index:60}
