@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=122">
+<link rel="stylesheet" href="style.css?v=123">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -119,13 +119,25 @@
   <div class="recent" id="recent"></div>
 
   <p id="progress-text" class="progress-text"></p>
+  <section class="req" id="req" aria-labelledby="req-h">
+    <div class="req-glow" aria-hidden="true"></div>
+    <div class="req-eyebrow">REQUEST</div>
+    <h2 id="req-h">推しが、まだいない？</h2>
+    <p class="req-lead">XのIDを送ってください。リクエストの多い歌い手さんから追加します。</p>
+    <label class="req-field"><span class="req-at" aria-hidden="true">@</span><input id="req-id" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="推しのX ID（URLを貼ってもOK）" aria-label="推しのX ID"></label>
+    <label class="req-field req-field-sub"><input id="req-name" type="text" autocomplete="off" maxlength="40" placeholder="名前（わかれば・任意）" aria-label="推しの名前（任意）"></label>
+    <p id="req-msg" class="req-msg" aria-live="polite" hidden></p>
+    <button id="req-send" class="btn btn-main req-send" type="button"><span class="req-send-t">追加をリクエスト</span></button>
+    <p class="req-note">歌ってみた・カバー動画を投稿している方が対象です。リクエストは集計のみに使い、送った人の情報は記録しません。</p>
+    <div id="req-list" class="req-list" hidden></div>
+  </section>
   <aside class="notice">
     <strong>ご利用の前に</strong>
     <dl class="nt">
       <dt>このサイトについて</dt>
       <dd>参考データでプレイできる非公式のファンメイドの試作です。本人・所属団体・Xとは関係ありません。広告や課金はありません。</dd>
       <dt>「歌い手」の範囲</dt>
-      <dd>歌ってみた・カバー動画を投稿している人です（歌ってみた・カバー動画を出しているVTuberを含みます）。追加してほしい歌い手様がいる場合は、𝕏ポスト投稿へのリプライでお知らせください。</dd>
+      <dd>歌ってみた・カバー動画を投稿している人です（歌ってみた・カバー動画を出しているVTuberを含みます）。追加してほしい歌い手様は、上の「推しが、まだいない？」から X IDでリクエストできます。</dd>
       <dt>掲載している情報</dt>
       <dd>各歌い手のX（旧Twitter）の公開プロフィールをもとにしています。誤りを含むことがあります。参照元はカード詳細で確認できます。</dd>
       <dt>アイコン</dt>
@@ -257,5 +269,6 @@
 <script src="roster.js?v=41"></script>
 <script src="app.js?v=111"></script>
 <script src="bgm.js?v=6"></script>
+<script src="request.js?v=1"></script>
 </body>
 </html>
