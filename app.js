@@ -3,7 +3,7 @@
 /* 収録データ(roster.js)を元の形に戻す */
 const BASE=ROSTER.map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined}));
 const AVATARS=Object.fromEntries(ROSTER.filter(r=>Number.isInteger(r.a)).map(r=>[r.h.toLowerCase(),r.a]));
-const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=43',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=43';
+const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=44',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=44';
 function hiUp(root){if(!root||window.__lite)return;root.querySelectorAll('.spr[data-a]').forEach(el=>{const i=+el.dataset.a,u=hiUrl(i);if(el.dataset.hi)return;el.dataset.hi='1';const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize='500% 500%';el.style.backgroundPosition=`${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`};im.src=u})}
 const sprStyle=i=>`background-image:url(${atlasUrl(i)});background-size:500% 500%;background-position:${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`;
 const BIOS={};
@@ -280,6 +280,14 @@ const SFX=(()=>{
     gxLand(){if(!ctx())return;const t=ac.currentTime;tone(105,t,.28,{vol:.13,type:'sine',glide:.5,wet:.2});noise(t,.12,{vol:.06,type:'lowpass',f0:1600,wet:.2});tone(1800,t+.02,.08,{vol:.012,type:'triangle',wet:.4})},
     gxRiser(){if(!ctx())return;const t=ac.currentTime;noise(t,1.1,{vol:.07,type:'bandpass',f0:300,f1:5000,q:2,wet:.5});tone(220,t,1.1,{vol:.025,type:'sawtooth',glide:2.2,wet:.5})},
     gxCheer(){if(!ctx())return;const t=ac.currentTime;noise(t,3,{vol:.07,type:'bandpass',f0:800,f1:1300,q:.5,wet:.7});noise(t+.15,2.6,{vol:.045,type:'bandpass',f0:2600,f1:1900,q:.8,wet:.7});[0,.5,1.1].forEach((d,i)=>tone(2100+i*300,t+.3+d,.45,{vol:.012,type:'sine',glide:1.25,wet:.6}))},
+    gArp(ns,type='triangle',step=.09,vol=.03,dur=.7){if(!ctx())return;const t=ac.currentTime;ns.forEach((m,i)=>tone(hz(m),t+i*step,dur,{type,vol,wet:.6}))},
+    gChord(ns,type='triangle',dur=2.6,vol=.02){if(!ctx())return;const t=ac.currentTime;ns.forEach((m,i)=>tone(hz(m),t+i*.02,dur,{type,vol,attack:.25,wet:.8}));tone(hz(ns[0]-12),t,dur,{vol:.05,type:'sine',attack:.2,wet:.4})},
+    gBells(ns,step=.12){if(!ctx())return;const t=ac.currentTime;ns.forEach((m,i)=>bell(m,t+i*step,.03,1.4))},
+    gTick(n=6,gap=.12,f=3200){if(!ctx())return;const t=ac.currentTime;for(let i=0;i<n;i++)noise(t+i*gap,.025,{vol:.05,type:'highpass',f0:f,wet:.2})},
+    gWave(){if(!ctx())return;const t=ac.currentTime;noise(t,2.4,{vol:.09,type:'lowpass',f0:300,f1:1400,q:.6,wet:.7});noise(t+1,1.6,{vol:.06,type:'lowpass',f0:1400,f1:300,q:.6,wet:.7})},
+    gChain(){if(!ctx())return;const t=ac.currentTime;for(let i=0;i<7;i++){const at=t+i*.05+Math.random()*.03;tone(1800+Math.random()*1600,at,.12,{vol:.015,type:'square',wet:.5});noise(at,.04,{vol:.05,type:'bandpass',f0:5000,q:3,wet:.4})}},
+    gSwoosh(){if(!ctx())return;const t=ac.currentTime;noise(t,.6,{vol:.08,type:'bandpass',f0:500,f1:6000,q:1.5,wet:.5})},
+    gClang(){if(!ctx())return;const t=ac.currentTime;[1,2.76,5.4].forEach((k,i)=>tone(420*k,t,1.2,{vol:.03/(i+1),type:'sine',wet:.7}));noise(t,.08,{vol:.12,type:'highpass',f0:3000,wet:.5})},
     atrRain(dur=4){if(!ctx())return;const t=ac.currentTime;noise(t,dur,{vol:.06,type:'highpass',f0:2600,f1:3200,q:.4,wet:.5});noise(t,dur,{vol:.05,type:'lowpass',f0:700,f1:500,q:.3,wet:.6});for(let i=0;i<Math.floor(dur*9);i++){const at=t+Math.random()*dur,f=900+Math.random()*1400;tone(f,at,.05,{vol:.006+Math.random()*.008,type:'sine',glide:1.6,wet:.4})}},
     atrDrop(){if(!ctx())return;const t=ac.currentTime;tone(700+Math.random()*200,t,.12,{vol:.05,type:'sine',glide:2.1,wet:.6});tone(1800,t+.02,.06,{vol:.01,type:'triangle',wet:.5})},
     atrThunder(){if(!ctx())return;const t=ac.currentTime;noise(t,2.2,{vol:.14,type:'lowpass',f0:500,f1:60,q:.7,wet:.8});tone(48,t,1.6,{vol:.12,type:'sine',glide:.7,wet:.4})},
@@ -1027,7 +1035,7 @@ function playGroup(g){g=g||gcQueue.shift();if(!g)return;const box=$('#gcomp');
   const root=document.createElement('div');root.id='gcx';root.className='A';box.appendChild(root);
   root.insertAdjacentHTML('beforeend','<span class="gx-skip">TAP TO SKIP</span>');
   if(!box.open)box.showModal();
-  const p=(window.ATR_UNIT===g&&window.atrStage?window.atrStage:gxStage)(root,g,mem,R);
+  const p=(window.ATR_UNIT===g&&window.atrStage?window.atrStage:window.GFX&&window.GFX[g]&&window.gfxStage?window.gfxStage:gxStage)(root,g,mem,R);
   const xb=()=>root.querySelector('.gx-x'),cb=()=>root.querySelector('.gx-close');
   const wire=()=>{const x=xb(),c=cb();if(x&&!x._w){x._w=1;x.onclick=e=>{e.stopPropagation();shareNow('group',mem)}}if(c&&!c._w){c._w=1;c.onclick=e=>{e.stopPropagation();closeGroup()}}};wire();
   root.addEventListener('click',e=>{if(e.target.closest('button'))return;if(!R.skip&&!root.classList.contains('end')){R.skip=true;root.querySelectorAll('.gx-slot').forEach(s=>s.classList.add('drop'))}});
