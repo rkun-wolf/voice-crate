@@ -5,7 +5,7 @@ const NEWS=[
     ['リクエストの推しを追加','追加リクエストで届いた推しを収録しました'],
     ['アップデート情報の改良','まだ出会っていない人のアイコンは「?」で隠すようにしました']
    ],
-   adds:["hachimaru_bee", "azxslv", "amtk_tns", "SiMcas1127", "laiN_zr9", "amasesaku", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "9ria_00", "_mlcks", "qyth_mogumogu", "Rinkassu", "lucky_proinkya", "iani7i", "lied_lied2525", "iori_shinomiya", "bigmaumau", "_mugichaoisii", "utautaumira", "x_xnu4_", "ramune_utaite", "yukuefumei404", "shiki_49", "rukawagod", "Ka_na_u_dayo"]},
+   adds:["hachimaru_bee", "amtk_tns", "SiMcas1127", "laiN_zr9", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "9ria_00", "qyth_mogumogu", "Rinkassu", "lied_lied2525", "iori_shinomiya", "bigmaumau", "_mugichaoisii", "utautaumira", "x_xnu4_", "ramune_utaite", "yukuefumei404", "shiki_49", "Ka_na_u_dayo"]},
   {id:'2026-12-01',date:'2026.12.01',title:'大型アップデート',
    feats:[
     ['推しの追加リクエスト','ガチャ画面の下から、まだいない推しをX IDで送れるようになりました'],
