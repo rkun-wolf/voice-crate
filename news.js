@@ -1,0 +1,50 @@
+/* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
+const NEWS=[
+  {id:'2026-12-01',date:'2026.12.01',title:'大型アップデート',
+   feats:[
+    ['推しの追加リクエスト','ガチャ画面の下から、まだいない推しをX IDで送れるようになりました'],
+    ['絆が全10段階に','「常連」の上に「神推し」まで。段階が上がるたびにptがもらえます'],
+    ['推しの指名パック','出会った推しを1枚確定で引けるパック。10,000pt・1日1回'],
+    ['グループ専用のコンプリート演出','19グループとAfter the Rainにそれぞれの演出。図鑑のグループ別から何度でも見返せます'],
+    ['スマホが軽く','発熱・カクつきを抑えました'],
+    ['共有画像の修正','推しカードを共有したときにアイコンが出ないことがあったのを直しました'],
+    ['自動で最新版に','更新があると「最新版に更新中…」が出て自動で読み込み直します'],
+    ['アップデート情報','このボタンから、追加された機能と新しく入った歌い手を見られます']
+   ],
+   adds:['_Nemo_Revival_','hirg_sayu66','III_I_7','ranranranmakun','xx_trst_xxx','pLume_xxx_','_koebicha_n','out_inside_','Rune101003','Bismath_sinG','TERA_xxx_666','Lazuli_i_i_i','T4ile_uta','sainana16','bamu_facteur','Shu_Dollaz','Uiaxz','amenuma_uta','kerantimu_syoto','hideya_hamakawa','bonubonu1024','Amagqmi_Nia','tsukinone_ureu','Koyomi__777','1NoRi_no1','lira_liar538','M1uRu_','u_4O4_','naki_musan','Amn_Ry_','Sakuya_UTAU','unefle_yua','11sn_4','fukudaga','myth_hydrangea','_Gom_','rull0ll','BEMA_virtual','Lah__2525','SNSK_rt','_7maru7_']}
+];
+(()=>{
+  const SEEN='vc-news-seen',$=s=>document.querySelector(s);
+  const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const latest=NEWS[0];if(!latest)return;
+  const btn=$('#news-open'),dlg=$('#news'),body=$('#news-body');if(!btn||!dlg||!body)return;
+  const isNew=()=>lsGet(SEEN)!==latest.id;
+  const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const find=h=>{try{const l=h.toLowerCase();return artists().find(a=>key(a)===l)}catch(_){return null}};
+  function paintBtn(){
+    const n=latest.adds.length,f=latest.feats.length;
+    btn.querySelector('.news-sub').textContent=`${latest.date} ・ 新機能${f} ・ 追加${n}名`;
+    btn.classList.toggle('is-new',isNew());
+  }
+  function entry(n,open){
+    const people=n.adds.map(find).filter(Boolean);
+    const own=people.filter(a=>{try{return owns(key(a))}catch(_){return 0}}).length;
+    let m;const chips=people.map(a=>{const t=tier(a.followers),k=key(a),o=owns(k);
+      return `<button class="nw-p${o?' own':''}" data-k="${e(k)}" style="--t:${t.color}"><span class="nw-av">${avatarHtml(a)}</span><b class="rk">${e(t.id)}</b><span class="nw-n">${e(((m=a.name.replace(/[@＠].*$/,'').trim()).length>=2?m:a.name))}</span>${o?'<i class="nw-ok">出会った</i>':''}</button>`}).join('');
+    return `<details class="nw-e"${open?' open':''}><summary><span class="nw-d">${e(n.date)}</span><b>${e(n.title)}</b><span class="nw-s">新機能${n.feats.length} ・ 追加${people.length}名</span></summary>
+      ${n.feats.length?`<h3 class="nw-h">新しい機能</h3><ol class="nw-f">${n.feats.map(([t,d])=>`<li><b>${e(t)}</b><span>${e(d)}</span></li>`).join('')}</ol>`:''}
+      ${people.length?`<h3 class="nw-h">新しく入った歌い手 <small>${people.length}名(うち出会った ${own}名)</small></h3><div class="nw-g">${chips}</div><p class="nw-note">タップでカードを確認できます</p>`:''}
+    </details>`;
+  }
+  function open(){
+    body.innerHTML=NEWS.map((n,i)=>entry(n,i===0)).join('');
+    try{hiUp(body)}catch(_){}
+    dlg.showModal();lsSet(SEEN,latest.id);paintBtn();
+  }
+  body.addEventListener('click',ev=>{const p=ev.target.closest('.nw-p');if(!p)return;try{detail(p.dataset.k)}catch(_){}});
+  btn.addEventListener('click',open);
+  dlg.querySelector('.close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
+  paintBtn();
+  window.__news={open,NEWS};
+})();
