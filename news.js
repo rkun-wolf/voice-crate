@@ -3,7 +3,8 @@ const NEWS=[
   {id:'2026-12-01b',date:'2026.12.01',title:'リクエスト分を追加',
    feats:[
     ['リクエストの推しを追加','追加リクエストで届いた推しのうち、歌ってみた・カバー動画を投稿していて、今も活動している人を収録しました'],
-    ['アップデート情報の改良','まだ出会っていない人のアイコンは「?」で隠すようにしました']
+    ['アップデート情報の改良','まだ出会っていない人のアイコンは「?」で隠すようにしました'],
+    ['追加の条件を掲載','「ご利用の前に」の「歌い手」の範囲に、追加の条件をまとめました']
    ],
    adds:["hachimaru_bee", "amtk_tns", "SiMcas1127", "laiN_zr9", "hoccasansei", "konami2539", "senponpoko", "boruboxutau_sub", "nekono_utage", "araseitou2525", "Hiura_Kuro", "qyth_mogumogu", "Rinkassu", "lied_lied2525", "iori_shinomiya", "_mugichaoisii", "utautaumira", "x_xnu4_", "yukuefumei404", "shiki_49", "Ka_na_u_dayo", "azxslv", "iani7i", "rukawagod"]},
   {id:'2026-12-01',date:'2026.12.01',title:'大型アップデート',

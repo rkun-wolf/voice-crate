@@ -2430,3 +2430,11 @@ html.idle .news-new{animation:none}
 .nw-note{font-size:11px;opacity:.55;margin:8px 0 0;text-align:center}
 .nw-q{display:grid;place-items:center;width:100%;height:100%;font-style:normal;font-size:24px;font-weight:900;color:color-mix(in srgb,var(--t) 80%,#fff);background:radial-gradient(circle at 50% 35%,#2a2438,#120f19)}
 .nw-p:not(.own) .nw-av{filter:none}
+/* ご利用の前に: 追加の条件(開閉) */
+.nt-more{margin-top:8px;border:1px solid var(--line2);border-radius:12px;background:#ffffff06;overflow:hidden}
+.nt-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;font-weight:700;font-size:12.5px;color:var(--text)}
+.nt-more summary::-webkit-details-marker{display:none}
+.nt-more summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7;transition:transform .2s}
+.nt-more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.nt-more ul{margin:0;padding:2px 14px 12px 28px;display:grid;gap:7px}
+.nt-more li{font-size:12px;line-height:1.6;opacity:.85}
