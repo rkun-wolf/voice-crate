@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=118">
+<link rel="stylesheet" href="style.css?v=120">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -244,7 +244,7 @@
 
 <dialog id="detail" class="sheet"><div class="dialog-head"><h2>歌い手カード</h2><button class="close pill round" aria-label="閉じる">×</button></div><div id="detail-body"></div></dialog>
 <dialog id="rates" class="sheet"><div class="dialog-head"><h2 id="rates-pack">提供割合</h2><button class="close pill round" aria-label="閉じる">×</button></div><ul id="rates-feat" class="si-feat"></ul><p>まずレア度を抽選し、そのレア度の収録者から均等に選びます（パックの特徴がある場合はそれに従います）。確率は今選んでいるパックのものです。パックを切り替えると変わります。</p><div id="rates-body"></div><p>収録のないレア度を除き、残った割合を合計100%に換算しています。レア度は収録時のフォロワー数で判定します。</p></dialog>
-<dialog id="unlock" class="unlock"><div class="unlock-card"><small>NEW PACK UNLOCKED</small><b id="unlock-name"></b><p id="unlock-text"></p><button class="btn btn-main" id="unlock-ok">使ってみる</button><button class="text-btn" id="unlock-later">あとで</button><button class="share-mini" id="unlock-share">𝕏 解放をポスト</button></div></dialog>
+<dialog id="unlock" class="unlock"><div class="unlock-card"><small>NEW PACK UNLOCKED</small><b id="unlock-name"></b><p id="unlock-text"></p><button class="btn btn-main" id="unlock-ok">使ってみる</button><div class="unlock-sub"><button class="text-btn" id="unlock-later">あとで</button><button class="share-mini unlock-x" id="unlock-share" aria-label="パック解放をXでポスト" title="Xでポスト">𝕏</button></div></div></dialog>
 <dialog id="ask" class="sheet ask"><p id="ask-text"></p><div class="row-btns"><button class="btn btn-ghost" id="ask-no">やめる</button><button class="btn btn-main" id="ask-yes">はい</button></div></dialog>
 <dialog id="viewer" class="viewer" aria-label="カードを全画面で表示"><div class="viewer-glow" aria-hidden="true"></div><button class="viewer-close-top" id="viewer-close-top" aria-label="閉じる">×</button><div class="viewer-stage" id="viewer-stage"></div><div class="viewer-bar"><a class="viewer-x" id="viewer-x" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> 本人のXを開く</a><button class="pill" id="viewer-share">Xでポスト</button><button class="pill" id="viewer-detail">詳細・推しの棚</button><button class="pill" id="viewer-close">閉じる</button></div></dialog>
 <dialog id="sharebox" class="sharebox" aria-label="Xでシェア"><div class="share-in"><h2>Xでシェア</h2><img id="share-img" alt="シェア用の画像"><p id="share-status" class="share-status"></p><pre id="share-text" class="share-text"></pre><div class="share-acts"><button id="share-native" class="btn btn-main" hidden>画像ごと共有する</button><a id="share-x" class="btn btn-main share-x" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span> ポストする</a><button id="share-close" class="btn btn-ghost">閉じる</button></div></div></dialog>
