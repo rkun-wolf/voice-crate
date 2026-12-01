@@ -2302,3 +2302,5 @@ html.lite #gcx.gfx .g-rays,html.lite .x-aurora i,html.lite .x-waves i{animation:
 @keyframes gnPulse{50%{opacity:1}}
 
 #gcx.gfx .gx-foot{z-index:60}
+/* 紋章の後ろに柔らかい光(動かない画像なので軽い) */
+#gcx.gfx .g-em::before{content:'';position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 45%,transparent),color-mix(in srgb,var(--c1) 12%,transparent) 55%,transparent)}

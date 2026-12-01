@@ -40,6 +40,17 @@ const ICON={
   hood:(a,b)=>S(`<path d="M50 10c22 0 36 18 36 40v40H14V50c0-22 14-40 36-40z" fill="${a}"/><path d="M50 22c14 0 24 12 24 28v8H26v-8c0-16 10-28 24-28z" fill="${b}"/><path d="M40 58v20M60 58v20" stroke="${b}" stroke-width="3"/>`),
   polaris:(a,b)=>S(`<path d="M50 0l7 43 43 7-43 7-7 43-7-43L0 50l43-7z" fill="${a}"/><path d="M50 26l3 21 21 3-21 3-3 21-3-21-21-3 21-3z" fill="${b}"/>`),
 };
+
+/* ---- 立体化: 面のグラデーション・上側のツヤ・落ち影・縁の光を足す(画像は最初に1回だけ描かれる) ---- */
+const hx=c=>{c=String(c||'#888').replace('#','');if(c.length===3)c=[...c].map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(c.slice(i,i+2),16)||0)};
+const mix=(c,t,k)=>{const a=hx(c),b=hx(t);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const recolor=(body,col)=>body.replace(/(fill|stroke)="(?!none)[^"]*"/g,`$1="${col}"`);
+function art(name,a,b){
+  const raw=ICON[name]('url(#A)','url(#B)'),vb=(raw.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 100 100',body=raw.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const [vx,vy,vw,vh]=vb.split(' ').map(Number);
+  const g=(id,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${mix(c,'#ffffff',.55)}"/><stop offset=".42" stop-color="${mix(c,'#000000',0)}"/><stop offset="1" stop-color="${mix(c,'#000000',.5)}"/></linearGradient>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx-6} ${vy-6} ${vw+14} ${vh+16}"><defs>${g('A',a)}${g('B',b)}<linearGradient id="H" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".38" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feMorphology operator="erode" radius="1.4" in="SourceAlpha" result="e"/><feComposite in="SourceAlpha" in2="e" operator="out"/></filter><mask id="M" maskUnits="userSpaceOnUse" x="${vx-6}" y="${vy-6}" width="${vw+14}" height="${vh+16}">${recolor(body,'#fff')}</mask></defs><g transform="translate(3 6)" opacity=".5" filter="url(#sh)">${recolor(body,'#000')}</g>${body}<rect x="${vx-6}" y="${vy-6}" width="${vw+14}" height="${vh*.62}" fill="url(#H)" mask="url(#M)"/><g filter="url(#rim)" opacity=".55" transform="translate(-.6 -.8)">${recolor(body,'#fff')}</g></svg>`;
+}
 const uri=svg=>`url('data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g,'%27')}')`;
 
 /* ---- 各グループの演出設定 ----
@@ -66,23 +77,23 @@ const GFX={
  'めろんぱーかー':{cap:'MELON PARKA',bg:'radial-gradient(80% 60% at 50% 40%,#14331a,#0c1a0c 65%)',bg2:'radial-gradient(70% 55% at 50% 40%,#f2ffd9,#8fd65a 35%,#1a3a14 70%)',c1:'#9be36f',c2:'#ffb36b',em:'melon',ec:['#9be36f','#2a5a1a'],pt:'melon',pc:['#ffb36b','#9be36f'],mo:'fall',fx:'rays',en:'fall',font:'round',tag:'フードをかぶって、全員集合',snd:{type:'square',arp:[67,71,74,76,79],ch:[55,62,67,71],kind:'chip'}},
  'すたぽら':{cap:'STARLIGHT POLARIS',bg:'radial-gradient(90% 70% at 50% 10%,#122450,#040a1c 70%)',bg2:'radial-gradient(70% 55% at 50% 35%,#fffbe8,#6a88d8 35%,#0a1430 75%)',c1:'#fff3c4',c2:'#9fd8ff',em:'polaris',ec:['#fff3c4','#ffffff'],pt:'star',pc:['#fff3c4','#9fd8ff'],mo:'drift',fx:'constellation',en:'rise',font:'serif',tag:'北極星は、いつもここで光る',snd:{type:'sine',arp:[76,81,83,88,93],ch:[64,69,71,76],kind:'bells'}},
 };
-window.GFX=GFX;
+window.GFX=GFX;window.GFX_ART=(n,a,b)=>art(n,a,b);
 
 /* ---- 仕掛け(fx) ---- */
 function fxHtml(T,W,H,lite){
   const n=lite?.5:1;
   switch(T.fx){
     case 'waves':return `<div class="x-waves">${[0,1,2].map(i=>`<i style="--i:${i}"></i>`).join('')}</div>`;
-    case 'swords':return `<div class="x-swords"><i class="l" style="background-image:${uri(ICON.sword(T.ec[0],T.ec[1]))}"></i><i class="r" style="background-image:${uri(ICON.sword(T.ec[0],T.ec[1]))}"></i></div>`;
-    case 'paint':return `<div class="x-paint">${T.pc.map((c,i)=>`<i style="--c:${c};--x:${(10+i*16)}%;--y:${(20+((i*37)%55))}%;--d:${i*.07}s;background-image:${uri(ICON.splat(c,'#fff'))}"></i>`).join('')}</div>`;
+    case 'swords':return `<div class="x-swords"><i class="l" style="background-image:${uri(art('sword',T.ec[0],T.ec[1]))}"></i><i class="r" style="background-image:${uri(art('sword',T.ec[0],T.ec[1]))}"></i></div>`;
+    case 'paint':return `<div class="x-paint">${T.pc.map((c,i)=>`<i style="--c:${c};--x:${(10+i*16)}%;--y:${(20+((i*37)%55))}%;--d:${i*.07}s;background-image:${uri(art('splat',c,'#ffffff'))}"></i>`).join('')}</div>`;
     case 'staff':return `<div class="x-staff">${[0,1,2,3,4].map(i=>`<i style="top:${34+i*3.2}%"></i>`).join('')}</div>`;
-    case 'steps':return `<div class="x-steps">${Array.from({length:8},(_,i)=>`<i style="--x:${8+i*11}%;--y:${86-(i%2)*5}%;--r:${78}deg;--d:${i*.16}s;background-image:${uri(ICON.foot(i%2?T.c1:T.c2,'#000'))}"></i>`).join('')}</div>`;
+    case 'steps':return `<div class="x-steps">${Array.from({length:8},(_,i)=>`<i style="--x:${8+i*11}%;--y:${86-(i%2)*5}%;--r:${78}deg;--d:${i*.16}s;background-image:${uri(art('foot',i%2?T.c1:T.c2,'#000000'))}"></i>`).join('')}</div>`;
     case 'meteor':return `<div class="x-meteor">${Array.from({length:Math.round(10*n)},()=>`<i style="--x:${(Math.random()*120).toFixed(0)}%;--y:${(Math.random()*40-20).toFixed(0)}%;--d:${(Math.random()*2.2).toFixed(2)}s;--t:${(.7+Math.random()*.6).toFixed(2)}s"></i>`).join('')}</div>`;
     case 'curtain':return `<div class="x-curtain"><i class="l"></i><i class="r"></i></div>`;
     case 'orbs':return '';
     case 'split':return `<div class="x-split"><i></i></div>`;
     case 'aurora':return `<div class="x-aurora">${['#6fe3b4','#7fd3ea','#b897ff'].map((c,i)=>`<i style="--c:${c};--i:${i}"></i>`).join('')}</div>`;
-    case 'wings':return `<div class="x-wings"><i class="l" style="background-image:${uri(ICON.wing(T.ec[0],T.ec[1]))}"></i><i class="r" style="background-image:${uri(ICON.wing(T.ec[0],T.ec[1]))}"></i></div>`;
+    case 'wings':return `<div class="x-wings"><i class="l" style="background-image:${uri(art('wing',T.ec[0],T.ec[1]))}"></i><i class="r" style="background-image:${uri(art('wing',T.ec[0],T.ec[1]))}"></i></div>`;
     case 'bars':return `<div class="x-bars">${Array.from({length:9},(_,i)=>`<i style="--x:${4+i*11.5}%;--r:${(i-4)*9}deg;--d:${Math.abs(i-4)*.04}s"></i>`).join('')}</div>`;
     case 'constellation':{const P=[[18,18],[34,12],[48,20],[62,10],[80,16],[70,28],[50,6]];return `<svg class="x-const" viewBox="0 0 100 40" preserveAspectRatio="none">${P.slice(0,-1).map((p,i)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${P[i+1][0]}" y2="${P[i+1][1]}" style="--d:${i*.12}s"/>`).join('')}${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".9"/>`).join('')}</svg>`}
     default:return '';
@@ -105,12 +116,12 @@ async function gfxStage(root,g,mem,R){
   const cw=Math.min(n<=4?118:104,(W-20)/(cols*.86+.2));root.style.setProperty('--cw',cw+'px');
   const pn=Math.round((lite?10:20)*(T.mo==='burst'?1:.9));
   const parts=Array.from({length:pn},(_,i)=>{const c=T.pc[i%T.pc.length],a=Math.random()*Math.PI*2,d=.35+Math.random()*.65;
-    return `<i style="--bx:${(Math.cos(a)*d*W*.55).toFixed(0)}px;--by:${(Math.sin(a)*d*H*.42).toFixed(0)}px;--x:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*(T.mo==='burst'?.25:2.4)).toFixed(2)}s;--t:${(3+Math.random()*3).toFixed(2)}s;--s:${(16+Math.random()*18).toFixed(0)}px;--r:${(Math.random()*360)|0}deg;background-image:${uri(ICON[T.pt](c,T.pc[(i+1)%T.pc.length]===c?'#fff':'#ffffffcc'))}"></i>`}).join('');
+    return `<i style="--bx:${(Math.cos(a)*d*W*.55).toFixed(0)}px;--by:${(Math.sin(a)*d*H*.42).toFixed(0)}px;--x:${(Math.random()*100).toFixed(1)}%;--d:${(Math.random()*(T.mo==='burst'?.25:2.4)).toFixed(2)}s;--t:${(3+Math.random()*3).toFixed(2)}s;--s:${(16+Math.random()*18).toFixed(0)}px;--r:${(Math.random()*360)|0}deg;background-image:${uri(art(T.pt,c,T.pc[(i+1)%T.pc.length]===c?'#ffffff':'#f4f4f4'))}"></i>`}).join('');
   const title=[...g].map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':esc(c)}</span>`).join('');
   root.insertAdjacentHTML('beforeend',`<div class="g-bg" style="background:${T.bg}"></div><div class="g-bg2" style="background:${T.bg2}"></div>
     ${fxHtml(T,W,H,lite)}
     <div class="g-rays"></div>
-    <div class="g-em" style="background-image:${uri(ICON[T.em](T.ec[0],T.ec[1]))}"></div>
+    <div class="g-em" style="background-image:${uri(art(T.em,T.ec[0],T.ec[1]))}"></div>
     ${T.fx==='orbs'?`<div class="x-orbs">${T.pc.map((c,i)=>`<i style="--i:${i};background:radial-gradient(circle at 35% 30%,#fff,${c} 45%,transparent 72%)"></i>`).join('')}</div>`:''}
     <div class="g-parts mo-${T.mo}">${parts}</div>
     <p class="g-cap">${esc(T.cap)}</p>
@@ -118,7 +129,7 @@ async function gfxStage(root,g,mem,R){
     <h2 class="g-title">${title}</h2><p class="g-catch">${esc(T.tag)}</p><p class="g-sub">${n}人全員と出会った ・ GROUP COMPLETE</p>
     <div class="g-flash"></div>
     <div class="gx-foot"><button class="gx-x" aria-label="Xでポスト">𝕏</button><button class="gx-close">閉じる</button></div>`);
-  if(T.em==='clock'){const em=root.querySelector('.g-em');em.style.backgroundImage='';em.innerHTML=ICON.clock(T.ec[0],T.ec[1]);em.classList.add('svg')}
+  if(T.em==='clock'){const em=root.querySelector('.g-em');em.style.backgroundImage='';em.innerHTML=art('clock',T.ec[0],T.ec[1]);em.classList.add('svg')}
   // カード配置
   const st=root.querySelector('.g-stage');let top=H*.16,k=0,maxH=0;const slots=[];
   const ord=[...mem];
