@@ -2304,3 +2304,90 @@ html.lite #gcx.gfx .g-rays,html.lite .x-aurora i,html.lite .x-waves i{animation:
 #gcx.gfx .gx-foot{z-index:60}
 /* 紋章の後ろに柔らかい光(動かない画像なので軽い) */
 #gcx.gfx .g-em::before{content:'';position:absolute;inset:-18%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 45%,transparent),color-mix(in srgb,var(--c1) 12%,transparent) 55%,transparent)}
+/* ===== 発熱対策 =====
+   ・8秒触らないと、ホーム画面の飾りの動きを止める(ガチャ演出などの画面は止めない)
+   ・すりガラス(backdrop-filter)は画面全体を毎フレームぼかし直すため、すべて使わず濃い色で代わりにする */
+html.idle main *,html.idle main *::before,html.idle main *::after,html.idle .house-lights i,html.idle header *,html.idle header *::after{animation-play-state:paused!important}
+*,*::before,*::after,::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+dialog::backdrop{background:#05030aeb!important}
+header.top{background:#0c0a12f2}
+/* グループ欄: コンプしたグループの演出をいつでも見られるボタン */
+.group-comp{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;font-size:11.5px;letter-spacing:.06em;box-shadow:0 0 12px #f2c86f66;min-height:30px}
+.group-comp .gc-play{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#1a1206;color:#f2c86f;font-size:8px;padding-left:1px}
+.group-comp:active{transform:scale(.95)}
+/* ===== グループ演出: 紋章の登場の動き(個別の translate/rotate/scale で、状態ごとの変形と重ねる) ===== */
+#gcx.gfx.s0 .g-em{animation:.9s cubic-bezier(.2,1.2,.4,1) both}
+#gcx.emv-drop.s0 .g-em{animation-name:emDrop}
+@keyframes emDrop{from{translate:-50% calc(-50% - 70vh)}to{translate:-50% -50%}}
+#gcx.emv-fly.s0 .g-em{animation-name:emFly;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+@keyframes emFly{from{translate:calc(-50% - 80vw) calc(-50% - 60vh);rotate:-30deg}to{translate:-50% -50%;rotate:0deg}}
+#gcx.emv-slide.s0 .g-em{animation-name:emSlide}
+@keyframes emSlide{from{translate:calc(-50% - 110vw) -50%;rotate:-12deg}to{translate:-50% -50%;rotate:0deg}}
+#gcx.emv-rise.s0 .g-em{animation-name:emRise;animation-duration:1.1s}
+@keyframes emRise{from{translate:-50% calc(-50% + 50vh)}to{translate:-50% -50%}}
+#gcx.emv-roll.s0 .g-em{animation-name:emRoll;animation-duration:1s;animation-timing-function:cubic-bezier(.2,.8,.3,1.1)}
+@keyframes emRoll{from{translate:calc(-50% - 70vw) -50%;rotate:-900deg}to{translate:-50% -50%;rotate:0deg}}
+#gcx.emv-spin.s0 .g-em{animation-name:emSpin;animation-duration:1.1s}
+@keyframes emSpin{from{rotate:-200deg;scale:.3}to{rotate:0deg;scale:1}}
+#gcx.emv-pop.s0 .g-em{animation-name:emPop;animation-duration:.7s}
+@keyframes emPop{0%{scale:0}70%{scale:1.15}100%{scale:1}}
+#gcx.emv-bounce.s0 .g-em{animation-name:emBounce;animation-duration:1s}
+@keyframes emBounce{0%{scale:1 0;translate:-50% calc(-50% + 20vh)}35%{scale:.8 1.25;translate:-50% calc(-50% - 6vh)}60%{scale:1.2 .8;translate:-50% -50%}80%{scale:.95 1.05}100%{scale:1 1;translate:-50% -50%}}
+#gcx.gfx.emv-bob.s0 .g-em{animation:emRise 1.1s cubic-bezier(.2,1.2,.4,1) both,emBob 2.4s ease-in-out 1.1s infinite alternate}
+@keyframes emBob{from{translate:-50% calc(-50% - 5px);rotate:-3deg}to{translate:-50% calc(-50% + 5px);rotate:3deg}}
+#gcx.emv-shake.s1 .g-em{animation:emShake .5s ease-in-out 3}
+@keyframes emShake{0%,100%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}
+/* ===== グループ演出: 追加の仕掛け ===== */
+.y-bokeh,.y-glint,.y-beams,.y-stripes,.y-eq,.y-speed,.y-ring,.y-spot,.y-swap,.y-up,.y-pix,.y-alarm,.y-corners,.y-bub,.y-flare{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.y-bokeh{z-index:3}.y-bokeh i{position:absolute;left:var(--x);bottom:-18%;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 25%,transparent) 45%,transparent 70%);opacity:0}
+.s0 .y-bokeh i{opacity:.75;animation:yRise var(--t) linear var(--d) infinite}
+@keyframes yRise{to{transform:translateY(-130vh)}}
+.y-glint{z-index:7}.y-glint i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;opacity:0}
+.s0 .y-glint i{animation:yBlink 1.6s ease-in-out var(--d) infinite}
+@keyframes yBlink{0%,100%{opacity:0}50%{opacity:.9}}
+.y-beams{z-index:4}.y-beams i{position:absolute;bottom:-10%;width:34vw;height:120vh;background:linear-gradient(0deg,color-mix(in srgb,var(--c1) 55%,transparent),transparent 85%);clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);transform-origin:50% 100%;opacity:0;transition:rotate 1s cubic-bezier(.3,.8,.3,1),opacity .6s}
+.y-beams .l{left:-6vw;rotate:-38deg}.y-beams .r{right:-6vw;rotate:38deg}
+.s0 .y-beams i{opacity:.7}.s3 .y-beams .l{rotate:22deg}.s3 .y-beams .r{rotate:-22deg}
+.y-stripes{z-index:45}.y-stripes i{position:absolute;top:-20%;bottom:-20%;left:calc(var(--i) * 18% - 10%);width:20%;background:var(--c);opacity:.9;transform:translateX(-160vw) skewX(-18deg)}
+.s3 .y-stripes i{animation:yStripe .9s cubic-bezier(.6,0,.3,1) calc(var(--i) * .05s) forwards}
+@keyframes yStripe{0%{transform:translateX(-160vw) skewX(-18deg)}45%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(170vw) skewX(-18deg)}}
+.y-eq{z-index:6;top:auto;height:16vh;opacity:.6;display:flex;align-items:flex-end;gap:3px;padding:0 6px}
+.y-eq i{flex:1;height:100%;border-radius:4px 4px 0 0;background:linear-gradient(0deg,var(--c),color-mix(in srgb,var(--c) 30%,transparent));transform-origin:bottom;transform:scaleY(.06);opacity:.75}
+.s0 .y-eq i{animation:yEq .45s ease-in-out var(--d) infinite alternate}
+@keyframes yEq{from{transform:scaleY(.1)}to{transform:scaleY(var(--h))}}
+.s3 .y-eq i{animation-duration:.22s}
+.y-speed{z-index:4}.y-speed i{position:absolute;right:-30%;top:var(--y);width:var(--w);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c2));opacity:0}
+.s0 .y-speed i{animation:ySpeed var(--t) linear var(--d) infinite}
+@keyframes ySpeed{0%{opacity:0;transform:translateX(0)}20%{opacity:.9}100%{opacity:0;transform:translateX(-160vw)}}
+.y-ring{z-index:4}.y-ring i{position:absolute;left:50%;top:var(--emy);width:40vw;height:40vw;margin:-20vw 0 0 -20vw;border-radius:50%;border:3px solid var(--c1);opacity:0;transform:scale(.2)}
+.s3 .y-ring i{animation:yRing 1.3s cubic-bezier(.2,.7,.3,1) var(--d) forwards}
+@keyframes yRing{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(3.2)}}
+.y-spot{z-index:4;background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 55%,transparent),transparent 80%);clip-path:polygon(42% 0,58% 0,92% 100%,8% 100%);opacity:0;transition:opacity .8s}
+.s1 .y-spot{opacity:.5}.s3 .y-spot{opacity:.8}
+.y-swap{z-index:1;background:linear-gradient(90deg,#0b0b0f 0 50%,#e9e6f0 50%);opacity:0;transition:opacity .5s}
+.s3 .y-swap{opacity:.9}
+.y-up{z-index:4}.y-up i{position:absolute;left:var(--x);bottom:-20%;width:2px;height:var(--h);background:linear-gradient(0deg,transparent,#fff);opacity:0}
+.s3 .y-up i{animation:yUp var(--t) linear var(--d) infinite}
+@keyframes yUp{0%{opacity:0;transform:translateY(0)}20%{opacity:.85}100%{opacity:0;transform:translateY(-130vh)}}
+.y-pix{z-index:3}.y-pix i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);background:var(--c);opacity:0}
+.s0 .y-pix i{animation:yPix 1.2s steps(2,end) var(--d) infinite}
+@keyframes yPix{0%,100%{opacity:0}50%{opacity:.9}}
+.y-alarm{z-index:44;background:radial-gradient(circle at 50% 50%,transparent 45%,#ff1f3d99);opacity:0}
+.s1 .y-alarm{animation:yAlarm .6s ease-in-out 4}
+.s3 .y-alarm{animation:none;opacity:0}
+@keyframes yAlarm{50%{opacity:1}}
+.y-corners{z-index:3}.y-corners i{position:absolute;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 70%,transparent),transparent 65%);opacity:.0;transition:transform 1.6s cubic-bezier(.3,.7,.3,1),opacity .8s}
+.y-corners i:nth-child(1){left:-35vw;top:-35vw}.y-corners i:nth-child(2){right:-35vw;top:-35vw}.y-corners i:nth-child(3){left:-35vw;bottom:-35vw}.y-corners i:nth-child(4){right:-35vw;bottom:-35vw}
+.s0 .y-corners i{opacity:.8}
+.s2 .y-corners i:nth-child(1){transform:translate(50vw,calc(var(--emy) + 10vw))}.s2 .y-corners i:nth-child(2){transform:translate(-50vw,calc(var(--emy) + 10vw))}
+.s2 .y-corners i:nth-child(3){transform:translate(50vw,calc(var(--emy) - 100vh + 25vw))}.s2 .y-corners i:nth-child(4){transform:translate(-50vw,calc(var(--emy) - 100vh + 25vw))}
+.s4 .y-corners i{opacity:.35}
+.y-bub{z-index:3}.y-bub i{position:absolute;left:var(--x);bottom:-10%;width:var(--s);height:var(--s);border-radius:50%;border:2px solid color-mix(in srgb,var(--c1) 80%,#fff);background:radial-gradient(circle at 35% 30%,#ffffffaa,transparent 40%);opacity:0}
+.s0 .y-bub i{opacity:.8;animation:yRise var(--t) linear var(--d) infinite}
+.y-flare{z-index:8}.y-flare i{position:absolute;left:50%;top:var(--emy);opacity:0}
+.y-flare .h{width:140vw;height:3px;margin:-1.5px 0 0 -70vw;background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(0)}
+.y-flare .v{width:3px;height:80vh;margin:-40vh 0 0 -1.5px;background:linear-gradient(180deg,transparent,#fff,transparent);transform:scaleY(0)}
+.y-flare .o{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,#fff,color-mix(in srgb,var(--c1) 60%,transparent) 30%,transparent 70%);transform:scale(0)}
+.s3 .y-flare i{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.2,.4,1),opacity .4s}
+.s4 .y-flare i{opacity:.55}
+html.lite .y-bokeh i,html.lite .y-speed i,html.lite .y-up i,html.lite .y-bub i{animation-duration:9s!important}

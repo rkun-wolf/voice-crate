@@ -30,9 +30,7 @@
       out=ac.createGain();out.gain.value=0;
       const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;
       out.connect(lp);lp.connect(ac.destination);
-      verb=ac.createConvolver();const len=Math.floor(ac.sampleRate*2.6),b=ac.createBuffer(2,len,ac.sampleRate);
-      for(let c=0;c<2;c++){const d=b.getChannelData(c);let e=1;const k=Math.exp(Math.log(.0006)/len);for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*e;e*=k}}
-      verb.buffer=b;const vg=ac.createGain();vg.gain.value=.28;verb.connect(vg);vg.connect(out);
+      const vg=ac.createGain();vg.gain.value=.28;vg.connect(out);verb=window.liteVerb(ac,vg);
       NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
       return true}catch(e){ac=null;return false}}
   function voice(f,t,dur,{type='sine',vol=.05,atk=.01,rel=null,wet=.3,pan=0,cut=0,detune=0}={}){
@@ -97,7 +95,7 @@
   function fadeTo(v,sec){const t=ac.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(v,t+sec)}
   function start(song){if(!init())return;if(ac.state!=='running')ac.resume();if(song&&song!==cur){cur=song;step=0}if(playing)return;playing=true;nextT=ac.currentTime+.08;
     fadeTo(.7,1.2);clearInterval(timer);timer=setInterval(tick,60);tick()}
-  function stop(){if(!ac||!playing)return;playing=false;clearInterval(timer);fadeTo(0,.5)}
+  function stop(){if(!ac||!playing)return;playing=false;clearInterval(timer);fadeTo(0,.5);setTimeout(()=>{try{if(!playing)ac.suspend()}catch(e){}},900)}
   function want(){try{if(!state.sound||document.hidden||document.getElementById('intro'))return null;const od=[...document.querySelectorAll('dialog[open]')].map(d=>d.id);if(od.length)return od.every(id=>SHOP_DIALOGS.includes(id))?'shop':null;return SONG_OF[document.body.dataset.page]||null}catch(e){return null}}
   function check(){if(switching)return;const w=want();
     if(w&&playing&&w!==cur){switching=1;stop();setTimeout(()=>{switching=0;const w2=want();if(w2)start(w2)},650);return}
