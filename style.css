@@ -1974,3 +1974,73 @@ footer .takedown{margin:12px 0 0;font-size:10.5px;color:var(--mute);letter-spaci
 .req-chip{padding:5px 10px;border-radius:99px;border:1px solid #e8c98a44;background:#e8c98a12;color:#efe2c4;font-size:12px;text-decoration:none;animation:reqIn .4s ease both}
 @keyframes reqIn{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.req-glow,.req-burst i,.req.sent .req-send{animation:none}}
+/* ===== ユニット演出: After the Rain ===== */
+#gcx.atr{background:#070b16}
+#gcx.atr>*{pointer-events:none}#gcx.atr .gx-foot{pointer-events:auto}
+#gcx.atr .r-sky{position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 0%,#1d2a45,transparent 70%),linear-gradient(180deg,#0b1222 0%,#0a0f1c 55%,#05070e 100%);transition:filter 1.6s}
+#gcx.atr .r-dawn{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;background:radial-gradient(70% 45% at 50% 8%,#ffe9c2cc,#ffc9a855 35%,transparent 70%),linear-gradient(180deg,#3d4f7a 0%,#5d6f9c 30%,#2a2f52 70%,#120f22 100%)}
+#gcx.atr.s4 .r-dawn{opacity:1}
+#gcx.atr .r-bow{position:absolute;left:50%;top:6%;width:150vw;height:150vw;max-width:900px;max-height:900px;transform:translateX(-50%);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,transparent 55%,#ff6b8a55 56%,#ffb36655 57.5%,#ffe98055 59%,#8ef0a055 60.5%,#7fc8ff55 62%,#b48cff55 63.5%,transparent 65%);
+  -webkit-mask:linear-gradient(180deg,#000 30%,transparent 52%);mask:linear-gradient(180deg,#000 30%,transparent 52%);clip-path:inset(0 100% 0 0);filter:blur(1.5px)}
+#gcx.atr.s4 .r-bow{animation:rBow 1.8s cubic-bezier(.3,.7,.2,1) .25s forwards}
+@keyframes rBow{0%{opacity:0;clip-path:inset(0 100% 0 0)}30%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+#gcx.atr .r-cloud{position:absolute;top:-8%;width:80vw;height:30vh;border-radius:50%;background:radial-gradient(closest-side,#1a2236,#121828 60%,transparent);filter:blur(14px);transition:transform 2.2s cubic-bezier(.4,0,.2,1),opacity 2.2s}
+#gcx.atr .r-cloud.c1{left:-25%}#gcx.atr .r-cloud.c2{right:-25%;top:-4%}#gcx.atr .r-cloud.c3{left:20%;top:-14%;width:70vw}
+#gcx.atr.s4 .r-cloud.c1{transform:translateX(-60%);opacity:.3}#gcx.atr.s4 .r-cloud.c2{transform:translateX(60%);opacity:.3}#gcx.atr.s4 .r-cloud.c3{transform:translateY(-70%);opacity:0}
+#gcx.atr .r-bolt{position:absolute;inset:0;background:#cfe0ff;opacity:0}
+#gcx.atr.bolt .r-bolt{animation:rBolt .5s steps(1) forwards}
+@keyframes rBolt{0%{opacity:.55}15%{opacity:0}30%{opacity:.35}45%,100%{opacity:0}}
+#gcx.atr .r-rain{position:absolute;inset:0;transition:opacity 1.4s ease}
+#gcx.atr .r-rain i{position:absolute;left:var(--x);top:-12%;width:1.5px;height:var(--l);opacity:var(--o);background:linear-gradient(180deg,transparent,#cfe2ffcc);transform:rotate(12deg);animation:rFall var(--t) linear var(--d) infinite;will-change:transform}
+@keyframes rFall{to{transform:translate(-26vh,124vh) rotate(12deg)}}
+#gcx.atr.s3 .r-rain{opacity:0}
+#gcx.atr .r-cap{position:absolute;left:0;right:0;top:calc(7% + env(safe-area-inset-top,0px));text-align:center;font-size:12px;letter-spacing:.55em;color:#cfe2ff;opacity:0;transition:opacity .8s,color 1.5s}
+#gcx.atr.s1 .r-cap{opacity:.85}#gcx.atr.s4 .r-cap{color:#ffe7b5}
+#gcx.atr .r-pair{position:absolute;left:50%;top:16%;width:0;height:calc(var(--cw)*1.5)}
+#gcx.atr .r-card{position:absolute;top:0;width:var(--cw);opacity:0;transition:transform .95s cubic-bezier(.2,.9,.25,1),opacity .5s,filter 1.6s;filter:saturate(.55) brightness(.8)}
+#gcx.atr .r-card .card{width:100%!important;margin:0!important}
+#gcx.atr .r-card.l{left:calc(var(--cw)*-1);transform:translateX(-80vw) rotate(-16deg)}
+#gcx.atr .r-card.r{left:0;transform:translateX(80vw) rotate(16deg)}
+#gcx.atr.s1 .r-card{opacity:1}
+#gcx.atr.s1 .r-card.l{transform:translateX(calc(var(--cw)*.06)) rotate(-6deg)}
+#gcx.atr.s1 .r-card.r{transform:translateX(calc(var(--cw)*-.06)) translateY(10px) rotate(6deg)}
+#gcx.atr.s4 .r-card{filter:none}
+#gcx.atr.s4 .r-card .card{box-shadow:0 0 0 1.5px #ffe7b5aa,0 18px 50px -10px #ffd59a88;transition:box-shadow 1.4s}
+#gcx.atr .r-wet{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 14px,#bcd6ff14 14px 15px);opacity:.9;transition:opacity 1.6s}
+#gcx.atr.s4 .r-wet{opacity:0}
+#gcx.atr .r-glints{position:absolute;left:calc(var(--cw)*-1.1);width:calc(var(--cw)*2.2);top:-10%;height:120%}
+#gcx.atr .r-glints i{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px #fff8;opacity:0;transform:scale(0)}
+#gcx.atr.s4 .r-glints i{animation:rGlint 1.6s ease-out var(--d) 2}
+@keyframes rGlint{40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+#gcx.atr .r-pool{position:absolute;left:0;right:0;top:calc(16% + var(--cw)*1.5 + 6px);height:16vh;overflow:hidden;-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
+#gcx.atr .r-pool i:not(.r-refl){position:absolute;left:var(--x);top:var(--y);width:46px;height:12px;margin:-6px 0 0 -23px;border-radius:50%;border:1px solid #cfe2ff66;opacity:0;animation:rRip 1.6s ease-out var(--d) infinite}
+@keyframes rRip{0%{opacity:.8;transform:scale(.1)}100%{opacity:0;transform:scale(1.6)}}
+#gcx.atr.s3 .r-pool i:not(.r-refl){animation-iteration-count:1}
+#gcx.atr .r-refl{position:absolute;left:50%;top:0;width:calc(var(--cw)*2);height:60%;transform:translateX(-50%);background:radial-gradient(closest-side,#9fb8ff33,transparent);opacity:0;transition:opacity 1.5s,background 1.5s}
+#gcx.atr.s1 .r-refl{opacity:1}#gcx.atr.s4 .r-refl{background:radial-gradient(closest-side,#ffd8a066,transparent)}
+#gcx.atr .r-title{position:absolute;left:0;right:0;top:calc(16% + var(--cw)*1.5 + 38px);margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(30px,10vw,52px);letter-spacing:.02em;color:#e8f0ff;white-space:nowrap}
+#gcx.atr .r-title span{display:inline-block;opacity:0;transform:translateY(-26px);filter:blur(4px)}
+#gcx.atr.s2 .r-title span{animation:rLetter .6s cubic-bezier(.2,1.4,.4,1) calc(var(--i)*.095s) forwards}
+@keyframes rLetter{60%{opacity:1;filter:blur(0);transform:translateY(3px)}100%{opacity:1;filter:blur(0);transform:none}}
+#gcx.atr.s4 .r-title{color:#fff6e4;text-shadow:0 0 24px #ffd8a0aa;transition:color 1.4s,text-shadow 1.4s}
+#gcx.atr .r-names{position:absolute;left:0;right:0;top:calc(16% + var(--cw)*1.5 + 38px + clamp(30px,10vw,52px) + 14px);margin:0;text-align:center;font-size:16px;font-weight:800;letter-spacing:.12em;color:#dbe5ff;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+#gcx.atr .r-names b{margin:0 .6em;color:#ffd99a;font-weight:400}
+#gcx.atr .r-sub{position:absolute;left:0;right:0;top:calc(16% + var(--cw)*1.5 + 38px + clamp(30px,10vw,52px) + 44px);margin:0;text-align:center;font-size:12.5px;letter-spacing:.08em;color:#c9c3d8;opacity:0;transition:opacity .7s .3s}
+#gcx.atr.s5 .r-names{opacity:1;transform:none}#gcx.atr.s5 .r-sub{opacity:1}
+@media (prefers-reduced-motion:reduce){#gcx.atr .r-rain i,#gcx.atr .r-pool i{animation:none;opacity:0}}
+/* ===== 軽量化 =====
+   画面全体の合成(mix-blend-mode)やぼかしの重ね掛けをやめ、動きはGPUで済む transform / opacity に寄せる。 */
+.grain{inset:0;mix-blend-mode:normal;opacity:.045;background-size:160px 160px}
+.beam{filter:none;mix-blend-mode:normal;opacity:.35;will-change:transform,opacity}
+body:has(dialog[open]) :is(.house-lights i,.beam,.ring,.fc,.pack,.pack-shadow,.pack-shine,.req-glow,.disc,.tap-hint,#req-send){animation-play-state:paused!important}
+/* 軽量モード: 動きが重い端末で自動的に入る */
+html.lite .grain,html.lite .house-lights,html.lite .beam,html.lite .ring,html.lite .req-glow{display:none}
+html.lite .fc{animation:none!important}
+html.lite .pack-shine,html.lite #ten::after{animation:none!important;opacity:0}
+html.lite .stage-floor{filter:none}
+html.lite ::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite .card-glitter,html.lite .card-reflection{display:none}
+/* 背景の大きな光は動かさない(画面3枚分の大きな層をGPUに持たせ続けないため) */
+.house-lights i{animation:none!important;will-change:auto}
