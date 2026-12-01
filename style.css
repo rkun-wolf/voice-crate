@@ -1814,3 +1814,15 @@ footer .takedown{margin:12px 0 0;font-size:10.5px;color:var(--mute);letter-spaci
 .unlock-sub{position:relative;display:flex;justify-content:center;align-items:center;margin-top:10px;min-height:36px}
 .unlock-sub .text-btn{margin:0}
 .unlock-card .share-mini.unlock-x{position:absolute;left:calc(50% + 40px);top:50%;translate:0 -50%;margin:0;width:34px;height:34px;padding:0;border-radius:50%;font-size:15px;line-height:1}
+/* 10連: 高さに関係なく常に 3・4・3。カードは残りの高さに収まる大きさにする(途中で5・5に切り替わらない) */
+#result-grid.ten{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 7px;width:100%;max-width:min(420px,100cqw,calc(100cqh * var(--tenK,.84)));margin:auto;align-content:center}
+#result-grid.ten>.card{grid-column:span 2;width:auto}
+#result-grid.ten>.card:nth-child(1),#result-grid.ten>.card:nth-child(8){grid-column:2/span 2}
+#result-grid.ten .card h3{font-size:11px}
+/* 10連は粒の多い影を省いて軽く */
+#result-grid.ten .card{box-shadow:0 4px 10px -6px #000b}
+/* 10連: カードごとの小さな𝕏ボタンは省く(ポストは下の「ポスト」ボタンから) */
+#result-grid.ten .card-acts{display:none}
+#result-grid.ten .card .card-count,#result-grid.ten .card .bio,#result-grid.ten .card .artist-bio{display:none}
+@container (max-height:420px){#result-grid.ten .card .followers{display:none}#result-grid.ten{gap:6px 6px}}
+#results .result-body:has(#result-grid.ten){overflow-y:auto;overscroll-behavior:contain}
