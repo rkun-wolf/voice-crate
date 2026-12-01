@@ -2391,3 +2391,11 @@ header.top{background:#0c0a12f2}
 .s3 .y-flare i{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.2,.4,1),opacity .4s}
 .s4 .y-flare i{opacity:.55}
 html.lite .y-bokeh i,html.lite .y-speed i,html.lite .y-up i,html.lite .y-bub i{animation-duration:9s!important}
+/* 自動更新の表示 */
+#upd-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#07050bf2;animation:updIn .3s ease}
+#upd-ov .upd-in{display:grid;justify-items:center;gap:10px;color:#f4ead2;text-align:center}
+#upd-ov b{font-size:17px;font-weight:900;letter-spacing:.08em;color:#fff3c4}
+#upd-ov small{font-size:12px;color:#a49dae}
+#upd-ov .upd-spin{width:38px;height:38px;border-radius:50%;border:3px solid #f2c86f33;border-top-color:#f2c86f;animation:updSpin .8s linear infinite}
+@keyframes updSpin{to{transform:rotate(360deg)}}
+@keyframes updIn{from{opacity:0}}
