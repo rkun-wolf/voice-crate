@@ -1826,3 +1826,117 @@ footer .takedown{margin:12px 0 0;font-size:10.5px;color:var(--mute);letter-spaci
 #result-grid.ten .card .card-count,#result-grid.ten .card .bio,#result-grid.ten .card .artist-bio{display:none}
 @container (max-height:420px){#result-grid.ten .card .followers{display:none}#result-grid.ten{gap:6px 6px}}
 #results .result-body:has(#result-grid.ten){overflow-y:auto;overscroll-behavior:contain}
+
+/* ===== グループコンプリート: ステージ開演(豪華版) ===== */
+
+#gcx{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#05030a;color:#f3eee4;font-family:"Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif;--h:280}
+#gcx *{box-sizing:border-box}
+#gcx .gx-stage{position:absolute;inset:0}
+#gcx .gx-slot{position:absolute;left:0;top:0;width:var(--cw);will-change:transform,opacity}
+#gcx .gx-slot .card{width:100%!important;margin:0!important}
+#gcx .gx-slot.top .card{box-shadow:0 0 0 2px #ffe39a,0 0 40px #ffd98aaa}
+#gcx .gx-foot{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:14px;opacity:0;transition:opacity .6s}
+#gcx.end .gx-foot{opacity:1}
+#gcx .gx-x{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:18px;font-weight:900;display:grid;place-items:center}
+#gcx .gx-close{height:46px;padding:0 26px;border-radius:99px;border:0;background:linear-gradient(180deg,#f6e7bf,#d9bf7f);color:#1a1520;font-weight:900;font-size:15px}
+#gcx .gx-sub{position:absolute;left:0;right:0;text-align:center;font-size:14px;font-weight:700;letter-spacing:.12em;color:#efe7d6;opacity:0;transition:opacity .8s .3s}
+#gcx.end .gx-sub{opacity:.9}
+#gcx .gx-confetti i{position:absolute;left:50%;top:38%;width:var(--s);height:calc(var(--s)*.45);background:var(--c);border-radius:2px;opacity:0}
+#gcx.burst .gx-confetti i{animation:gxConf 2.6s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes gxConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(calc(var(--x)*190px),calc(var(--y)*420px + 380px)) rotate(var(--rot))}}
+#gcx .gx-skip{position:absolute;top:14px;right:16px;font-size:11px;letter-spacing:.2em;color:#ffffff66}
+
+/* ===== 案A ステージ開演 ===== */
+#gcx.A{background:radial-gradient(120% 70% at 50% 110%,#120a1e,#030207 60%)}
+#gcx.A .a-flash{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:900;letter-spacing:.5em;font-size:15px;color:#fff;opacity:0;text-shadow:0 0 20px #fff}
+#gcx.A.s0 .a-flash{animation:aFlash 1.1s ease .2s forwards}
+@keyframes aFlash{0%{opacity:0;letter-spacing:1.2em}35%{opacity:1;letter-spacing:.5em}70%{opacity:1}100%{opacity:0;filter:blur(6px)}}
+#gcx.A .a-vision{position:absolute;left:6%;right:6%;top:9%;height:21%;border-radius:10px;background:linear-gradient(180deg,#0d0a16,#05040a);box-shadow:inset 0 0 0 1px #ffffff14;opacity:0;transition:opacity .5s;overflow:hidden}
+#gcx.A .a-vision::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px)}
+#gcx.A.s2 .a-vision{opacity:1}
+#gcx.A .a-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 10px;font-weight:900;font-size:var(--nf);letter-spacing:.04em;line-height:1.05}
+#gcx.A .a-name span{display:inline-block;color:#2a2238;transition:color .2s,text-shadow .2s,transform .3s}
+#gcx.A .a-name span.on{color:#fff;text-shadow:0 0 6px hsl(var(--h) 90% 75%),0 0 24px hsl(var(--h) 90% 60%),0 0 46px hsl(var(--h) 90% 50%);transform:scale(1.04)}
+#gcx.A.s3 .a-name{animation:aShine 2.4s linear 1s infinite;background:linear-gradient(100deg,transparent 35%,#ffffff55 50%,transparent 65%) -200% 0/300% 100% no-repeat}
+@keyframes aShine{to{background-position:200% 0}}
+#gcx.A .a-cap{position:absolute;left:0;right:0;top:calc(9% - 22px);text-align:center;font-size:10px;letter-spacing:.45em;color:hsl(var(--h) 80% 80%);opacity:0;transition:opacity .4s .3s}
+#gcx.A.s2 .a-cap{opacity:.9}
+#gcx.A .a-spot{position:absolute;top:-6%;width:var(--sw);height:var(--sh);left:calc(var(--sx) - var(--sw)/2);transform-origin:50% 0;transform:rotate(var(--sr));background:linear-gradient(180deg,#fff0 0%,hsl(var(--h) 100% 92% / .36) 60%,hsl(var(--h) 100% 92% / .5));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(2px);opacity:0;mix-blend-mode:screen}
+#gcx.A .a-spot.on{animation:aSpot .35s ease-out forwards}
+@keyframes aSpot{0%{opacity:0}40%{opacity:1}100%{opacity:.75}}
+#gcx.A.s3 .a-spot{opacity:.35!important;transition:opacity .8s}
+#gcx.A .a-floor{position:absolute;width:calc(var(--cw)*1.6);height:26px;border-radius:50%;background:radial-gradient(closest-side,hsl(var(--h) 100% 85% / .9),transparent);opacity:0;filter:blur(3px)}
+#gcx.A .a-floor.on{animation:aFloor .9s ease-out forwards}
+@keyframes aFloor{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1.25)}100%{opacity:.55;transform:scale(1)}}
+#gcx.A .gx-slot{opacity:0}
+#gcx.A .gx-slot.drop{animation:aDrop .55s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes aDrop{0%{opacity:0;transform:translate(var(--x),calc(var(--y) - 360px)) rotate(var(--r)) scale(var(--sc))}60%{opacity:1}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--sc))}}
+#gcx.A.s3 .gx-slot{animation:aBreath 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s);opacity:1}
+@keyframes aBreath{0%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--sc))}50%{transform:translate(var(--x),calc(var(--y) - 6px)) rotate(var(--r)) scale(var(--sc))}}
+#gcx.A .a-lights{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 100%,hsl(var(--h) 90% 55% / .35),transparent 70%),radial-gradient(40% 30% at 15% 0,hsl(calc(var(--h) + 60) 90% 60% / .25),transparent),radial-gradient(40% 30% at 85% 0,hsl(calc(var(--h) - 60) 90% 60% / .25),transparent);opacity:0;transition:opacity .6s}
+#gcx.A.s3 .a-lights{opacity:1}
+#gcx.A .a-crowd{position:absolute;left:0;right:0;bottom:0;height:16%;background:radial-gradient(18px 22px at 10% 100%,#000 60%,transparent 62%) 0 0/46px 100%,radial-gradient(16px 20px at 60% 100%,#000 60%,transparent 62%) 20px 6px/52px 100%;opacity:.95}
+#gcx.A .a-crowd i{position:absolute;bottom:40%;width:4px;height:14px;border-radius:3px;background:hsl(var(--c) 100% 70%);box-shadow:0 0 10px hsl(var(--c) 100% 60%);opacity:0;transform-origin:50% 100%}
+#gcx.A.s3 .a-crowd i{opacity:1;animation:aPen .5s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes aPen{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+
+/* ===== 案A 豪華版の追加 ===== */
+#gcx.A .a-fog{position:absolute;inset:-20%;pointer-events:none;opacity:.0;transition:opacity 1.2s;background:radial-gradient(30% 22% at 30% 70%,hsl(var(--h) 60% 55% / .22),transparent 70%),radial-gradient(34% 24% at 70% 75%,hsl(calc(var(--h) + 40) 60% 55% / .18),transparent 70%);filter:blur(18px);animation:aFog 9s ease-in-out infinite alternate}
+#gcx.A.s1 .a-fog{opacity:1}
+@keyframes aFog{to{transform:translate(4%,-3%) scale(1.08)}}
+#gcx.A .a-grid{position:absolute;left:-40%;right:-40%;bottom:-6%;height:46%;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;background:linear-gradient(#0000,#0000),repeating-linear-gradient(90deg,hsl(var(--h) 100% 70% / .5) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,hsl(var(--h) 100% 70% / .42) 0 1px,transparent 1px 44px);-webkit-mask:linear-gradient(0deg,#000 10%,transparent 85%);mask:linear-gradient(0deg,#000 10%,transparent 85%);opacity:0;transition:opacity .8s}
+#gcx.A.s1 .a-grid{opacity:.55}
+#gcx.A.s3 .a-grid{opacity:1;animation:aGrid 1.2s linear infinite}
+@keyframes aGrid{to{background-position:0 0,0 0,0 44px}}
+#gcx.A .a-laser{position:absolute;bottom:8%;width:3px;height:120vh;left:var(--lx);transform-origin:50% 100%;transform:rotate(var(--la));background:linear-gradient(0deg,hsl(var(--lc) 100% 70%),hsl(var(--lc) 100% 70% / 0));box-shadow:0 0 8px hsl(var(--lc) 100% 65%),0 0 20px hsl(var(--lc) 100% 55%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+#gcx.A.s3 .a-laser{opacity:.85;animation:aLaser var(--lt) ease-in-out infinite alternate}
+@keyframes aLaser{from{transform:rotate(var(--la))}to{transform:rotate(var(--lb))}}
+#gcx.A .a-ring{position:absolute;width:calc(var(--cw)*1.8);height:calc(var(--cw)*.5);border-radius:50%;border:2px solid hsl(var(--h) 100% 85%);box-shadow:0 0 14px hsl(var(--h) 100% 70%),inset 0 0 10px hsl(var(--h) 100% 70%);opacity:0;pointer-events:none}
+#gcx.A .a-ring.on{animation:aRing .7s ease-out forwards}
+#gcx.A .a-ring.big.on{animation:aRing 1.1s ease-out forwards;border-width:3px}
+@keyframes aRing{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.2)}}
+#gcx.A .a-spark{position:absolute;width:0;height:0;pointer-events:none}
+#gcx.A .a-spark i{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:12px;border-radius:2px;background:#fff;box-shadow:0 0 8px hsl(var(--h) 100% 70%);transform:rotate(var(--a)) translateY(0);opacity:0}
+#gcx.A .a-spark.on i{animation:aSpk .6s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes aSpk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) scaleY(.3)}}
+#gcx.A .a-white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#gcx.A .a-white.on{animation:bFlash .5s ease-out forwards}
+#gcx.A.roll .a-spot{animation:aRoll .16s ease-in-out infinite alternate!important;opacity:.9!important}
+@keyframes aRoll{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#gcx.A.roll .gx-stage>.gx-slot.drop{filter:brightness(.55);transition:filter .3s}
+#gcx.A .gx-slot.drop.big{animation:aDropBig .95s cubic-bezier(.2,1.25,.35,1) forwards}
+@keyframes aDropBig{0%{opacity:0;transform:translate(var(--x),calc(var(--y) - 420px)) rotate(0) scale(calc(var(--sc)*1.9));filter:brightness(3)}55%{opacity:1}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--sc));filter:none}}
+#gcx.A .gx-slot.big .card{box-shadow:0 0 0 2px #ffe39a,0 0 30px #ffd98a,0 0 70px hsl(var(--h) 100% 60% / .8)!important}
+#gcx.A .a-crown{position:absolute;width:calc(var(--cw)*1.9);height:calc(var(--cw)*1.9);border-radius:50%;background:repeating-conic-gradient(#ffe7a0 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);opacity:0;pointer-events:none;animation:bRot 10s linear infinite}
+#gcx.A .a-crown.on{opacity:.75;transition:opacity .5s}
+#gcx.A.shake .gx-stage,#gcx.A.shake .a-vision{animation:bShake .5s ease-out}
+#gcx.A .a-name span.flick{animation:aFlick .28s steps(2) 2}
+@keyframes aFlick{0%{color:#fff;opacity:1}50%{opacity:.2}100%{opacity:1}}
+#gcx.A.s3 .a-name{text-shadow:none}
+#gcx.A.glitch .a-name span{animation:aGlitch .5s steps(3) 1}
+@keyframes aGlitch{0%{text-shadow:-4px 0 #ff3d7f,4px 0 #3dfcff}33%{text-shadow:3px 0 #ff3d7f,-3px 0 #3dfcff;transform:translateX(2px)}66%{text-shadow:-2px 0 #ff3d7f,2px 0 #3dfcff;transform:translateX(-2px)}100%{text-shadow:none}}
+#gcx.A .a-band{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:12px;letter-spacing:.6em;padding:7px 0 7px .6em;color:#1a1520;background:linear-gradient(90deg,transparent,#f6e7bf 15%,#ffe9a8 50%,#f6e7bf 85%,transparent);transform:scaleX(0);opacity:0}
+#gcx.A.s3 .a-band{animation:aBand .5s cubic-bezier(.2,1.3,.4,1) .15s forwards}
+@keyframes aBand{to{transform:scaleX(1);opacity:1}}
+#gcx.A .a-fw{position:absolute;width:0;height:0;pointer-events:none}
+#gcx.A .a-fw i{position:absolute;left:-1px;top:0;width:2px;height:var(--fl);border-radius:2px;background:linear-gradient(0deg,#fff0,var(--fc));transform-origin:50% 0;transform:rotate(var(--a)) scaleY(0);opacity:0;box-shadow:0 0 6px var(--fc)}
+#gcx.A .a-fw.on i{animation:aFw 1.3s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes aFw{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scaleY(.1)}40%{opacity:1;transform:rotate(var(--a)) translateY(calc(var(--fl)*.6)) scaleY(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--fl)*1.4)) scaleY(.2)}}
+#gcx.A .a-cam i{position:absolute;bottom:var(--b);left:var(--l);width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px #fff;opacity:0}
+#gcx.A.s3 .a-cam i{animation:aCam 2.4s steps(1) infinite;animation-delay:var(--d)}
+@keyframes aCam{0%{opacity:1}6%{opacity:0}100%{opacity:0}}
+#gcx.A .a-glint{position:absolute;width:var(--g);height:var(--g);pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 8%,transparent 30%),linear-gradient(0deg,transparent 46%,#fff 50%,transparent 54%),linear-gradient(90deg,transparent 46%,#fff 50%,transparent 54%)}
+#gcx.A.s3 .a-glint{animation:aGlint 2.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes aGlint{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes bRot{to{transform:rotate(360deg)}}
+@keyframes bFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes bShake{0%,100%{transform:none}15%{transform:translate(-7px,4px)}30%{transform:translate(6px,-5px)}45%{transform:translate(-4px,3px)}60%{transform:translate(3px,-2px)}75%{transform:translate(-1px,1px)}}
+/* グループコンプリート(ステージ開演版): 古い中身は隠し、全画面の舞台を出す */
+.gcomp.gx[open]{display:block;padding:0;background:#05030a}
+.gcomp.gx>*:not(#gcx){display:none!important}
+.gcomp.gx #gcx{position:absolute}
+#gcx .gx-foot button{cursor:pointer}
+#gcx .gx-skip{pointer-events:none}
+/* 10連: どのスマホでも 5枚・5枚 の2段に統一 */
+#result-grid.ten{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 6px!important;width:100%;max-width:min(440px,100cqw,calc(100cqh * 1.6))!important;margin:auto;align-content:center}
+#result-grid.ten>.card,#result-grid.ten>.card:nth-child(1),#result-grid.ten>.card:nth-child(8){grid-column:auto!important;width:auto}
