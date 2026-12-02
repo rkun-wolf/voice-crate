@@ -3,6 +3,7 @@
    ON AIRが灯る → 1人ずつ名前を叫ぶように登場 → ワイワイ → 3・2・1 → ロゴがドンと落ちてライブへ */
 (function(){
 const UNIT='うたがく‼︎';
+const SEEN=UNIT+'#neon';// 演出を作り直したら印を変えると、5人そろっている人にもう一度流れる
 const MEM={
   umare_0:      {c:'#ff2d75',m:72},
   teacher_sai:  {c:'#3dffa8',m:74},
@@ -17,7 +18,7 @@ async function ugStage(root,g,mem,R){
   const sfx=(n,a)=>{if(R.skip||R.dead)return;try{SFX[n]&&SFX[n](a)}catch(e){}};
   const W=innerWidth,H=innerHeight,lite=document.documentElement.classList.contains('lite');
   root.classList.add('ug');
-  try{state.unitSeen=state.unitSeen||[];if(!state.unitSeen.includes(UNIT)){state.unitSeen.push(UNIT);save()}}catch(e){}
+  try{state.unitSeen=state.unitSeen||[];if(!state.unitSeen.includes(SEEN)){state.unitSeen.push(SEEN);save()}}catch(e){}
   const k=a=>String(key(a)).toLowerCase();
   mem=[...mem].sort((a,b)=>ORDER.indexOf(k(a))-ORDER.indexOf(k(b)));
   const cw=Math.min(112,W*.27);root.style.setProperty('--cw',cw+'px');
@@ -77,11 +78,11 @@ window.UNIT_STAGES=window.UNIT_STAGES||{};window.UNIT_STAGES[UNIT]=ugStage;
 /* すでに5人そろっているのに、この演出をまだ見ていない人には、開いたときに自動で見せる */
 function catchUp(){
   try{
-    if((state.unitSeen||[]).includes(UNIT))return;
+    if((state.unitSeen||[]).includes(SEEN))return;
     if(!completeGroups(state.owned||{}).includes(UNIT))return;
     const go=()=>{
       if(document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(go,900);return}
-      if((state.unitSeen||[]).includes(UNIT))return;
+      if((state.unitSeen||[]).includes(SEEN))return;
       if(!state.groupsDone.includes(UNIT))state.groupsDone.push(UNIT);
       save();gcQueue.push(UNIT);playGroup();
     };
