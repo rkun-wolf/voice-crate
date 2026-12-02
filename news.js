@@ -1,5 +1,8 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-02i',date:'2026.12.02',title:'リクエストの推しを追加',
+   feats:[['リクエストの推しを追加','指定のあった歌い手さんを収録しました']],
+   adds:["nkmr_n_music", "AiSA_vomit", "utau_uta_", "meg4201ikarimam", "shino__vocal", "reqrity", "Tsukimikun_", "yuuuuuki3939", "reee_U_3", "CRea1227", "dauk_CA", "obake_doron", "takanan_uta"]},
   {id:'2026-12-02h',date:'2026.12.02',title:'リクエストの推しを追加',
    feats:[['リクエストの推しを追加','指定のあった歌い手さんを収録しました']],
    adds:["purplecloud_hzy","yasuharu_napun","qon_1525"]},
