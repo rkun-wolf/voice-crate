@@ -4,11 +4,11 @@
 (function(){
 const UNIT='うたがく‼︎';
 const MEM={
-  umare_0:      {c:'#ff4d6a',m:72},
-  teacher_sai:  {c:'#3fe0a0',m:74},
-  ima_okita_z:  {c:'#4fa8ff',m:76},
-  yaesakurabbit:{c:'#ff8fd0',m:79},
-  magnolia_alt: {c:'#b48cff',m:81},
+  umare_0:      {c:'#ff2d75',m:72},
+  teacher_sai:  {c:'#3dffa8',m:74},
+  ima_okita_z:  {c:'#3dc8ff',m:76},
+  yaesakurabbit:{c:'#ff6ad5',m:79},
+  magnolia_alt: {c:'#b46bff',m:81},
 };
 const ORDER=Object.keys(MEM),COLS=ORDER.map(k=>MEM[k].c);
 
@@ -23,12 +23,12 @@ async function ugStage(root,g,mem,R){
   const cw=Math.min(112,W*.27);root.style.setProperty('--cw',cw+'px');
   const stripes=COLS.map((c,i)=>`<i style="--c:${c};--i:${i}"></i>`).join('');
   const pens=Array.from({length:lite?14:22},(_,i)=>`<i style="--c:${COLS[i%5]};--x:${(2+i*(96/((lite?14:22)-1))).toFixed(1)}%;--d:${(-(i%4)*.16).toFixed(2)}s;--h:${(48+(i*37%30))}px"></i>`).join('');
-  const words=[['わいわい',12,30,-12],['ガヤガヤ',80,24,10],['せーの!',50,9,-4],['あはは',20,62,8],['ワイワイ',84,58,-10],['うぇーい',50,50,6],['ガヤ',30,44,-14],['わっ',72,42,12]];
+  const words=[['わいわい',20,30,-12],['ガヤガヤ',78,24,10],['せーの!',50,17,-4],['あはは',20,62,8],['ワイワイ',84,58,-10],['うぇーい',50,50,6],['ガヤ',30,44,-14],['わっ',72,42,12]];
   const wai=words.map(([t,x,y,r],i)=>`<b style="--x:${x}%;--y:${y}%;--r:${r}deg;--c:${COLS[i%5]};--d:${(i*.09).toFixed(2)}s">${t}</b>`).join('');
-  const bands=mem.map((a,i)=>{const m=MEM[k(a)]||{c:'#fff'};return `<div class="u-band" data-i="${i}" style="--c:${m.c}"><span>${esc(a.name)}</span><span class="o">${esc(a.name)}</span></div>`}).join('');
+  const bands=mem.map((a,i)=>{const m=MEM[k(a)]||{c:'#fff'};return `<div class="u-band" data-i="${i}" style="--c:${m.c}"><span>${esc(a.name)}</span></div>`}).join('');
   const logo=[...'うたがく'].map((c,i)=>`<span style="--i:${i};--c:${COLS[i]}">${c}</span>`).join('');
   root.insertAdjacentHTML('beforeend',`
-    <div class="u-bg"><div class="u-stripes">${stripes}</div><i class="u-glow"></i></div>
+    <div class="u-bg"><div class="u-stripes">${stripes}</div><div class="u-grid"><i></i></div><i class="u-scan"></i><i class="u-glow"></i></div>
     <div class="u-live"><i class="u-beam b1"></i><i class="u-beam b2"></i><i class="u-beam b3"></i><i class="u-beam b4"></i><div class="u-pens">${pens}</div></div>
     <div class="u-onair"><b>ON AIR</b></div>
     <p class="u-cap">UNIT COMPLETE</p>
@@ -37,7 +37,7 @@ async function ugStage(root,g,mem,R){
     <div class="u-wai">${wai}</div>
     <div class="u-count"><b class="u-num"></b><i class="u-ring"></i></div>
     <div class="u-flash"></div>
-    <div class="u-logo"><h2>${logo}<span class="u-bang">‼︎</span></h2></div>
+    <div class="u-logo"><i class="u-frame"></i><h2>${logo}<span class="u-bang">‼︎</span></h2></div>
     <p class="u-sub">5人全員と出会った ・ UNIT COMPLETE</p>
     <div class="gx-foot"><button class="gx-x" aria-label="Xでポスト">𝕏</button><button class="gx-close">閉じる</button></div>`);
   // カード配置(上3枚・下2枚)
