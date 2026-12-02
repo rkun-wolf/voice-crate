@@ -3,7 +3,7 @@
 /* 収録データ(roster.js)を元の形に戻す */
 const BASE=ROSTER.map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined,avatarUrl:r.u||undefined}));
 const AVATARS=Object.fromEntries(ROSTER.filter(r=>Number.isInteger(r.a)).map(r=>[r.h.toLowerCase(),r.a]));
-const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=50',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=49';
+const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=51',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=49';
 function hiUp(root){if(!root||window.__lite)return;root.querySelectorAll('.spr[data-a]').forEach(el=>{const i=+el.dataset.a,u=hiUrl(i);if(el.dataset.hi||i>=HI_N)return;el.dataset.hi='1';const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize='500% 500%';el.style.backgroundPosition=`${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`};im.src=u})}
 const sprStyle=i=>`background-image:url(${atlasUrl(i)});background-size:500% 500%;background-position:${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`;
 const BIOS={};
@@ -189,7 +189,7 @@ const bondLvOf=(n,ot)=>{if(!n)return 0;if(!ot||n<OTAKU_N)return 1;let lv=2;for(l
 const bond=(n,k)=>{const lv=bondLvOf(n,!!(n>=OTAKU_N&&k&&isOtaku(k)));return {lv,label:BONDS[lv].jp,en:BONDS[lv].en}};
 let bondGain=[];
 /* 常連より上の飾り: 段階ごとに足されていく */
-const bondDeco=lv=>`<span class="bond-deco" aria-hidden="true"><i class="bd-star">★</i>${lv>=5?'<i class="bd-pen"></i>':''}${lv>=6?'<i class="bd-heart">♥</i>':''}${lv>=8?'<i class="bd-hall">HALL OF FAME</i>':''}${lv>=9?'<i class="bd-halo"></i>':''}${lv>=10?'<i class="bd-god">GOD</i>':''}${lv>=11?'<i class="bd-res"><b></b><b></b></i>':''}${lv>=12?'<i class="bd-thread"><svg viewBox="0 0 60 40"><path d="M2 38C10 30 14 20 22 22s4 12 12 10 10-18 24-26"/><path d="M52 4l6 2-4 5"/></svg></i>':''}${lv>=13?'<i class="bd-inf">∞</i>':''}${lv>=14?'<i class="bd-orbit"><b>★</b></i>':''}${lv>=15?'<i class="bd-twin">♥<b>♥</b></i>':''}${lv>=16?'<i class="bd-one">ONE &amp; ONLY</i>':''}</span>`;
+const bondDeco=lv=>`<span class="bond-deco" aria-hidden="true">${lv>=16?'<i class="bd-prism"></i>':''}<i class="bd-star"><b></b></i>${lv>=5?'<i class="bd-pen"></i>':''}${lv>=6?'<i class="bd-heart"></i>':''}${lv>=8?'<i class="bd-hall">HALL OF FAME</i>':''}${lv>=9?'<i class="bd-halo"></i>':''}${lv>=10?'<i class="bd-god">GOD</i>':''}${lv>=11?'<i class="bd-res"><b></b><b></b></i><i class="bd-fil f1"></i><i class="bd-fil f2"></i><i class="bd-fil f3"></i><i class="bd-fil f4"></i>':''}${lv>=12?'<i class="bd-thread"></i><i class="bd-bow"><b></b></i>':''}${lv>=13?'<i class="bd-inf"><b></b></i><i class="bd-tw t1"></i><i class="bd-tw t2"></i><i class="bd-tw t3"></i><i class="bd-tw t4"></i><i class="bd-tw t5"></i>':''}${lv>=14?'<i class="bd-orbit"><s></s><b></b></i>':''}${lv>=15?'<i class="bd-twin"><s></s><b></b></i>':''}${lv>=16?'<i class="bd-crown"><b></b><u></u><u></u><u></u></i><i class="bd-one"><span>ONE &amp; ONLY</span></i>':''}</span>`;
 /* 結果画面: 絆が上がったことを大きく知らせる */
 function bondPop(list){const host=$('#results');if(!host||!host.open||!list.length)return;const g=list.reduce((m,x)=>x.lv>m.lv?x:m,list[0]),a=artists().find(x=>key(x)===g.k);if(!a)return;host.querySelector('.bondpop')?.remove();
   const el=document.createElement('div');el.className='bondpop bl-'+g.lv;el.setAttribute('role','status');
