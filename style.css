@@ -2671,3 +2671,73 @@ dialog.icon-notice::backdrop{background:#07050dcc}
 .icon-notice .in-note{margin:0 0 18px;font-size:11.5px;line-height:1.6;color:#9c93ad}
 .icon-notice .in-ok{display:block;width:100%;padding:13px 0;border:0;border-radius:99px;font-size:15px;font-weight:900;letter-spacing:.08em;color:#2a1a04;background:linear-gradient(90deg,#fff1c2,#f2c86f);box-shadow:0 6px 18px #f2c86f44}
 .icon-notice .in-ok:active{transform:scale(.98)}
+/* ===== ユニット演出: 成人男性三人組 ===== */
+#gcx.sj{background:#0b0a0c;--hv:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;overflow:hidden}
+#gcx.sj>*{pointer-events:none}#gcx.sj .gx-foot{pointer-events:auto;z-index:60}
+#gcx.sj.shake{animation:sjShake .34s cubic-bezier(.3,.7,.4,1)}
+@keyframes sjShake{15%{transform:translate(-7px,4px)}35%{transform:translate(6px,-4px)}55%{transform:translate(-4px,2px)}75%{transform:translate(2px,-1px)}}
+#gcx.sj .s-bg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(80% 50% at 50% 110%,#3a0e0a,transparent 70%),linear-gradient(180deg,#141216,#0b0a0c)}
+#gcx.sj .s-slash{position:absolute;left:-30%;right:-30%;top:calc(var(--below,58vh) + clamp(40px,12vw,70px));height:clamp(90px,26vw,140px);background:linear-gradient(90deg,transparent,#c8231a 18%,#e2342a 50%,#c8231a 82%,transparent);transform:rotate(-9deg) scaleX(0);transform-origin:0 50%;opacity:.92;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#gcx.sj .s-slash.b{height:3px;background:#fff;opacity:.7;transform:rotate(-9deg) translateY(clamp(104px,30vw,156px)) scaleX(0);transition-delay:.12s}
+#gcx.sj.s3 .s-slash{transform:rotate(-9deg) scaleX(1)}#gcx.sj.s3 .s-slash.b{transform:rotate(-9deg) translateY(clamp(104px,30vw,156px)) scaleX(1)}
+#gcx.sj .s-smoke i{position:absolute;bottom:-10vh;left:var(--x);width:60vw;height:50vh;border-radius:50%;background:radial-gradient(closest-side,#ffffff14,transparent);filter:blur(8px);animation:sjSmoke 9s linear var(--d) infinite}
+@keyframes sjSmoke{from{transform:translate(-10vw,0) scale(1)}to{transform:translate(20vw,-30vh) scale(1.5);opacity:0}}
+#gcx.sj .s-grain{position:absolute;inset:-50%;background:repeating-radial-gradient(circle at 30% 40%,#ffffff08 0 1px,transparent 1px 3px);opacity:.6}
+#gcx.sj .s-vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,#000 100%)}
+#gcx.sj .s-cap{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));margin:0;text-align:center;font:700 10px/1 Unbounded,system-ui,sans-serif;letter-spacing:.5em;color:#fff;opacity:0;transition:opacity .6s}
+#gcx.sj.s0 .s-cap{opacity:.75}
+/* 数字 */
+#gcx.sj .s-count{position:absolute;left:50%;top:calc(var(--top) + 40px);width:0;height:0;z-index:1}
+#gcx.sj .s-num{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:900 min(62vw,300px)/1 Unbounded,var(--hv);color:transparent;-webkit-text-stroke:2px var(--c,#fff);opacity:.32}
+#gcx.sj .s-count.pop .s-num{animation:sjNum .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sjNum{from{transform:translate(-50%,-50%) scale(1.6);opacity:.9}}
+#gcx.sj .s-huh{position:absolute;left:min(18vw,100px);top:-34vw;font:900 min(26vw,120px)/1 Unbounded,var(--hv);font-style:normal;color:#fff;text-shadow:4px 4px 0 #e2342a;opacity:0;transform:rotate(14deg) scale(.2)}
+#gcx.sj.four .s-huh{animation:sjHuh .5s cubic-bezier(.2,2,.4,1) forwards}
+@keyframes sjHuh{to{opacity:1;transform:rotate(14deg) scale(1)}}
+#gcx.sj.four .s-num{animation:sjGlitch .5s steps(2) 2}
+@keyframes sjGlitch{0%{transform:translate(-48%,-50%) skewX(-12deg);text-shadow:-6px 0 #e2342a,6px 0 #3fa9ff}100%{transform:translate(-52%,-50%)}}
+#gcx.sj.s2 .s-count{opacity:0;transition:opacity .4s}
+/* カード */
+#gcx.sj .s-row{position:absolute;left:0;right:0;top:var(--top);display:flex;justify-content:center;gap:8px;z-index:4}
+#gcx.sj .s-slot{position:relative;width:var(--cw)}
+#gcx.sj .s-spot{position:absolute;left:50%;bottom:-18px;width:calc(var(--cw)*1.9);height:calc(var(--top) + var(--cw)*1.8);transform:translateX(-50%);background:linear-gradient(180deg,#fff0,#ffffff38 70%,#ffffff55);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent);opacity:0;transition:opacity .08s}
+#gcx.sj .s-spot::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,#ffffff80,transparent)}
+#gcx.sj .s-slot.lit .s-spot{opacity:1}
+#gcx.sj.s3 .s-spot{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 40%,transparent) 75%);transition:background .4s}
+#gcx.sj .s-card{opacity:0;transform:translateY(-70vh) rotate(-6deg);transition:transform .36s cubic-bezier(.5,0,.75,0),opacity .05s}
+#gcx.sj .s-slot.in .s-card{opacity:1;transform:none;animation:sjLand .4s ease-out .36s}
+@keyframes sjLand{0%{transform:scaleY(.9) translateY(4px)}100%{transform:none}}
+#gcx.sj .s-card .card{width:100%!important;margin:0!important;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c),0 14px 30px #000c}
+#gcx.sj .s-bar{display:block;height:4px;margin:8px 6px 0;border-radius:2px;background:var(--c);box-shadow:0 0 10px var(--c);transform:scaleX(0);transition:transform .3s .3s}
+#gcx.sj .s-slot.in .s-bar{transform:none}
+#gcx.sj.s4 .s-slot .s-card{animation:sjNod .32s ease-in-out calc(var(--i)*.08s) 8 alternate}
+@keyframes sjNod{to{transform:translateY(-6px)}}
+/* ロゴ */
+#gcx.sj .s-logo{position:absolute;left:50%;top:calc(var(--below) + 6px);transform:translateX(-50%);z-index:10;text-align:center;white-space:nowrap}
+#gcx.sj .s-top{margin:0;font:900 clamp(56px,19vw,96px)/1 var(--hv);letter-spacing:-.02em;color:#fff}
+#gcx.sj .s-top span{display:inline-block;opacity:0;transform:translateY(-40vh) scale(1.4)}
+#gcx.sj.s3 .s-top span{animation:sjDrop .22s cubic-bezier(.6,0,.9,.4) calc(.15s + var(--i)*.15s) forwards}
+@keyframes sjDrop{80%{opacity:1;transform:translateY(4px) scale(1,.9)}100%{opacity:1;transform:none;text-shadow:5px 5px 0 #000}}
+#gcx.sj .s-bot{display:inline-block;margin-top:8px;padding:6px 18px 9px;background:#fff;transform:skewX(-10deg) scaleX(0);transform-origin:0 50%}
+#gcx.sj .s-bot b{display:block;transform:skewX(10deg);font:900 clamp(34px,11vw,56px)/1 var(--hv);letter-spacing:.18em;color:#0b0a0c;margin-right:-.18em}
+#gcx.sj.bot .s-bot{transform:skewX(-10deg) scaleX(1);transition:transform .2s cubic-bezier(.2,1.4,.4,1);box-shadow:6px 6px 0 #e2342a}
+#gcx.sj .s-hanko{position:absolute;right:-12px;bottom:-14px;width:76px;height:76px;border:4px solid #e2342a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 19px/1.05 var(--hv);color:#e2342a;background:#ffffffe8;transform:rotate(-16deg) scale(3);opacity:0}
+#gcx.sj .s-hanko small{font-size:11px;line-height:1}
+#gcx.sj.s4 .s-hanko{animation:sjStamp .26s cubic-bezier(.6,0,.9,.4) forwards}
+@keyframes sjStamp{to{opacity:1;transform:rotate(-16deg) scale(1)}}
+#gcx.sj .s-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:20;pointer-events:none}
+#gcx.sj.s4 .s-flash{animation:sjFlash .45s ease-out}
+@keyframes sjFlash{0%{opacity:.85}100%{opacity:0}}
+/* 光 */
+#gcx.sj .s-beams{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+#gcx.sj.s4 .s-beams{opacity:1}
+#gcx.sj .s-beams i{position:absolute;bottom:-5%;left:calc(var(--i)*26% - 6%);width:36vw;height:120vh;transform-origin:50% 100%;background:linear-gradient(0deg,var(--c),transparent 75%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);opacity:.35;mix-blend-mode:screen;animation:sjBeam 1.4s ease-in-out calc(var(--i)*-.35s) infinite alternate}
+@keyframes sjBeam{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+#gcx.sj .s-sparks{position:absolute;inset:0;opacity:0;z-index:12}
+#gcx.sj.s4 .s-sparks{opacity:1}
+#gcx.sj .s-sparks i{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:calc(var(--s)*4);border-radius:3px;background:var(--c);box-shadow:0 0 8px var(--c);animation:sjSpark var(--t) linear var(--d) infinite}
+@keyframes sjSpark{to{transform:translateY(-105vh) rotate(40deg);opacity:0}}
+#gcx.sj .s-sub{position:absolute;left:0;right:0;top:calc(var(--below) + 6px + clamp(56px,19vw,96px) + clamp(34px,11vw,56px) + 44px);margin:0;text-align:center;font:700 12.5px/1 var(--hv);letter-spacing:.08em;color:#fff;opacity:0;transition:opacity .6s .8s;z-index:11}
+#gcx.sj.s4 .s-sub{opacity:.9}
+html.lite #gcx.sj .s-smoke,html.lite #gcx.sj .s-grain{display:none}
+@media (prefers-reduced-motion:reduce){#gcx.sj *{animation:none!important}}
