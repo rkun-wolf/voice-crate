@@ -2741,3 +2741,16 @@ dialog.icon-notice::backdrop{background:#07050dcc}
 #gcx.sj.s4 .s-sub{opacity:.9}
 html.lite #gcx.sj .s-smoke,html.lite #gcx.sj .s-grain{display:none}
 @media (prefers-reduced-motion:reduce){#gcx.sj *{animation:none!important}}
+
+/* 最初の注意書き:確認ボタン */
+.intro,.intro.ready{cursor:default}
+.intro-ng{color:#ffd9a8}
+.intro-foot{position:sticky;bottom:-24px;margin:18px -24px -24px;padding:14px 24px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,8,18,0),rgba(11,8,18,.92) 38%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.intro-foot .intro-bar{margin:0 auto}
+.intro-bar i{animation-duration:9s!important}
+.intro-ok{appearance:none;border:1px solid rgba(232,201,138,.55);background:linear-gradient(180deg,#e8c98a,#c9a25e);color:#1a1022;font:800 15px/1 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.12em;padding:15px 0;width:min(280px,82vw);border-radius:999px;box-shadow:0 8px 24px rgba(232,201,138,.25);cursor:pointer;transition:opacity .4s,transform .15s,filter .3s}
+.intro-ok:disabled{opacity:.35;filter:grayscale(.6);cursor:default;box-shadow:none}
+.intro-ok:not(:disabled):active{transform:scale(.97)}
+.intro.ready .intro-ok{animation:introOk 1.8s ease-in-out infinite}
+@keyframes introOk{50%{box-shadow:0 8px 30px rgba(232,201,138,.5)}}
+@media (max-width:340px),(max-height:600px){.intro-foot{bottom:-14px;margin:12px -16px -14px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}.intro-ok{padding:12px 0;font-size:14px}}

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=141">
+<link rel="stylesheet" href="style.css?v=142">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -35,16 +35,17 @@
     <p class="intro-lead"><span>参考データでプレイできる</span><span>非公式の試作です</span></p>
     <ul class="intro-list">
       <li><span>本人・所属団体・Xとは</span><span>関係ありません。</span></li>
+      <li class="intro-ng"><span>収益化された配信・動画など、</span><span>収益が発生する場での</span><span>使用はご遠慮ください。</span></li>
       <li><span>情報はXの</span><span>公開プロフィールを</span><span>もとにした、</span><span>追加した時点の</span><span>参考値です。</span><span>参照元は</span><span>カード詳細で</span><span>確認できます。</span></li>
       <li><span>レア度は</span><span>フォロワー数を</span><span>もとにしたもので、</span><span>歌唱力の評価では</span><span>ありません。</span></li>
       <li><span>アイコンは</span><span>本人がXで</span><span>公開している</span><span>画像そのままです。</span><span>AIに読み込ませて</span><span>学習させたり、</span><span>加工・生成したりは</span><span>していません。</span><span>表示を軽くするため、</span><span>大きさだけそろえて</span><span>このサイトにまとめて</span><span>置いています</span><span>（一部の人は</span><span>XのURL画像配信元から</span><span>直接読み込んで</span><span>表示しています）。</span></li>
       <li><span>記録はこのブラウザだけに</span><span>保存されます。</span></li>
       <li><span>掲載を望まない</span><span>ご本人様は、</span><span>作者のX（@rkun_wolf）まで</span><span>ご連絡ください。</span><span>確認のうえ、</span><span>速やかに削除します。</span></li>
     </ul>
-    <div class="intro-bar"><i></i></div><div class="intro-tap">タップしてはじめる</div>
+    <div class="intro-foot"><div class="intro-bar"><i></i></div><button type="button" class="intro-ok" id="intro-ok" disabled>確認しました</button></div>
   </div>
 </div>
-<script>(function(){var el=document.getElementById('intro'),done=false,ready=false;setTimeout(function(){ready=true;el.classList.add('ready')},7000);function go(){if(done||!ready)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}el.addEventListener('click',go)})();</script>
+<script>(function(){var el=document.getElementById('intro'),bt=document.getElementById('intro-ok'),done=false,ready=false;setTimeout(function(){ready=true;bt.disabled=false;el.classList.add('ready')},9000);function go(){if(done||!ready)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}bt.addEventListener('click',go)})();</script>
 <div class="grain" aria-hidden="true"></div>
 <div class="house-lights" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -139,6 +140,8 @@
     <dl class="nt">
       <dt>このサイトについて</dt>
       <dd>参考データでプレイできる非公式のファンメイドの試作です。本人・所属団体・Xとは関係ありません。広告や課金はありません。</dd>
+      <dt>収益が発生する場での使用</dt>
+      <dd>本サイトは非営利のファン企画です。収益化された配信・動画など、収益が発生する場での使用は禁止しています。</dd>
       <dt>「歌い手」の範囲</dt>
       <dd>歌ってみた・カバー動画を投稿していて、今も活動している人です（歌ってみた・カバー動画を出しているVTuberを含みます）。追加してほしい歌い手様は、上の「推しが、まだいない？」から X IDでリクエストできます。
         <details class="nt-more"><summary>追加の条件</summary><ul>
@@ -277,7 +280,7 @@
 <dialog id="ptinfo" class="ptinfo" aria-labelledby="ptinfo-title"><div class="pti-in"><div class="dialog-head"><div><div class="eyebrow">POINT EXCHANGE</div><h2 id="ptinfo-title">交換所</h2></div><button class="pill round" id="ptinfo-close" aria-label="閉じる">×</button></div><div id="ptinfo-body"></div><button class="btn btn-main" id="ptinfo-go">推しの棚で模様替えする</button></div></dialog>
 <div id="toast" role="status"></div>
 
-<script>window.APP_VER='20261203041100';</script>
+<script>window.APP_VER='20261203044846';</script>
 <script src="perf.js?v=2"></script>
 <script src="roster.js?v=78"></script>
 <script src="app.js?v=135"></script>
@@ -289,7 +292,7 @@
 <script src="gfx.js?v=4"></script>
 <script src="nominate.js?v=1"></script>
 <script src="request.js?v=3"></script>
-<script src="news.js?v=31"></script>
-<script src="update.js?v=20261203041100"></script>
+<script src="news.js?v=32"></script>
+<script src="update.js?v=20261203044846"></script>
 </body>
 </html>
