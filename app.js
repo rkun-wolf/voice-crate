@@ -291,6 +291,12 @@ const SFX=(()=>{
     atrRain(dur=4){if(!ctx())return;const t=ac.currentTime;noise(t,dur,{vol:.06,type:'highpass',f0:2600,f1:3200,q:.4,wet:.5});noise(t,dur,{vol:.05,type:'lowpass',f0:700,f1:500,q:.3,wet:.6});for(let i=0;i<Math.floor(dur*9);i++){const at=t+Math.random()*dur,f=900+Math.random()*1400;tone(f,at,.05,{vol:.006+Math.random()*.008,type:'sine',glide:1.6,wet:.4})}},
     atrDrop(){if(!ctx())return;const t=ac.currentTime;tone(700+Math.random()*200,t,.12,{vol:.05,type:'sine',glide:2.1,wet:.6});tone(1800,t+.02,.06,{vol:.01,type:'triangle',wet:.5})},
     atrThunder(){if(!ctx())return;const t=ac.currentTime;noise(t,2.2,{vol:.14,type:'lowpass',f0:500,f1:60,q:.7,wet:.8});tone(48,t,1.6,{vol:.12,type:'sine',glide:.7,wet:.4})},
+    gkLamp(){if(!ctx())return;const t=ac.currentTime;noise(t,.05,{vol:.08,type:'lowpass',f0:900,wet:.1});tone(100,t,.7,{vol:.05,type:'sawtooth',attack:.02,wet:.2});tone(200,t+.02,.5,{vol:.02,type:'square',wet:.2})},
+    gkHit(m=72){if(!ctx())return;const t=ac.currentTime;tone(120,t,.25,{vol:.18,type:'sine',glide:.4,wet:.15});noise(t,.08,{vol:.1,type:'highpass',f0:2200,wet:.3});noise(t+.01,.35,{vol:.05,type:'bandpass',f0:600,f1:3000,q:.7,wet:.5});tone(hz(m),t+.02,.35,{vol:.04,type:'square',wet:.4});tone(hz(m+12),t+.02,.25,{vol:.02,type:'triangle',wet:.5})},
+    gkBulb(i=0){if(!ctx())return;const t=ac.currentTime;noise(t,.02,{vol:.06,type:'highpass',f0:5000,wet:.1});tone(hz(84+(i%5)*2),t+.01,.12,{vol:.012,type:'triangle',wet:.4})},
+    gkMem(m=72){if(!ctx())return;const t=ac.currentTime;tone(160,t,.2,{vol:.1,type:'sine',glide:.5,wet:.2});noise(t,.06,{vol:.05,type:'highpass',f0:3000,wet:.3});bell(m,t+.03,.045,1.1);bell(m+7,t+.1,.022,.8)},
+    gkCue(last=false){if(!ctx())return;const t=ac.currentTime;tone(last?1760:880,t,last?.5:.16,{vol:.05,type:'square',wet:.15});if(last)tone(1320,t,.5,{vol:.03,type:'square',wet:.15})},
+    gkJingle(){if(!ctx())return;const t=ac.currentTime;[60,64,67,72,76,79,84].forEach((m,i)=>tone(hz(m),t+i*.055,.5,{vol:.035,type:'square',wet:.3}));[[60,64,67,72],[65,69,72,77],[67,71,74,79]].forEach((c,k)=>c.forEach(m=>tone(hz(m),t+.45+k*.22,k===2?1.6:.25,{vol:.022,type:'sawtooth',attack:.01,wet:.5})));tone(hz(36),t+.45,1.8,{vol:.09,type:'sine',wet:.3});noise(t+.45,1.2,{vol:.05,type:'highpass',f0:6000,wet:.6})},
     atrClear(){if(!ctx())return;const t=ac.currentTime;[56,63,68,72,75].forEach((m,i)=>tone(hz(m),t+i*.03,3.2,{vol:.022,type:'triangle',attack:.5,wet:.8}));[80,82,84,87,89,91,96].forEach((m,i)=>bell(m,t+.35+i*.13,.028,1.6));tone(hz(44),t,3,{vol:.05,type:'sine',attack:.4,wet:.4})},
     gxPop(){if(!ctx())return;const t=ac.currentTime;tone(150,t,.3,{vol:.09,type:'sine',glide:.45,wet:.3});noise(t,.09,{vol:.08,type:'highpass',f0:2400,wet:.3});for(let i=0;i<7;i++)noise(t+.22+i*.045+Math.random()*.03,.03,{vol:.035,type:'highpass',f0:4000,wet:.5})},
     boom(){if(!ctx())return;const t=ac.currentTime;tone(70,t,1.2,{vol:.22,type:'sine',glide:.45,wet:.3});noise(t,.5,{vol:.12,type:'lowpass',f0:900,f1:120,wet:.5})},
@@ -1035,7 +1041,7 @@ function playGroup(g){g=g||gcQueue.shift();if(!g)return;const box=$('#gcomp');
   const root=document.createElement('div');root.id='gcx';root.className='A';box.appendChild(root);
   root.insertAdjacentHTML('beforeend','<span class="gx-skip">TAP TO SKIP</span>');
   if(!box.open)box.showModal();
-  const p=(window.ATR_UNIT===g&&window.atrStage?window.atrStage:window.GFX&&window.GFX[g]&&window.gfxStage?window.gfxStage:gxStage)(root,g,mem,R);
+  const p=(window.UNIT_STAGES&&window.UNIT_STAGES[g]?window.UNIT_STAGES[g]:window.ATR_UNIT===g&&window.atrStage?window.atrStage:window.GFX&&window.GFX[g]&&window.gfxStage?window.gfxStage:gxStage)(root,g,mem,R);
   const xb=()=>root.querySelector('.gx-x'),cb=()=>root.querySelector('.gx-close');
   const wire=()=>{const x=xb(),c=cb();if(x&&!x._w){x._w=1;x.onclick=e=>{e.stopPropagation();shareNow('group',mem)}}if(c&&!c._w){c._w=1;c.onclick=e=>{e.stopPropagation();closeGroup()}}};wire();
   root.addEventListener('click',e=>{if(e.target.closest('button'))return;if(!R.skip&&!root.classList.contains('end')){R.skip=true;root.querySelectorAll('.gx-slot').forEach(s=>s.classList.add('drop'))}});

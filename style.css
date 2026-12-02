@@ -2555,3 +2555,89 @@ html.lite :is(.viewer-stage,#detail-body,#result-grid:not(.ten)) :is(.bd-res b,.
 .bond-stamp.bl-14{color:#fff3c4;border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a88,0 0 60px #ffd84acc}
 .bond-stamp.bl-15{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #ff9fd8aa,0 0 60px #ff9fd8cc}
 .bond-stamp.bl-16{color:#fff;border-color:#fff;box-shadow:0 0 0 2px #ff4d6daa,0 0 0 5px #7fd3ea66,0 0 90px #ffffffdd}
+/* ===== ユニット演出: うたがく‼︎ =====
+   絵は使わず、文字・光・動きだけ。ON AIR → 名前の帯と一緒に5人が飛び込む → ワイワイ → 3・2・1 → ロゴがドン */
+#gcx.ug{background:#07060c;--gothic:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif}
+#gcx.ug>*{pointer-events:none}#gcx.ug .gx-foot{pointer-events:auto;z-index:60}
+#gcx.ug.shake{animation:uShake .32s cubic-bezier(.3,.7,.4,1)}
+@keyframes uShake{20%{transform:translate(-5px,3px)}45%{transform:translate(4px,-3px)}70%{transform:translate(-2px,1px)}}
+/* 背景: 5色の斜めストライプがゆっくり流れる */
+#gcx.ug .u-bg{position:absolute;inset:0;overflow:hidden}
+#gcx.ug .u-stripes{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform:rotate(-24deg);opacity:0;transition:opacity .6s}
+#gcx.ug .u-stripes i{position:absolute;top:-20%;bottom:-20%;left:calc(var(--i)*20%);width:100%;background:repeating-linear-gradient(90deg,var(--c) 0 2.4vw,transparent 2.4vw 60vw);opacity:.16;animation:uSlide 3.2s linear calc(var(--i)*-.6s) infinite}
+@keyframes uSlide{to{transform:translateY(-22vh)}}
+#gcx.ug.s1 .u-stripes{opacity:1}#gcx.ug.s5 .u-stripes{opacity:.45}
+#gcx.ug .u-glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 38%,var(--fc,#ff4d6a),transparent 70%);opacity:0}
+#gcx.ug.hit .u-glow{animation:uGlow .5s ease-out}
+@keyframes uGlow{0%{opacity:.55}100%{opacity:0}}
+/* ON AIR */
+#gcx.ug .u-onair{position:absolute;left:50%;top:calc(2.2% + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:8;transition:transform .5s cubic-bezier(.5,0,.2,1)}
+#gcx.ug .u-onair b{display:block;padding:5px 14px;border:2px solid #5a1a20;border-radius:6px;font:900 15px/1 system-ui,sans-serif;letter-spacing:.24em;color:#5a1a20;background:#1a0a0c}
+#gcx.ug.lamp .u-onair b{color:#fff;border-color:#ff3b4d;background:#d01a2e;box-shadow:0 0 0 3px #ff3b4d44,0 0 26px 6px #ff3b4daa;animation:uLamp .5s steps(1)}
+@keyframes uLamp{0%,30%{opacity:.35}15%,45%,100%{opacity:1}}
+#gcx.ug.lamp:not(.s1) .u-onair{transform:translate(-50%,36vh) scale(2.2)}
+#gcx.ug .u-cap{position:absolute;left:0;right:0;top:calc(2.4% + env(safe-area-inset-top,0px) + 30px);margin:0;text-align:center;font-size:10px;letter-spacing:.5em;color:#fff;opacity:0;transition:opacity .6s}
+#gcx.ug.s2 .u-cap{opacity:.75}
+/* 名前の帯 */
+#gcx.ug .u-bands{position:absolute;left:0;right:0;top:var(--mid);height:0;z-index:5}
+#gcx.ug .u-band{position:absolute;left:-20%;right:-20%;top:-38px;height:76px;background:var(--c);transform:translateX(-130%) skewY(-8deg);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 40px var(--c)}
+#gcx.ug .u-band span{position:absolute;font:900 clamp(34px,12vw,58px)/1 var(--gothic);color:#07060c;white-space:nowrap;letter-spacing:.02em;transform:translateX(30%)}
+#gcx.ug .u-band span.o{color:transparent;-webkit-text-stroke:1.5px #ffffff88;transform:translate(34%,4px)}
+#gcx.ug .u-band.go{animation:uBand .62s cubic-bezier(.6,0,.3,1) forwards}
+#gcx.ug .u-band.go span{animation:uName .62s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes uBand{0%{transform:translateX(-130%) skewY(-8deg)}35%,62%{transform:translateX(0) skewY(-8deg)}100%{transform:translateX(130%) skewY(-8deg)}}
+@keyframes uName{0%{transform:translateX(40%)}100%{transform:translateX(-30%)}}
+/* カード */
+#gcx.ug .u-cards{position:absolute;inset:0;z-index:4}
+#gcx.ug .u-card{position:absolute;left:0;top:0;width:var(--cw);opacity:0;transform:translate(calc(var(--x) + var(--sx)),var(--y)) rotate(calc(var(--r)*6));transition:transform .42s cubic-bezier(.2,1.35,.4,1),opacity .15s;will-change:transform,opacity}
+#gcx.ug .u-card.in{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+#gcx.ug .u-card .card{width:100%!important;margin:0!important;box-shadow:0 0 0 2px var(--c),0 0 22px -2px var(--c)}
+#gcx.ug.s2 .u-card .card{animation:uWiggle .3s ease-in-out calc(var(--i)*.06s) 4 alternate}
+@keyframes uWiggle{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-8px)}}
+#gcx.ug.s3 .u-card{filter:brightness(.45);transition:filter .3s,transform .42s cubic-bezier(.2,1.35,.4,1)}
+#gcx.ug.s5 .u-card{filter:none}
+#gcx.ug.s5 .u-card .card{animation:uJump .4s ease-in-out calc(var(--i)*.07s) 8 alternate}
+@keyframes uJump{to{transform:translateY(-14px)}}
+/* ワイワイ */
+#gcx.ug .u-wai{position:absolute;left:0;right:0;top:0;height:var(--below);z-index:6}
+#gcx.ug .u-wai b{position:absolute;left:var(--x);top:var(--y);font:900 22px/1 var(--gothic);color:#fff;-webkit-text-stroke:5px var(--c);paint-order:stroke;opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.2)}
+#gcx.ug.s2 .u-wai b{animation:uWai 1.05s cubic-bezier(.2,1.6,.4,1) var(--d) forwards}
+@keyframes uWai{25%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1.2)}75%{opacity:1;transform:translate(-50%,-70%) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) rotate(var(--r)) scale(.9)}}
+/* 3・2・1 */
+#gcx.ug .u-count{position:absolute;left:50%;top:var(--mid);width:0;height:0;z-index:9;opacity:0}
+#gcx.ug.s3 .u-count{opacity:1}#gcx.ug.s4 .u-count{opacity:0}
+#gcx.ug .u-num{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:900 170px/1 var(--gothic);color:#fff;-webkit-text-stroke:8px var(--c);paint-order:stroke;text-shadow:0 0 40px var(--c)}
+#gcx.ug .u-ring{position:absolute;left:-120px;top:-120px;width:240px;height:240px;border-radius:50%;border:6px solid var(--c);opacity:0}
+#gcx.ug .u-count.pop .u-num{animation:uNum .5s cubic-bezier(.2,1.6,.4,1)}
+#gcx.ug .u-count.pop .u-ring{animation:uRing .5s ease-out}
+@keyframes uNum{from{transform:translate(-50%,-50%) scale(2.4) rotate(-12deg);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+@keyframes uRing{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+/* フラッシュ */
+#gcx.ug .u-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:20}
+#gcx.ug.s4 .u-flash{opacity:1;transition:opacity .1s}#gcx.ug.s5 .u-flash{opacity:0;transition:opacity .6s}
+/* ライブ */
+#gcx.ug .u-live{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+#gcx.ug.s5 .u-live{opacity:1}
+#gcx.ug .u-beam{position:absolute;bottom:-5%;left:calc(50% - 18vw);width:36vw;height:115vh;transform-origin:50% 100%;background:linear-gradient(0deg,var(--c,#fff6dc) ,transparent 80%);clip-path:polygon(42% 100%,58% 100%,100% 0,0 0);opacity:.35}
+#gcx.ug.s5 .u-beam{animation:uBeam 1.6s ease-in-out infinite alternate}
+#gcx.ug .u-beam.b1{--c:#ff4d6a;--a:-38deg;--b:-14deg}#gcx.ug .u-beam.b2{--c:#4fa8ff;--a:-10deg;--b:14deg;animation-delay:-.5s!important}#gcx.ug .u-beam.b3{--c:#3fe0a0;--a:12deg;--b:-12deg;animation-delay:-1s!important}#gcx.ug .u-beam.b4{--c:#b48cff;--a:38deg;--b:14deg;animation-delay:-.3s!important}
+@keyframes uBeam{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+#gcx.ug .u-pens{position:absolute;left:0;right:0;bottom:10vh;height:0}
+#gcx.ug .u-pens i{position:absolute;left:var(--x);bottom:0;width:7px;height:var(--h);border-radius:4px;background:linear-gradient(180deg,#fff,var(--c) 30%);box-shadow:0 0 12px 2px var(--c);transform-origin:50% 100%}
+#gcx.ug.s5 .u-pens i{animation:uPen .4s ease-in-out var(--d) infinite alternate}
+@keyframes uPen{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+/* ロゴ */
+#gcx.ug .u-logo{position:absolute;left:0;right:0;top:calc(var(--below) + 26px);text-align:center;z-index:10;opacity:0}
+#gcx.ug.s5 .u-logo{opacity:1}
+#gcx.ug .u-logo h2{margin:0;display:inline-block;font:900 clamp(52px,17vw,84px)/1 var(--gothic);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+#gcx.ug .u-logo span{display:inline-block;text-shadow:3px 3px 0 var(--c),6px 6px 0 #07060c;transform:translateY(-70vh) scale(1.6)}
+#gcx.ug.s5 .u-logo span{animation:uDrop .55s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.06s) forwards,uHop .5s ease-in-out calc(1.2s + var(--i)*.09s) 6 alternate}
+@keyframes uDrop{to{transform:none}}
+@keyframes uHop{from{transform:none}to{transform:translateY(-8px) rotate(-3deg)}}
+#gcx.ug .u-logo .u-bang{--c:#ffd23f;color:#ffd23f;text-shadow:3px 3px 0 #ff4d6a,6px 6px 0 #07060c;margin-left:.04em;transform:scale(0) rotate(-30deg)}
+#gcx.ug.bang .u-logo .u-bang{animation:uBang .5s cubic-bezier(.2,2,.4,1) forwards,uBangLoop .7s ease-in-out .6s infinite alternate}
+@keyframes uBang{to{transform:scale(1) rotate(8deg)}}
+@keyframes uBangLoop{from{transform:scale(1) rotate(8deg)}to{transform:scale(1.12) rotate(-4deg)}}
+#gcx.ug .u-sub{position:absolute;left:0;right:0;top:calc(var(--below) + 26px + clamp(52px,17vw,84px) + 20px);margin:0;text-align:center;font-size:12.5px;letter-spacing:.08em;color:#f1eaff;opacity:0;transition:opacity .6s 1s;z-index:10}
+#gcx.ug.s5 .u-sub{opacity:1}
+@media (prefers-reduced-motion:reduce){#gcx.ug *{animation:none!important}}
