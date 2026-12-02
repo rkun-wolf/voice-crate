@@ -2656,3 +2656,18 @@ html.lite :is(.viewer-stage,#detail-body,#result-grid:not(.ten)) :is(.bd-res b,.
 #gcx.ug.s5 .u-sub{opacity:1}
 html.lite #gcx.ug .u-grid,html.lite #gcx.ug .u-scan{display:none}
 @media (prefers-reduced-motion:reduce){#gcx.ug *{animation:none!important}}
+/* ===== アイコンについてのお知らせ(更新後に1回だけ) ===== */
+dialog.icon-notice{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:grid;place-items:center;padding:20px}
+dialog.icon-notice::backdrop{background:#07050dcc}
+.icon-notice .in-card{position:relative;width:min(100%,380px);padding:26px 22px 20px;border-radius:22px;background:linear-gradient(180deg,#221a2e,#15101e);border:1px solid #f2c86f55;box-shadow:0 0 0 1px #ffffff0a inset,0 24px 60px #000a,0 0 40px #f2c86f22;overflow:hidden;animation:inIn .45s cubic-bezier(.2,1.3,.4,1) both}
+.icon-notice.out .in-card{animation:inOut .25s ease-in forwards}
+@keyframes inIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes inOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+.icon-notice .in-glow{position:absolute;left:50%;top:-60px;width:220px;height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,#f2c86f44,transparent);pointer-events:none}
+.icon-notice .in-eyebrow{margin:0 0 6px;font-size:10.5px;letter-spacing:.42em;color:#f2c86f}
+.icon-notice h2{margin:0 0 12px;font-size:20px;font-weight:900;letter-spacing:.04em;color:#fff6e4}
+.icon-notice .in-lead{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:#c9c0d8}
+.icon-notice .in-text{margin:0 0 12px;padding:14px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14;font-size:14.5px;line-height:1.85;color:#f3eee4}
+.icon-notice .in-note{margin:0 0 18px;font-size:11.5px;line-height:1.6;color:#9c93ad}
+.icon-notice .in-ok{display:block;width:100%;padding:13px 0;border:0;border-radius:99px;font-size:15px;font-weight:900;letter-spacing:.08em;color:#2a1a04;background:linear-gradient(90deg,#fff1c2,#f2c86f);box-shadow:0 6px 18px #f2c86f44}
+.icon-notice .in-ok:active{transform:scale(.98)}
