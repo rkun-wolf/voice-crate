@@ -846,7 +846,7 @@ window.fitSingle=function(){};
 /* 制作者(あーるくん。)のカードを引いたときの小さな演出とボーナス */
 const CREATOR_H='rkun_wolf',CREATOR_BONUS=[300,30];
 function creatorFx(ch){const box=$('#results');if(!box||!box.open)return;const card=$('#result-grid')?.children[ch.i];
-  if(card&&!card.querySelector('.creator-tag')){card.classList.add('creator-card');const t=document.createElement('span');t.className='creator-tag';t.textContent='CREATOR';card.appendChild(t);
+  if(card&&!card.querySelector('.creator-tag')){card.classList.add('creator-card');const t=document.createElement('span');t.className='creator-tag';t.textContent='CREATOR';const rk=card.querySelector('.card-top .rk');if(rk)rk.after(t);else card.appendChild(t);
     for(let j=0;j<7;j++){const sp=document.createElement('i');sp.className='creator-spark';sp.style.setProperty('--x',(Math.random()*90+5).toFixed(0)+'%');sp.style.setProperty('--d',(j*90)+'ms');card.appendChild(sp);setTimeout(()=>sp.remove(),1800+j*90)}}
   {const rs=$('#result-summary'),ca=current[ch.i];if(rs&&ca&&!rs.querySelector('.creator-share')){const b=document.createElement('button');b.className='share-mini creator-share';b.textContent='𝕏 制作者カードをポスト';b.onclick=()=>shareExtra('creator',{},[ca]);rs.appendChild(b)}}box.querySelector('.ctoast')?.remove();const el=document.createElement('div');el.className='ctoast';el.setAttribute('role','status');
   el.innerHTML=`<small>${ch.first?'はじめまして':'また会えた'}</small><b>制作者のカードです</b><em>ボーナス +${ch.bonus}pt</em>`;box.appendChild(el);

@@ -1465,6 +1465,9 @@ footer .credit:active{background:none;opacity:.7}
 .card.creator-card{box-shadow:0 0 0 1.5px #f2c86f,0 0 18px #f2c86f66}
 .creator-tag{position:absolute;right:6px;bottom:6px;z-index:6;font-family:Unbounded,var(--jp,sans-serif);font-size:7.5px;font-weight:900;letter-spacing:.14em;padding:2px 6px;border-radius:99px;color:#2a1a04;background:linear-gradient(90deg,#fff1c2,#f2c86f);box-shadow:0 2px 6px #0006;animation:ctagIn .5s cubic-bezier(.2,1.6,.4,1) both}
 #result-grid.ten .creator-tag{font-size:5.5px;padding:1px 4px;right:3px;bottom:3px;letter-spacing:.08em}
+/* レア度の横に並べる */
+.card-top .creator-tag{position:static;flex:none;margin-left:5px;margin-right:auto;align-self:center;line-height:1.2}
+#result-grid.ten .card-top .creator-tag{margin-left:3px;font-size:6px;padding:1px 4px}
 .creator-spark{position:absolute;left:var(--x);bottom:12%;z-index:6;width:5px;height:5px;pointer-events:none;background:#fff3c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cspark 1.4s ease-out var(--d) both}
 .ctoast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));translate:-50% 0;z-index:100000;display:flex;flex-direction:column;align-items:center;gap:0;padding:7px 18px 8px;border-radius:14px;background:linear-gradient(180deg,#2a1f3aee,#160f20ee);border:1px solid #f2c86f99;box-shadow:0 8px 24px #000a;animation:ctIn .35s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none;text-align:center}
 .ctoast small{font-size:9.5px;letter-spacing:.2em;color:#ff9fd8;font-weight:700}
