@@ -5,7 +5,8 @@ const NEWS=[
    adds:["purplecloud_hzy","yasuharu_napun","qon_1525"]},
   {id:'2026-12-02g',date:'2026.12.02',title:'ユニット「うたがく‼︎」参戦',
    feats:[
-    ['ユニット「うたがく‼︎」を収録','umare・才斗・沖田。・桜兎やゑ・Magnoliaの5人。5人そろえるとユニットコンプリートになります']
+    ['ユニット「うたがく‼︎」を収録','umare・才斗・沖田。・桜兎やゑ・Magnoliaの5人。5人そろえるとユニットコンプリートになります'],
+    ['うたがく‼︎専用のコンプ演出','']
    ],
    adds:[]},
   {id:'2026-12-02f',date:'2026.12.02',title:'リクエストの推しを追加',
@@ -79,7 +80,7 @@ const NEWS=[
     let m;const chips=people.map(a=>{const t=tier(a.followers),k=key(a),o=owns(k);
       return `<button class="nw-p${o?' own':''}" data-k="${e(k)}" style="--t:${t.color}"><span class="nw-av">${o?avatarHtml(a):'<i class="nw-q" aria-label="まだ出会っていない歌い手">?</i>'}</span><b class="rk">${e(t.id)}</b><span class="nw-n">${e(((m=a.name.replace(/[@＠].*$/,'').trim()).length>=2?m:a.name))}</span>${o?'<i class="nw-ok">出会った</i>':''}</button>`}).join('');
     return `<details class="nw-e"${open?' open':''}><summary><span class="nw-d">${e(n.date)}</span><b>${e(n.title)}</b><span class="nw-s">新機能${n.feats.length} ・ 追加${people.length}名</span></summary>
-      ${n.feats.length?`<h3 class="nw-h">新しい機能</h3><ol class="nw-f">${n.feats.map(([t,d])=>`<li><b>${e(t)}</b><span>${e(d)}</span></li>`).join('')}</ol>`:''}
+      ${n.feats.length?`<h3 class="nw-h">新しい機能</h3><ol class="nw-f">${n.feats.map(([t,d])=>`<li><b>${e(t)}</b>${d?`<span>${e(d)}</span>`:''}</li>`).join('')}</ol>`:''}
       ${people.length?`<h3 class="nw-h">新しく入った歌い手 <small>${people.length}名(うち出会った ${own}名)</small></h3><div class="nw-g">${chips}</div><p class="nw-note">タップでカードを確認できます</p>`:''}
     </details>`;
   }
