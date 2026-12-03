@@ -14,7 +14,9 @@ const REQUEST_FORM={
   if(!box)return;
   const $=s=>box.querySelector(s);
   const idIn=$('#req-id'),nameIn=$('#req-name'),btn=$('#req-send'),msg=$('#req-msg'),list=$('#req-list');
-  const known=new Map((typeof ROSTER!=='undefined'?ROSTER:[]).map(r=>[String(r.h).toLowerCase(),r.n]));
+  // 一度収録から外した歌い手様(removed.js)。リクエストできない
+  const blocked=new Set((typeof REMOVED!=='undefined'?REMOVED:[]).map(h=>String(h).toLowerCase()));
+  const known=new Map((typeof ROSTER!=='undefined'?ROSTER:[]).filter(r=>!blocked.has(String(r.h).toLowerCase())).map(r=>[String(r.h).toLowerCase(),r.n]));
   const isReady=()=>!!(REQUEST_FORM.action&&REQUEST_FORM.idEntry);
   let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
   st.sent=st.sent||[];
@@ -33,9 +35,13 @@ const REQUEST_FORM={
   }
   function check(){
     const raw=idIn.value.trim();
-    if(!raw){say('');btn.disabled=false;box.classList.remove('is-known');return null}
+    btn.disabled=false;box.classList.remove('is-blocked');
+    if(!raw){say('');box.classList.remove('is-known');return null}
     const id=parse(raw);
     if(!id){say('X IDは英数字と「_」の15文字までです','warn');return null}
+    if(blocked.has(id.toLowerCase())){
+      box.classList.remove('is-known');box.classList.add('is-blocked');btn.disabled=true;
+      say(`@${id} さんは、ご本人様のご意向等により掲載できないため、リクエストできません`,'warn');return null}
     const name=known.get(id.toLowerCase());
     if(name){
       box.classList.add('is-known');
