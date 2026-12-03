@@ -87,7 +87,7 @@ const nget=()=>{try{return localStorage.getItem(NKEY)}catch(e){return '1'}},nset
 if(!((state.total||0)>0))nset();// 初めての人は「見た」ことにする
 function notice(){
   if(nget())return;
-  if(document.getElementById('intro')||document.querySelector('dialog[open]')||document.querySelector('.nomfx')){setTimeout(notice,800);return}
+  if(window.__mnPending||document.getElementById('intro')||document.querySelector('dialog[open]')||document.querySelector('.nomfx')){setTimeout(notice,800);return}
   const d=document.createElement('dialog');d.className='icon-notice pt-notice';d.setAttribute('aria-labelledby','ptn-title');
   d.innerHTML=`<div class="in-card"><span class="in-glow" aria-hidden="true"></span>
     <p class="in-eyebrow">NEW FEATURES</p>

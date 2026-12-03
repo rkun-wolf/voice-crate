@@ -85,7 +85,7 @@ function catchUp(){
     if((state.unitSeen||[]).includes(SEEN))return;
     if(!completeGroups(state.owned||{}).includes(UNIT))return;
     const go=()=>{
-      if(document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(go,900);return}
+      if(window.__mnPending||document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(go,900);return}
       if((state.unitSeen||[]).includes(SEEN))return;
       if(!state.groupsDone.includes(UNIT))state.groupsDone.push(UNIT);
       save();gcQueue.push(UNIT);playGroup();

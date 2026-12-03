@@ -5,7 +5,7 @@ const TEXT='本人がXで公開している画像そのままです。AIに読�
 const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return '1'}},set=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 function show(){
   if(get())return;
-  if(document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(show,800);return}
+  if(window.__mnPending||document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(show,800);return}
   const d=document.createElement('dialog');d.className='icon-notice';d.setAttribute('aria-labelledby','in-title');
   d.innerHTML=`<div class="in-card"><span class="in-glow" aria-hidden="true"></span>
     <p class="in-eyebrow">ABOUT ICONS</p>

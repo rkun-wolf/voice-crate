@@ -4,7 +4,7 @@ const KEY='vc-req-notice-2';
 const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return '1'}},set=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 function show(){
   if(get())return;
-  if(document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(show,800);return}
+  if(window.__mnPending||document.getElementById('intro')||document.querySelector('dialog[open]')){setTimeout(show,800);return}
   const d=document.createElement('dialog');d.className='icon-notice';d.setAttribute('aria-labelledby','rn-title');
   d.innerHTML=`<div class="in-card"><span class="in-glow" aria-hidden="true"></span>
     <p class="in-eyebrow">UPDATE</p>

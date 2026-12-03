@@ -2939,3 +2939,35 @@ html.lite .kk-layer *,html.lite .card.kq10,html.idle .kk-layer *{animation:none!
 html.lite #gcx.el .e-glow{animation:none}
 html.lite #gcx.el .e-hex line{filter:none}
 #gcx.el.short .e-sub{display:none}
+
+/* ===== 製作者からのお知らせ ===== */
+.maker-note{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;display:grid;place-items:center}
+.maker-note::backdrop{background:#05030acc}
+.maker-note .mn-card{position:relative;width:min(calc(100% - 28px),440px);max-height:calc(100% - 36px);overflow-y:auto;overscroll-behavior:contain;padding:26px 22px calc(20px + env(safe-area-inset-bottom,0px));border-radius:22px;background:linear-gradient(180deg,#221a2e,#15101e);border:1px solid #f2c86f55;box-shadow:0 30px 80px #000c;color:#f3eee4;animation:mnIn .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes mnIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.maker-note.out .mn-card{animation:mnOut .28s ease-in forwards}@keyframes mnOut{to{opacity:0;transform:translateY(10px) scale(.97)}}
+.maker-note .mn-glow{position:absolute;left:50%;top:-60px;width:240px;height:130px;transform:translateX(-50%);background:radial-gradient(closest-side,#f2c86f44,transparent);pointer-events:none}
+.maker-note .mn-eyebrow{margin:0 0 6px;font-size:10px;letter-spacing:.36em;color:#f2c86f}
+.maker-note h2{margin:0 0 14px;font-size:21px;font-weight:900;letter-spacing:.04em;color:#fff6e4}
+.mn-body{font-size:13.5px;line-height:1.95;color:#ded7e8}
+.mn-body p{margin:0 0 13px}
+.mn-em{display:inline;font-weight:700;color:#fff3c4;background:linear-gradient(transparent 62%,#f2c86f2e 62%)}
+.mn-me{color:#f2c86f;font-weight:800;text-decoration:underline;text-decoration-color:#f2c86f77;text-underline-offset:3px}
+.mn-wish{list-style:none;margin:0 0 13px;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14}
+.mn-wish li{position:relative;padding-left:16px;color:#f3eee4}.mn-wish li+li{margin-top:4px}
+.mn-wish li::before{content:'♪';position:absolute;left:0;color:#f2c86f;font-size:11px;top:.15em}
+.mn-sign{text-align:right;font-weight:700;color:#fff6e4;margin-bottom:0!important}
+.mn-foot{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14;display:grid;gap:10px}
+.mn-bar{height:2px;width:140px;margin:0 auto;border-radius:2px;background:#ffffff1a;overflow:hidden}
+.mn-bar i{display:block;height:100%;background:linear-gradient(90deg,#b897ff,#e8c98a);transform-origin:left;animation:mnBar 10s linear both}
+@keyframes mnBar{from{transform:scaleX(0)}}
+.maker-note.ready .mn-bar{opacity:0;transition:opacity .4s}
+.mn-wait{margin:-2px 0 0;text-align:center;font-size:11px;color:#9c93ad}
+.mn-x{padding:12px 0;border-radius:99px;border:1px solid #ffffff40;background:#ffffff10;color:#fff;font:inherit;font-size:14px;font-weight:800;letter-spacing:.06em}
+.mn-ok{padding:13px 0;border:0;border-radius:99px;font:inherit;font-size:15px;font-weight:900;letter-spacing:.08em;color:#2a1a04;background:linear-gradient(90deg,#fff1c2,#f2c86f);transition:opacity .3s,filter .3s}
+.mn-ok:disabled{opacity:.35;filter:grayscale(1)}
+.mn-x:active,.mn-ok:not(:disabled):active{transform:scale(.98)}
+/* ホーム画面下 */
+.notice .mn-home-dt{color:#f2c86f}
+.mn-more .mn-body{margin-top:10px;font-size:12.5px}
+.mn-share-mini{margin-top:4px;padding:8px 14px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff0d;color:var(--text);font:inherit;font-size:12px;font-weight:700}
