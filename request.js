@@ -18,9 +18,9 @@ const REQUEST_FORM={
   const isReady=()=>!!(REQUEST_FORM.action&&REQUEST_FORM.idEntry);
   let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
   st.sent=st.sent||[];
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
   const today=()=>new Date().toLocaleDateString('sv-SE');
-  const snd=n=>{try{SFX[n]()}catch(e){}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+    const snd=n=>{try{SFX[n]()}catch(e){}};
   const say=(t,k)=>{msg.textContent=t;msg.className='req-msg'+(k?' '+k:'');msg.hidden=!t};
 
   // 入力から X ID を取り出す(@付き・URL貼り付けにも対応)
@@ -47,7 +47,7 @@ const REQUEST_FORM={
       return null;
     }
     box.classList.remove('is-known');
-    if(st.sent.some(x=>x.id.toLowerCase()===id.toLowerCase())){say(`@${id} さんはリクエスト済みです`,'ok');return null}
+    if(st.sent.some(x=>x.id.toLowerCase()===id.toLowerCase()&&x.at&&new Date(x.at).toLocaleDateString('sv-SE')===today())){say(`@${id} さんには今日リクエスト済みです。明日また送れます`,'ok');return null}
     say('');
     return id;
   }

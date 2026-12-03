@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=143">
+<link rel="stylesheet" href="style.css?v=144">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -127,12 +127,12 @@
     <div class="req-glow" aria-hidden="true"></div>
     <div class="req-eyebrow">REQUEST</div>
     <h2 id="req-h">推しが、まだいない？</h2>
-    <p class="req-lead">XのIDを送ってください。リクエストの多い歌い手さんから追加します。</p>
+    <p class="req-lead">XのIDを送ってください。リクエストが10件以上集まった歌い手さんを追加します。</p>
     <label class="req-field"><span class="req-at" aria-hidden="true">@</span><input id="req-id" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="推しのX ID（URLを貼ってもOK）" aria-label="推しのX ID"></label>
     <label class="req-field req-field-sub"><input id="req-name" type="text" autocomplete="off" maxlength="40" placeholder="名前（わかれば・任意）" aria-label="推しの名前（任意）"></label>
     <p id="req-msg" class="req-msg" aria-live="polite" hidden></p>
     <button id="req-send" class="btn btn-main req-send" type="button"><span class="req-send-t">追加をリクエスト</span></button>
-    <p class="req-note">歌ってみた・カバー動画を投稿している方が対象です。リクエストは集計のみに使い、送った人の情報は記録しません。</p>
+    <p class="req-note">歌ってみた・カバー動画を投稿している方が対象です。同じ歌い手さんへのリクエストは1日1回送れます。リクエストは集計のみに使い、送った人の情報は記録しません。歌い手さんご本人からの自薦は、作者のX（@rkun_wolf）へのDMで受け付けています。</p>
     <div id="req-list" class="req-list" hidden></div>
   </section>
   <aside class="notice">
@@ -147,7 +147,8 @@
         <details class="nt-more"><summary>追加の条件</summary><ul>
           <li>ご本人の投稿で、歌ってみた・カバー動画を確認できた方を追加します（プロフィールの文だけでは追加しません）</li>
           <li>長いあいだ歌ってみた・カバーの投稿がない方、替え歌や配信だけの方は対象外です</li>
-          <li>リクエストが1件だけで、フォロワーが500人以下の方は追加しません（フォロワーが500人以下でもリクエストが3件以上集まった方は対象になります）</li>
+          <li>リクエストが10件以上集まった方を追加します（同じ歌い手さんへのリクエストは1日1回送れるので、お一人でも最短10日で10件になります）</li>
+          <li>歌い手さんご本人からの自薦は、作者のX（@rkun_wolf）へのDMで受け付けています</li>
           <li>すでに収録されている方は、別のIDで送られても重ねて追加しません</li>
           <li>掲載をやめてほしい場合は、ご本人から制作者（@rkun_wolf）にご連絡ください。すぐに外します</li>
         </ul></details></dd>
@@ -280,7 +281,7 @@
 <dialog id="ptinfo" class="ptinfo" aria-labelledby="ptinfo-title"><div class="pti-in"><div class="dialog-head"><div><div class="eyebrow">POINT EXCHANGE</div><h2 id="ptinfo-title">交換所</h2></div><button class="pill round" id="ptinfo-close" aria-label="閉じる">×</button></div><div id="ptinfo-body"></div><button class="btn btn-main" id="ptinfo-go">推しの棚で模様替えする</button></div></dialog>
 <div id="toast" role="status"></div>
 
-<script>window.APP_VER='20261203102634';</script>
+<script>window.APP_VER='20261203103529';</script>
 <script src="perf.js?v=2"></script>
 <script src="roster.js?v=78"></script>
 <script src="app.js?v=135"></script>
@@ -288,11 +289,12 @@
 <script src="atr.js?v=1"></script>
 <script src="gakuya.js?v=3"></script>
 <script src="seijin.js?v=1"></script>
+<script src="req-notice.js?v=1"></script>
 <script src="icon-notice.js?v=1"></script>
 <script src="gfx.js?v=4"></script>
 <script src="nominate.js?v=1"></script>
-<script src="request.js?v=5"></script>
-<script src="news.js?v=32"></script>
-<script src="update.js?v=20261203102634"></script>
+<script src="request.js?v=6"></script>
+<script src="news.js?v=33"></script>
+<script src="update.js?v=20261203103529"></script>
 </body>
 </html>
