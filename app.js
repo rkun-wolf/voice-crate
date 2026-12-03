@@ -3,7 +3,7 @@
 /* 収録データ(roster.js)を元の形に戻す */
 const BASE=ROSTER.map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined,avatarUrl:r.u||undefined}));
 const AVATARS=Object.fromEntries(ROSTER.filter(r=>Number.isInteger(r.a)).map(r=>[r.h.toLowerCase(),r.a]));
-const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=60',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=51';
+const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=61',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=51';
 function hiUp(root){if(!root||window.__lite)return;root.querySelectorAll('.spr[data-a]').forEach(el=>{const i=+el.dataset.a,u=hiUrl(i);if(el.dataset.hi||i>=HI_N)return;el.dataset.hi='1';const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize='500% 500%';el.style.backgroundPosition=`${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`};im.src=u})}
 const sprStyle=i=>`background-image:url(${atlasUrl(i)});background-size:500% 500%;background-position:${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`;
 const BIOS={};
@@ -260,6 +260,11 @@ const SFX=(()=>{
     kakou(lv){if(!ctx())return;const t=ac.currentTime;noise(t,.32,{vol:.07,type:'bandpass',f0:900,f1:5200,q:1.4,wet:.3});noise(t+.18,.22,{vol:.05,type:'bandpass',f0:1400,f1:7000,q:1.6,wet:.3});const base=72+Math.min(lv,10);[0,4,7,12,16].slice(0,2+Math.ceil(lv/3)).forEach((d,k)=>bell(base+d,t+.36+k*.07,.045,1.3));if(lv>=10){[60,64,67,72].forEach(m=>tone(hz(m),t+.75,1.8,{vol:.035,type:'sawtooth',attack:.08,wet:.9}));tone(hz(36),t+.75,1.2,{vol:.12,type:'sine',wet:.3})}},
     /* 推し応援: やわらかい鈴と小さな拍手 */
     cheer(big){if(!ctx())return;const t=ac.currentTime;const ms=big>=10000?[79,83,86,91,95]:big>=1000?[79,83,86]:[83,88];ms.forEach((m,k)=>bell(m,t+k*.055,.04,.9));for(let i=0;i<(big>=10000?7:big>=1000?4:2);i++)noise(t+.05+i*.06+Math.random()*.03,.05,{vol:.05,type:'bandpass',f0:1800+Math.random()*1200,q:.8,wet:.4})},
+    /* EL6: テープを剥がす音 / 6色の打撃 / 集束 / 覆す瞬間 */
+    elTape(i=0){if(!ctx())return;const t=ac.currentTime;noise(t,.24,{vol:.09,type:'bandpass',f0:2600+i*300,f1:900,q:2.2,wet:.15});noise(t+.04,.12,{vol:.05,type:'highpass',f0:5000,wet:.1})},
+    elHit(m=60){if(!ctx())return;const t=ac.currentTime;tone(hz(m-24),t,.5,{vol:.16,type:'sine',glide:.6,wet:.15});[0,7,12].forEach(d=>{tone(hz(m+d),t,.55,{vol:.035,type:'sawtooth',attack:.004,wet:.55});tone(hz(m+d)*1.007,t,.55,{vol:.025,type:'square',attack:.004,wet:.55})});noise(t,.09,{vol:.09,type:'highpass',f0:3500,wet:.2})},
+    elRise(){if(!ctx())return;const t=ac.currentTime;noise(t,1.3,{vol:.07,type:'bandpass',f0:300,f1:6000,q:.9,wet:.6});tone(hz(43),t,1.3,{vol:.07,type:'sawtooth',glide:2,attack:.5,wet:.5});for(let i=0;i<10;i++)tone(hz(67+i),t+i*.11,.12,{vol:.02,type:'square',wet:.3})},
+    elFlip(){if(!ctx())return;const t=ac.currentTime;tone(hz(31),t,1.6,{vol:.26,type:'sine',glide:.5,wet:.3});noise(t,.6,{vol:.16,type:'lowpass',f0:900,f1:90,wet:.5});[[55,62,67,71],[57,64,69,72]].forEach((ch,j)=>ch.forEach(m=>{tone(hz(m),t+j*.42,1.5,{vol:.04,type:'sawtooth',attack:.01,wet:.7});tone(hz(m+12),t+j*.42,1.2,{vol:.018,type:'square',attack:.01,wet:.7})}));noise(t+.05,1.4,{vol:.07,type:'highpass',f0:6000,wet:.9})},
     tap(){if(!ctx())return;const t=ac.currentTime;tone(1500,t,.05,{vol:.03,type:'triangle',wet:0});noise(t,.03,{vol:.03,f0:4000,wet:0})},
     toggle(on){if(!ctx())return;const t=ac.currentTime;[72,76,79].forEach((m,i)=>bell(on?m:m-12,t+i*.05,.035,.5))},
     drop(){if(!ctx())return;const t=ac.currentTime;tone(110,t,.35,{vol:.16,type:'sine',glide:.45,wet:.1});noise(t,.12,{vol:.06,type:'lowpass',f0:600,wet:.1})},
