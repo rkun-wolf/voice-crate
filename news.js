@@ -2,10 +2,10 @@
 const NEWS=[
   {id:'2026-12-03d',date:'2026.12.03',title:'追加リクエストの仕様変更',
    feats:[
-    ['リクエストが10件以上で追加','たくさんの方に遊んでいただき、収録する歌い手さんも増えてきたため、リクエストが10件以上集まった歌い手さんを追加する形に変更しました'],
-    ['同じ歌い手さんへのリクエストは1日1回','1日1回ずつ送れるので、お一人でも最短10日で10件までリクエストできます'],
-    ['ご本人からの自薦はDMで','歌い手さんご本人からの自薦は、引き続き作者のX（@rkun_wolf）へのDMで受け付けています'],
-    ['リクエストがなくても追加する場合があります','リクエストがなくても、掲載条件を満たしている歌い手さんは、順次追加する場合があります。あらかじめご了承ください'],
+    ['リクエストが10件以上で追加','たくさんの方に遊んでいただき、収録する歌い手様も増えてきたため、リクエストが10件以上集まった歌い手様を追加する形に変更しました'],
+    ['同じ歌い手様へのリクエストは1日1回','1日1回ずつ送れるので、お一人でも最短10日で10件までリクエストできます'],
+    ['ご本人からの自薦はDMで','歌い手様ご本人からの自薦は、引き続き作者のX（@rkun_wolf）へのDMで受け付けています'],
+    ['リクエストがなくても追加する場合があります','リクエストがなくても、掲載条件を満たしている歌い手様は、順次追加する場合があります。あらかじめご了承ください'],
     ['自薦でも追加を見送る場合があります','ご本人からの自薦でも、追加の条件を満たしていない場合は、追加を見送ることがあります']
    ],
    adds:[]},
@@ -19,14 +19,14 @@ const NEWS=[
    feats:[
     ['ユニット「成人男性三人組」を収録','ウォルピスカーター・りする・えるの・ニャンヤオチューの4人。4人そろえるとユニットコンプリートになります'],
     ['成人男性三人組専用のコンプ演出',''],
-    ['リクエストの推しを追加','指定のあった歌い手さんを収録しました']
+    ['リクエストの推しを追加','指定のあった歌い手様を収録しました']
    ],
    adds:["rai_173", "siuptd", "minagihaku", "Hibachi_Mana", "KNTFR2434", "Rusui__", "u_m_uz", "amaama000utau", "naruto122419", "ReRequn", "chibi_alun1216", "kamijo_mei", "saizitu333", "_Tomas77", "_u_u__xx", "i4_xi", "Kaki_Sueyoshi", "Shikinagi_2434", "suzu_ux_yu_", "AKiGoe69", "dakkn_25", "kuromu_yano", "kurousagi_man", "limodom", "Ness_Sakaki", "nyamura_", "OddNoche", "rereazrs", "SenaKiryuin", "Soncho_Tofu", "Toka_onbu", "ttbrbynmain", "UxxU0Ov1", "zildamon", "020405goe", "4nonome_31", "Coha_uta", "dec18el", "E74S3", "HaRuKa2525_", "horohoro1112", "ikkun_nico", "info_TSUBOchan", "izdollz", "Kaisei_2434", "kanla29", "Liu_oysm", "lixu6890", "me_i_raisui", "miya_yani38", "myx_n7", "nachi_637", "Natsukage_Asahi", "raynyqrx", "Re0ru_0", "Re_s2525", "Rei18119878", "Rei_otgzZ", "sakayori_soma", "Saotome_Berry", "seasons_haku", "SeijinDansei3", "Shi4_uta__", "shigaki_ryu", "sing_unitya", "ThiL__", "tikandame", "x0o0x_", "310_3to", "4ixea", "8gatu_haduki", "_lchl_", "_lolloll_", "_usotsuki_gozi", "AiruV3", "akagi_wen", "akakochan0220", "akane_ta25", "AlT03_a", "aoki_nun0906", "Ayanamixing", "C_qn4l0", "ChihiroKasmi", "ChuusitE4", "daoo_music", "Defo__official", "Euclid25_", "hanayoi_xx", "haneka_uta", "haru04_26", "Hatake_gr0w", "HIDAMU0323", "hitodejk222", "i_love_bath", "iRe_ing", "is_PENNE", "juuuuukun0201", "Kagetsu_2434", "kanna0kyun", "kasuka0_1", "koshiro_usagi", "kou_crimson00", "kum4de", "lxvqx_", "mate_utaite", "mi5ShiiiBa", "MohitotuT", "natsumealpha", "Noct_nocturne", "nuAChee", "nuko_nuko1755", "odennodaikon23", "pandoranow00", "RockRezad", "Saiki_Supadari", "sakuramiko35", "seasons_haruru", "seasons_lin", "seasons_nagi", "Shiden_Raito", "shirakamifubuki", "sio_taste", "soranoumi_uta", "sumeragi_0o", "takumamusic211", "Tanakataro_0423", "tmgim_", "tourou_uta", "tskugokessi", "usamirito_power", "utaite_0204", "waka_nana0413", "X4D0ll", "x_Gouu", "yomado_uta", "yomi__030", "YouNeko2525", "yuhi2525day", "Yuuhi_Riri", "yuusya_uta"]},
   {id:'2026-12-02i',date:'2026.12.02',title:'リクエストの推しを追加',
-   feats:[['リクエストの推しを追加','指定のあった歌い手さんを収録しました']],
+   feats:[['リクエストの推しを追加','指定のあった歌い手様を収録しました']],
    adds:["nkmr_n_music", "AiSA_vomit", "utau_uta_", "meg4201ikarimam", "shino__vocal", "reqrity", "Tsukimikun_", "yuuuuuki3939", "reee_U_3", "CRea1227", "dauk_CA", "obake_doron", "takanan_uta"]},
   {id:'2026-12-02h',date:'2026.12.02',title:'リクエストの推しを追加',
-   feats:[['リクエストの推しを追加','指定のあった歌い手さんを収録しました']],
+   feats:[['リクエストの推しを追加','指定のあった歌い手様を収録しました']],
    adds:["purplecloud_hzy","yasuharu_napun","qon_1525"]},
   {id:'2026-12-02g',date:'2026.12.02',title:'ユニット「うたがく‼︎」参戦',
    feats:[
@@ -35,7 +35,7 @@ const NEWS=[
    ],
    adds:[]},
   {id:'2026-12-02f',date:'2026.12.02',title:'リクエストの推しを追加',
-   feats:[['リクエストの推しを追加','リクエストのあった歌い手さんを収録しました']],
+   feats:[['リクエストの推しを追加','リクエストのあった歌い手様を収録しました']],
    adds:["mokakunxx","mei_harukawa","redbass_movie"]},
   {id:'2026-12-02e',date:'2026.12.02',title:'絆が最高100枚・全16段階に',
    feats:[
@@ -53,7 +53,7 @@ const NEWS=[
    feats:[
     ['グループ「はるもにあ」を収録','ルウ・ゆに・いと・アオトの4人。4人そろえるとグループコンプリートになります'],
     ['はるもにあ専用のコンプ演出','1人ずつ登場するたびに声がひとつ重なり、最後に4色の声の波がひとつの和音に溶け合います'],
-    ['リクエストの推しを追加','リクエストと指定のあった歌い手さんを収録しました']
+    ['リクエストの推しを追加','リクエストと指定のあった歌い手様を収録しました']
    ],
    adds:["tetoramari", "W5Akm", "__black_39", "Amayo_no_hosi", "Leu_desu", "_michqn", "Lilou_ooo", "saku0706", "4rumaziki", "telo_utautau", "Rou_2434", "toketu_timidoro", "yukoma531", "Yoshizawaniki", "ryopei0_0823", "sayusugawara", "M0zu__", "fuchimame", "hauta1001", "tawasisyamo", "TorayaKyaro", "zettaro_uta", "nns_Xx04", "yuchikamisan", "RUKA_Vocalist", "yagi_dope", "hyda_mio", "_law024", "chels3288", "mikangari4", "a_nemutai_zzz", "ru0811ru", "singularity_10_", "hirarin_rin__", "minus_ageha", "tsumugi_nashiki", "_ka__T_T__ne_", "Zakuro_Shiro", "3tomo_71", "sino_9n", "uni_uni_neko", "ito110_e1", "aoto_dazo"]},
   {id:'2026-12-02b',date:'2026.12.02',title:'収録内容の調整',
@@ -63,7 +63,7 @@ const NEWS=[
    adds:[]},
   {id:'2026-12-02',date:'2026.12.02',title:'リクエスト分を追加',
    feats:[
-    ['リクエストの推しを追加','追加の条件を満たした歌い手さんを収録しました']
+    ['リクエストの推しを追加','追加の条件を満たした歌い手様を収録しました']
    ],
    adds:["nemurin", "natsu_613_", "kamiru82219", "i_eza_papi", "MalimCendari", "zooO__Oooz", "apopo_mk", "SolanFernwick", "NA2SHIsan", "hokage_tomoe", "aisuuu_nc", "hirutaroo", "Show_SylveSTAR", "Slipchang", "1_0_rr", "_amulas_", "laoshi267164", "selene_mikaduki", "pplwht", "seed_uta", "Hoshinouta_Kaz", "nidaimeaka", "kintokiWT", "s_orami", "Kaida_Haru", "_minato_dayo", "tomirimi_0728", "karatea0323", "Lauren_iroas", "powman_0", "_lif_Katoo27", "na9_microphones", "yuritsunchaka", "xx_xera", "1O46V", "purin_4968", "sena_daaayo", "hyle_light", "zkr_qn", "Irocqt", "nitrorizi", "B_touKn", "ikuze_1111", "Sugoi_Abeshi", "Hi_milk_000", "Tsuzuri_uta", "haruka_tie_b", "owakenken", "sh1no_zaki", "rei_Toya_rei", "7ru_38", "RaaTo_utaimasu", "camel_6mm", "rui_no_manma", "ritopi_chan2", "jun_uta0826", "__sizuku0801", "namae_nashidesu", "raito_rqite", "Ao_sakura3", "Kanra_nico", "reia_whiteking", "RyzarBlazenfang", "GaleGalleon", "foo_utau", "shigure_nao1217", "Kanon_Hanayura", "LucienLunaris", "china_kun0626", "rvorily", "ne_mu12", "AltusZendoji", "132_bq", "pondesu4649", "KOUREN1022", "rknyon", "Riri_utaa", "m_r_uta", "rei_uuo", "zero2_trpg", "jiyou_tms", "domotomi_1211", "dosiyoukorekara", "ui_shig", "auta_nico", "_sirofuyu", "sakusyaH_eichan", "36_utasushi", "octavio_holo", "dbll_rim", "fllilo7", "u3nc_", "rapits_come", "913kawaw", "fuyuki_nagi", "ohiya_2525", "S_Kuroto", "nozomukun_1216", "urvxu", "Promice__1118", "haruka__uta", "reon_oO", "ryuji_kohinata", "xxxx_2xxx", "yuzurururu34", "xiao__0x", "amuuta_", "Mearly_", "ZanNetherbrand", "Agawa_xxx"]},
   {id:'2026-12-01b',date:'2026.12.01',title:'リクエスト分を追加',
