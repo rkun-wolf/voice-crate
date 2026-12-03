@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="preload" as="image" href="art/voice-pack.webp">
-<link rel="stylesheet" href="style.css?v=153">
+<link rel="stylesheet" href="style.css?v=154">
 </head>
 <body>
 <div id="intro" class="intro" role="dialog" aria-label="ご利用の前に">
@@ -183,7 +183,7 @@
     <span id="count"></span>
   </div>
   <div id="grid" class="grid"></div>
-  <div class="pagination"><button id="prev" class="btn btn-ghost">前へ</button><span id="pagenum"></span><button id="next" class="btn btn-ghost">次へ</button></div>
+  <div class="pagination"><button id="pg-first" class="btn btn-ghost pg-edge" aria-label="最初のページへ">«</button><button id="prev" class="btn btn-ghost">‹ 前へ</button><label class="pg-pick"><span class="sr-only">ページを選ぶ</span><select id="pg-select" aria-label="ページを選んで移動"></select><span id="pagenum" aria-hidden="true"></span></label><button id="next" class="btn btn-ghost">次へ ›</button><button id="pg-last" class="btn btn-ghost pg-edge" aria-label="最後のページへ">»</button></div>
 </section>
 
 <!-- 推しの棚 -->
@@ -283,11 +283,11 @@
 <dialog id="ptinfo" class="ptinfo" aria-labelledby="ptinfo-title"><div class="pti-in"><div class="dialog-head"><div><div class="eyebrow">POINT EXCHANGE</div><h2 id="ptinfo-title">交換所</h2></div><button class="pill round" id="ptinfo-close" aria-label="閉じる">×</button></div><div id="ptinfo-body"></div><button class="btn btn-main" id="ptinfo-go">推しの棚で模様替えする</button></div></dialog>
 <div id="toast" role="status"></div>
 
-<script>window.APP_VER='20261203203302';</script>
+<script>window.APP_VER='20261203204332';</script>
 <script src="perf.js?v=2"></script>
 <script src="roster.js?v=85"></script>
 <script src="removed.js?v=1"></script>
-<script src="app.js?v=146"></script>
+<script src="app.js?v=147"></script>
 <script src="bgm.js?v=8"></script>
 <script src="atr.js?v=1"></script>
 <script src="gakuya.js?v=4"></script>
@@ -301,6 +301,6 @@
 <script src="request.js?v=7"></script>
 <script src="news.js?v=46"></script>
 <script src="maker-note.js?v=6"></script>
-<script src="update.js?v=20261203203302"></script>
+<script src="update.js?v=20261203204332"></script>
 </body>
 </html>

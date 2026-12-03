@@ -549,7 +549,9 @@ function collection(){const q=$('#search').value.toLowerCase().trim(),t=$('#filt
     $('#count').textContent=shown.toLocaleString()+'名 ／ '+gcount+'グループ';$('#grid').innerHTML=html||'<p class="empty">該当するグループはありません。</p>';bind($('#grid'));return}
   page=Math.max(0,Math.min(page,Math.ceil(list.length/pageSize())-1));$('#count').textContent=list.length.toLocaleString()+'名';$('#grid').classList.toggle('search-single',!!q&&list.length===1);
   $('#grid').innerHTML=list.slice(page*pageSize(),(page+1)*pageSize()).map(a=>card(a)).join('')||'<p class="empty">該当するカードはありません。</p>';bind($('#grid'));
-  $('#pagenum').textContent=`${page+1} / ${Math.max(1,Math.ceil(list.length/pageSize()))}`;$('#prev').disabled=page===0;$('#next').disabled=(page+1)*pageSize()>=list.length}
+  {const tot=Math.max(1,Math.ceil(list.length/pageSize()));$('#pagenum').innerHTML=`<b>${page+1}</b> / ${tot}<i aria-hidden="true">▾</i>`;
+   const sel=$('#pg-select');if(sel){if(+sel.dataset.n!==tot){sel.innerHTML=Array.from({length:tot},(_,i)=>`<option value="${i}">${i+1}ページ目 / ${tot}</option>`).join('');sel.dataset.n=tot}sel.value=String(page)}
+   $('#prev').disabled=$('#pg-first').disabled=page===0;$('#next').disabled=$('#pg-last').disabled=(page+1)*pageSize()>=list.length}}
 function update(){const list=artists(),owned=list.filter(a=>owns(key(a))),u=owned.length;
   $('#total').textContent=state.total.toLocaleString();$('#unique').innerHTML=`${u}<small> / ${list.length.toLocaleString()}</small>`;
   const best=u?tier(Math.max(...owned.map(a=>a.followers))):null;$('#best').textContent=best?best.id:'—';$('#best').style.color=best?best.color:'';
@@ -595,7 +597,10 @@ $('#charge').addEventListener('click',e=>{if(e.target.closest('#skip-charge'))re
 $('#again').onclick=()=>{const n=current.length;$('#results').close();draw(n)};
 $('#sound').onclick=()=>{state.sound=!state.sound;save();update();SFX.toggle(state.sound)};
 $('#search').oninput=()=>{ownedOnly=false;$('#all').classList.add('selected');$('#owned').classList.remove('selected');page=0;collection()};
-$('#filter').onchange=()=>{page=0;collection()};$('#prev').onclick=()=>{page--;collection();$('#grid').scrollIntoView({block:'start',behavior:'smooth'})};$('#next').onclick=()=>{page++;collection();$('#grid').scrollIntoView({block:'start',behavior:'smooth'})};
+$('#filter').onchange=()=>{page=0;collection()};const goPage=p=>{page=Math.max(0,p);collection();$('#grid').scrollIntoView({block:'start',behavior:'smooth'})};
+$('#prev').onclick=()=>goPage(page-1);$('#next').onclick=()=>goPage(page+1);
+$('#pg-first').onclick=()=>{SFX.tap();goPage(0)};$('#pg-last').onclick=()=>{SFX.tap();goPage(Math.max(0,(+$('#pg-select').dataset.n||1)-1))};
+$('#pg-select').onchange=e=>{SFX.tap();goPage(+e.target.value||0)};
 $('#all').onclick=()=>{ownedOnly=false;page=0;$('#all').classList.add('selected');$('#owned').classList.remove('selected');collection()};$('#owned').onclick=()=>{ownedOnly=true;page=0;$('#owned').classList.add('selected');$('#all').classList.remove('selected');collection()};
 $('#rates-open').onclick=()=>{const list=artists(),P=packNow(),pr=packRates(P,poolOf(P,list));$('#rates-pack').textContent=P.name+'パックの提供割合';$('#rates-feat').innerHTML=P.feat.map(f=>`<li>${esc(f)}</li>`).join('');const pu=pickupArtist();let puLine='';if(pu){const t=tier(pu.followers),cand=list.filter(a=>tier(a.followers).id===t.id).length,base=pr[t.id]/100,chance=base*(PICK_RATE+(1-PICK_RATE)/cand)*100,normal=base/cand*100;puLine=`<p class="pu-rate">ピックアップ中：${esc(pu.name)}（${t.id}）　1枚あたり約${chance.toFixed(2)}%（通常は約${normal.toFixed(3)}%）。${t.id}が出たとき50%でこの人になります。パックの特徴（未入手確定など）でこの人が対象外のときは、通常の抽選です。</p>`}$('#rates-body').innerHTML=puLine+`<table><thead><tr><th>レア度</th><th>Xフォロワー数</th><th>確率</th></tr></thead><tbody>${TIERS.map((t,i)=>`<tr><td style="color:${t.color}">${t.id}</td><td>${i===0?'0〜999人':i===TIERS.length-1?'100万人以上':t.min.toLocaleString()+'〜'+(TIERS[i+1].min-1).toLocaleString()+'人'}</td><td>${pr[t.id].toFixed(1)}%</td></tr>`).join('')}</tbody></table>`;$('#rates').showModal()};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy-profile]');if(!b)return;const handle=b.dataset.copyProfile;if(!/^[A-Za-z0-9_]{1,15}$/.test(handle))return;const link='https://x.com/'+handle;try{await navigator.clipboard.writeText(link);toast('XのURLをコピーしました')}catch{toast('コピーできません。表示されているURLを長押ししてコピーしてください。')}});

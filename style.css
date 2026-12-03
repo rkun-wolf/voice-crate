@@ -2982,3 +2982,14 @@ html.lite #gcx.el .e-hex line{filter:none}
 .shelf-acts .btn{flex:1}.shelf-acts #act-shelf-rm{flex:0 0 34%}
 .shelf-acts .btn:disabled{opacity:.45}
 .shelf-note{flex-basis:100%;margin:0;text-align:center;font-size:11px;color:var(--dim)}.shelf-note b{color:var(--text)}
+
+/* 図鑑のページ送り: 最初・最後と、ページを選んで飛ぶ */
+.pagination{gap:6px!important;flex-wrap:nowrap}
+.pagination .btn{padding:10px 12px!important;white-space:nowrap}
+.pagination .pg-edge{padding:10px 11px!important;font-size:15px!important;line-height:1}
+.pg-pick{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:86px;height:40px;padding:0 10px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0d;cursor:pointer}
+.pg-pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#pagenum{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--dim);white-space:nowrap;pointer-events:none}
+#pagenum b{color:var(--text);font-size:15px}#pagenum i{font-style:normal;font-size:10px;margin-left:2px;opacity:.8}
+.pg-pick:focus-within{border-color:#f2c86f99}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
