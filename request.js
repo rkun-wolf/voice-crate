@@ -9,6 +9,7 @@ const REQUEST_FORM={
 
 (function(){
   const KEY='voice-crate-req';
+  const DAY_MAX=10;
   const box=document.getElementById('req');
   if(!box)return;
   const $=s=>box.querySelector(s);
@@ -76,15 +77,15 @@ const REQUEST_FORM={
       window.open('https://x.com/intent/post?text='+encodeURIComponent(t),'_blank','noopener');
       return;
     }
-    st.day=st.day===today()?st.day:today();
-    st.n=st.day===today()?(st.n||0):0;
+    const nToday=st.sent.filter(x=>x.at&&new Date(x.at).toLocaleDateString('sv-SE')===today()).length;
+    if(nToday>=DAY_MAX){say(`リクエストは1日${DAY_MAX}件までです。また明日どうぞ`,'warn');snd('tap');return}
     btn.disabled=true;btn.classList.add('busy');say('送信中…');
     const body=new URLSearchParams();
     body.append(REQUEST_FORM.idEntry,'@'+id.toLowerCase());
     if(REQUEST_FORM.nameEntry)body.append(REQUEST_FORM.nameEntry,name||'未記入');
     try{
       await fetch(REQUEST_FORM.action,{method:'POST',mode:'no-cors',body});
-      st.sent.push({id,name,at:Date.now()});st.n=(st.n||0)+1;st.day=today();save();
+      st.sent.push({id,name,at:Date.now()});save();
       idIn.value='';nameIn.value='';
       snd('stamp');burst();
       say(`@${id} さんをリクエストしました。集計して追加の参考にします`,'ok');
