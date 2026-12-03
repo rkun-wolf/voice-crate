@@ -2964,7 +2964,7 @@ html.lite #gcx.el .e-hex line{filter:none}
 .mn-sign{text-align:right;font-weight:700;color:#fff6e4;margin-bottom:0!important}
 .mn-foot{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14;display:grid;gap:10px}
 .mn-bar{height:2px;width:140px;margin:0 auto;border-radius:2px;background:#ffffff1a;overflow:hidden}
-.mn-bar i{display:block;height:100%;background:linear-gradient(90deg,#b897ff,#e8c98a);transform-origin:left;animation:mnBar 10s linear both}
+.mn-bar i{display:block;height:100%;background:linear-gradient(90deg,#b897ff,#e8c98a);transform-origin:left;animation:mnBar 3s linear both}
 @keyframes mnBar{from{transform:scaleX(0)}}
 .maker-note.ready .mn-bar{opacity:0;transition:opacity .4s}
 .mn-wait{margin:-2px 0 0;text-align:center;font-size:11px;color:#9c93ad}

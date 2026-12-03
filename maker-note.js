@@ -1,4 +1,4 @@
-/* 製作者からのお知らせ: 全員に1回だけ強制表示(初めて開く人も)。10秒たつまで閉じられない。X共有つき
+/* 製作者からのお知らせ: 全員に1回だけ強制表示(初めて開く人も)。3秒たつまで閉じられない。X共有つき
    同じ文章をホーム画面下の「ご利用の前に」のいちばん上にも、タップで開ける形で載せる */
 (function(){
 const KEY='vc-maker-note-2';// 文章を直したら番号を上げると、全員にもう一度出る
@@ -81,12 +81,12 @@ function show(){
     <p class="mn-eyebrow">MESSAGE FROM THE MAKER</p>
     <h2 id="mn-title">製作者からのお知らせ</h2>
     <div class="mn-body">${BODY}</div>
-    <div class="mn-foot"><div class="mn-bar" aria-hidden="true"><i></i></div><p class="mn-wait">10秒たつと閉じられます</p>
+    <div class="mn-foot"><div class="mn-bar" aria-hidden="true"><i></i></div><p class="mn-wait">3秒たつと閉じられます</p>
       <button class="mn-x" type="button">𝕏 この想いを共有する</button>
       <button class="mn-ok" type="button" disabled>閉じる</button></div></div>`;
   document.body.appendChild(d);
   const ok=d.querySelector('.mn-ok');
-  setTimeout(()=>{ok.disabled=false;d.classList.add('ready');d.querySelector('.mn-wait').textContent='お読みいただき、ありがとうございました'},10000);
+  setTimeout(()=>{ok.disabled=false;d.classList.add('ready');d.querySelector('.mn-wait').textContent='お読みいただき、ありがとうございました'},3000);
   ok.onclick=()=>{if(ok.disabled)return;set();d.classList.add('out');setTimeout(()=>{try{d.close()}catch(e){}d.remove()},300);try{SFX.tap()}catch(e){}};
   d.querySelector('.mn-x').onclick=share;setTimeout(()=>{try{prep()}catch(e){}},600);
   d.addEventListener('cancel',e=>e.preventDefault());
