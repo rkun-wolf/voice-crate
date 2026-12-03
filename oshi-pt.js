@@ -74,7 +74,7 @@ function useRow(){const b=$1('#ptinfo-body');if(!b||b.querySelector('.pu-row'))r
   row.innerHTML=`<h4 class="sx-h">ポイントの使い道</h4><div class="pu-grid">
     <button class="pu" data-pu="nom" type="button"><i class="pu-ic pu-nom" aria-hidden="true">指名</i><b>推しの指名パック</b><small>1日何回でも。2回目から値上がり</small></button>
     <button class="pu" data-pu="kk" type="button"><i class="pu-ic pu-kk" aria-hidden="true">✦</i><b>カード加工</b><small>1枚ずつ全10段階</small></button>
-    <button class="pu" data-pu="ch" type="button"><i class="pu-ic pu-ch" aria-hidden="true">♥</i><b>推し応援</b><small>応援の記録と称号</small></button></div>`;
+    <button class="pu" data-pu="ch" type="button"><i class="pu-ic pu-ch" aria-hidden="true">♥</i><b>推し応援</b><small>応援の記録と称号</small></button></div><p class="pu-note">※推し応援は、このサイトの中だけで楽しむ応援です。歌い手様ご本人とは一切関係なく、ポイントや応援の記録がご本人に届くことはありません。</p>`;
   const pn=b.querySelector('.pt-now');if(pn)pn.after(row);else b.prepend(row);
   row.querySelectorAll('[data-pu]').forEach(x=>x.onclick=()=>{snd('tap');$1('#ptinfo').close();
     if(x.dataset.pu==='nom'){show('gacha');setTimeout(()=>document.getElementById('nom-open')?.click(),120);return}
@@ -98,7 +98,7 @@ function notice(){
       <li><i class="pu-ic pu-kk" aria-hidden="true">✦</i><div><b>カード加工</b><span>カード1枚ごとに、ツヤ・ラメ・オーロラなど全10段階の加工を重ねられます</span></div></li>
       <li><i class="pu-ic pu-ch" aria-hidden="true">♥</i><div><b>推し応援</b><span>推しにポイントを贈って、あなたとの応援の記録と称号を育てます</span></div></li>
     </ul>
-    <p class="in-note">カード加工と推し応援は、図鑑でカードを開くと使えます。応援はこの端末の中だけの記録で、歌い手様への送金や順位付けではありません。</p>
+    <p class="in-note">カード加工と推し応援は、図鑑でカードを開くと使えます。</p><p class="in-note pu-note">※推し応援は、このサイトの中だけで楽しむ応援です。歌い手様ご本人とは一切関係なく、ポイントや応援の記録がご本人に届くことはありません。</p>
     <button class="in-ok" type="button">確認しました</button></div>`;
   document.body.appendChild(d);
   const close=()=>{nset();d.classList.add('out');setTimeout(()=>{try{d.close()}catch(e){}d.remove()},260);snd('tap')};
