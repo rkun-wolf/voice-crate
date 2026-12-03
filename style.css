@@ -1847,7 +1847,10 @@ footer .takedown{margin:12px 0 0;font-size:10.5px;color:var(--mute);letter-spaci
 #gcx .gx-confetti i{position:absolute;left:50%;top:38%;width:var(--s);height:calc(var(--s)*.45);background:var(--c);border-radius:2px;opacity:0}
 #gcx.burst .gx-confetti i{animation:gxConf 2.6s cubic-bezier(.15,.7,.3,1) var(--d) forwards}
 @keyframes gxConf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(calc(var(--x)*190px),calc(var(--y)*420px + 380px)) rotate(var(--rot))}}
-#gcx .gx-skip{position:absolute;top:14px;right:16px;font-size:11px;letter-spacing:.2em;color:#ffffff66}
+#gcx .gx-skip{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:9999;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px 0 14px;border-radius:99px;border:1px solid #ffffff33;background:#0b0912a6;color:#ffffffd9;font:700 11.5px/1 "Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;letter-spacing:.12em;pointer-events:auto!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s,transform .15s;cursor:pointer}
+#gcx .gx-skip i{font-style:normal;font-size:15px;margin-top:-1px;opacity:.8}
+#gcx .gx-skip:active{transform:scale(.94)}
+#gcx .gx-skip.gone{opacity:0;pointer-events:none!important}
 
 /* ===== 案A ステージ開演 ===== */
 #gcx.A{background:radial-gradient(120% 70% at 50% 110%,#120a1e,#030207 60%)}
@@ -1939,7 +1942,7 @@ footer .takedown{margin:12px 0 0;font-size:10.5px;color:var(--mute);letter-spaci
 .gcomp.gx>*:not(#gcx){display:none!important}
 .gcomp.gx #gcx{position:absolute}
 #gcx .gx-foot button{cursor:pointer}
-#gcx .gx-skip{pointer-events:none}
+
 /* 10連: どのスマホでも 5枚・5枚 の2段に統一 */
 #result-grid.ten{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px 6px!important;width:100%;max-width:min(440px,100cqw,calc(100cqh * 1.6))!important;margin:auto;align-content:center}
 #result-grid.ten>.card,#result-grid.ten>.card:nth-child(1),#result-grid.ten>.card:nth-child(8){grid-column:auto!important;width:auto}
