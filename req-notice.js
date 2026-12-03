@@ -1,6 +1,6 @@
 /* 追加リクエストの仕様変更のお知らせ: 全員に1回だけ表示する(「確認しました」を押すと二度と出ない) */
 (function(){
-const KEY='vc-req-notice-1';
+const KEY='vc-req-notice-2';
 const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return '1'}},set=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 function show(){
   if(get())return;
@@ -14,6 +14,8 @@ function show(){
       <li><b>リクエストが10件以上</b>集まった歌い手さんを追加します</li>
       <li>同じ歌い手さんへのリクエストは<b>1日1回</b>送れます（お一人でも、最短10日で10件までリクエストできます）</li>
       <li>歌い手さんご本人からの自薦は、引き続き作者のX（@rkun_wolf）への<b>DM</b>で受け付けています</li>
+      <li>リクエストがなくても、掲載条件を満たしている歌い手さんは、順次追加する場合があります。あらかじめご了承ください</li>
+      <li>ご本人からの自薦でも、追加の条件を満たしていない場合は、追加を見送ることがあります</li>
     </ul>
     <p class="in-note">今後ともよろしくお願いします。この内容はお知らせと、ホーム画面の「推しが、まだいない？」の下でも確認できます。</p>
     <button class="in-ok" type="button">確認しました</button></div>`;

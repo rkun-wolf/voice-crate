@@ -2766,3 +2766,5 @@ html.lite #gcx.sj .s-smoke,html.lite #gcx.sj .s-grain{display:none}
 .icon-notice .rn-list li:last-child{border-bottom:0}
 .icon-notice .rn-list li::before{content:'';position:absolute;left:0;top:1.05em;width:5px;height:5px;border-radius:50%;background:#e8c98a}
 .icon-notice .rn-list b{color:#f3e2bd}
+.icon-notice .in-card{max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-height:700px){.icon-notice .rn-list li{padding:4px 0 4px 14px;font-size:13px;line-height:1.55}.icon-notice .in-lead,.icon-notice .in-note{font-size:12px}}
