@@ -2952,7 +2952,9 @@ html.lite #gcx.el .e-hex line{filter:none}
 .mn-body{font-size:13.5px;line-height:1.95;color:#ded7e8}
 .mn-body p{margin:0 0 13px}
 .mn-em{display:inline;font-weight:700;color:#fff3c4;background:linear-gradient(transparent 62%,#f2c86f2e 62%)}
-.mn-me{color:#f2c86f;font-weight:800;text-decoration:underline;text-decoration-color:#f2c86f77;text-underline-offset:3px}
+.mn-me{font-weight:900;text-decoration:none;background:linear-gradient(100deg,#fff3c4,#f2c86f 45%,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 6px #f2c86f55);-webkit-tap-highlight-color:transparent;outline:none}
+.mn-me:focus{outline:none}.mn-me:focus-visible{outline:none;filter:drop-shadow(0 0 8px #f2c86faa)}
+.maker-note .mn-card:focus{outline:none}
 .mn-wish{list-style:none;margin:0 0 13px;padding:12px 14px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff14}
 .mn-wish li{position:relative;padding-left:16px;color:#f3eee4}.mn-wish li+li{margin-top:4px}
 .mn-wish li::before{content:'♪';position:absolute;left:0;color:#f2c86f;font-size:11px;top:.15em}

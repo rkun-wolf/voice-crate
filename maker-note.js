@@ -72,7 +72,7 @@ function show(){
   if(get())return;
   if(document.getElementById('intro')||document.querySelector('dialog[open]')||document.querySelector('#gcx')){setTimeout(show,250);return}
   const d=document.createElement('dialog');d.className='maker-note';d.setAttribute('aria-labelledby','mn-title');
-  d.innerHTML=`<div class="mn-card"><span class="mn-glow" aria-hidden="true"></span>
+  d.innerHTML=`<div class="mn-card" tabindex="-1"><span class="mn-glow" aria-hidden="true"></span>
     <p class="mn-eyebrow">MESSAGE FROM THE MAKER</p>
     <h2 id="mn-title">製作者からのお知らせ</h2>
     <div class="mn-body">${BODY}</div>
@@ -85,7 +85,7 @@ function show(){
   ok.onclick=()=>{if(ok.disabled)return;set();d.classList.add('out');setTimeout(()=>{try{d.close()}catch(e){}d.remove()},300);try{SFX.tap()}catch(e){}};
   d.querySelector('.mn-x').onclick=share;
   d.addEventListener('cancel',e=>e.preventDefault());
-  d.showModal();d.querySelector('.mn-card').scrollTop=0;
+  d.showModal();const cd=d.querySelector('.mn-card');try{cd.focus({preventScroll:true})}catch(e){cd.focus()}cd.scrollTop=0;requestAnimationFrame(()=>cd.scrollTop=0);
   setTimeout(()=>{try{prep()}catch(e){}},1500);
 }
 // ほかのお知らせより先に出す(「ご利用の前に」を閉じたらすぐ)
