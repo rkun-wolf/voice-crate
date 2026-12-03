@@ -909,7 +909,7 @@ td:first-child{font-family:var(--en);font-weight:700}
 .house-lights i:nth-child(1){background:radial-gradient(50% 55% at 50% 0,#7fd3ea,transparent 100%)}
 .house-lights i:nth-child(2){background:radial-gradient(50% 55% at 50% 0,#b897ff,transparent 100%)}
 .house-lights i:nth-child(3){background:radial-gradient(50% 55% at 50% 0,#ff9fd8,transparent 100%)}
-#shelf-grid .card::after{animation:none;background-position:120% 0}
+.shelf-scroller .shelf-grid .card::after{animation:none;background-position:120% 0}
 .case-halo{filter:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--t) 38%,transparent),transparent)}
 /* 上に画面が重なっている間は、後ろの画面の動きを止める */
 body:has(dialog[open]) main *,main:has(#charge:not([hidden])) *:not(#charge):not(#charge *){animation-play-state:paused!important}
@@ -2993,3 +2993,18 @@ html.lite #gcx.el .e-hex line{filter:none}
 #pagenum b{color:var(--text);font-size:15px}#pagenum i{font-style:normal;font-size:10px;margin-left:2px;opacity:.8}
 .pg-pick:focus-within{border-color:#f2c86f99}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 推しの棚: 3つの棚 */
+.shelf-tabs{display:flex;justify-content:center;gap:8px;margin:4px 0 12px}
+.st-b{display:inline-flex;align-items:baseline;gap:6px;padding:8px 16px;border-radius:99px;border:1px solid #ffffff26;background:#ffffff0a;color:var(--muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.st-b small{font-size:10.5px;font-weight:600;opacity:.75}
+.st-b.on{color:#2a1a04;background:linear-gradient(120deg,#fff1c2,#f2c86f);border-color:transparent;box-shadow:0 4px 14px #f2c86f33}
+.shelf-scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -2px;padding:2px}
+.shelf-scroller::-webkit-scrollbar{display:none}
+.shelf-page{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:0 2px;box-sizing:border-box}
+.shelf-swipe{margin:10px 0 0;text-align:center;font-size:11px;letter-spacing:.12em;color:var(--dim)}
+/* 詳細画面: 飾る棚を選ぶ */
+.shelf-pick{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp-b{padding:7px 0;border-radius:10px;border:1px solid #ffffff22;background:#ffffff08;color:var(--muted);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.sp-b small{margin-left:4px;font-size:10px;font-weight:600;opacity:.75}
+.sp-b.on{color:#2a1a04;background:linear-gradient(120deg,#fff1c2,#f2c86f);border-color:transparent}
