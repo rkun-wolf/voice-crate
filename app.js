@@ -221,7 +221,7 @@ function normalize(s){
   if(!Number.isSafeInteger(s.points)||s.points<0)s.points=0;
   s.pickup=null;
   if(!s.pickup||typeof s.pickup!=='object'||typeof s.pickup.h!=='string'||!/^[a-z0-9_]{1,15}$/.test(s.pickup.h)||!Number.isSafeInteger(s.pickup.left)||s.pickup.left<=0)s.pickup=null;
-  if(!Array.isArray(s.shelf))s.shelf=[];s.shelf=[...new Set(s.shelf.filter(h=>typeof h==='string'&&/^[a-z0-9_]{1,15}$/.test(h)))].slice(0,SHELF_MAX);
+  if(!Array.isArray(s.shelf))s.shelf=[];{const cnt={};s.shelf=s.shelf.filter(h=>{if(typeof h!=='string'||!/^[a-z0-9_]{1,15}$/.test(h))return false;cnt[h]=(cnt[h]||0)+1;return cnt[h]<=Math.max(1,(s.owned&&s.owned[h])||0)}).slice(0,SHELF_MAX)}
   {const hs=new Set(BASE.map(b=>b.handle.toLowerCase()));if(!Array.isArray(s.otaku))s.otaku=Object.keys(s.owned||{}).filter(h=>(s.owned[h]||0)>=3);s.otaku=s.otaku.filter(h=>BASE.some(b=>b.handle.toLowerCase()===h));if(!Array.isArray(s.fav))s.fav=[];s.fav=s.fav.filter(h=>BASE.some(b=>b.handle.toLowerCase()===h));if(!Array.isArray(s.groupsDone))s.groupsDone=completeGroups(s.owned||{});s.groupsDone=s.groupsDone.filter(g=>BASE.some(b=>b.group===g));s.shelf=s.shelf.filter(h=>hs.has(h));s.recent=s.recent.filter(h=>hs.has(h));if(s.pickup&&!hs.has(s.pickup.h))s.pickup=null}
   if(!Array.isArray(s.frames))s.frames=[];s.frames=s.frames.filter(x=>FRAMES.some(f=>f.id&&f.id===x));
   if(!s.cardFrame||typeof s.cardFrame!=='object')s.cardFrame={};for(const h in s.cardFrame)if(!s.frames.includes(s.cardFrame[h]))delete s.cardFrame[h];
@@ -381,8 +381,13 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1
 const isFav=k=>state.fav.includes(k);
 const otakuLv=a=>{const k=key(a),n=state.owned[k]||0;return n?Math.max(0,bond(n,k).lv-1):0};
 const favBtn=(k,name)=>{const on=isFav(k);return `<button class="fav-star${on?' on':''}" data-fav="${esc(k)}" aria-pressed="${on}" aria-label="${esc(name)}を${on?'お気に入りから外す':'お気に入りに登録'}">${STAR}</button>`};
-const oshiBtn=(k,mini)=>{const on=state.shelf.includes(k);return `<button class="oshi-btn${on?' on':''}" data-oshi="${esc(k)}" aria-pressed="${on}" aria-label="${on?'推しの棚から外す':'推しの棚に飾る'}"><span aria-hidden="true">${on?(mini?'外す':'飾り中'):'棚に飾る'}</span></button>`};
-function toggleOshi(k){const i=state.shelf.indexOf(k);if(i>=0){state.shelf.splice(i,1);SFX.tap();toast('推しの棚から外しました')}else{if(state.shelf.length>=SHELF_MAX){toast(`推しの棚は${SHELF_MAX}枚までです。どれかを外してください`);return}state.shelf.push(k);SFX.unlock();toast('推しの棚に飾りました')}save();update()}
+/* 推しの棚: 同じ推しは持っている枚数まで何枚でも飾れる(棚は全SHELF_MAX枠) */
+const shelfN=k=>state.shelf.reduce((n,x)=>n+(x===k),0),shelfOwn=k=>(state.owned&&state.owned[k])||0;
+const shelfCanAdd=k=>state.shelf.length<SHELF_MAX&&shelfN(k)<shelfOwn(k);
+const oshiBtn=(k,mini)=>{const n=shelfN(k),on=n>0,more=shelfCanAdd(k);return `<button class="oshi-btn${on?' on':''}" data-oshi="${esc(k)}" aria-pressed="${on}" aria-label="${on?(more?`推しの棚にもう1枚飾る(今${n}枚)`:'推しの棚から1枚外す'):'推しの棚に飾る'}"><span aria-hidden="true">${on?(n>1?`飾り中×${n}`:'飾り中')+(more?' ＋':''):'棚に飾る'}</span></button>`};
+function addOshi(k){if(shelfN(k)>=shelfOwn(k)){toast(`持っている${shelfOwn(k)}枚すべて飾っています`);return false}if(state.shelf.length>=SHELF_MAX){toast(`推しの棚は${SHELF_MAX}枠までです。どれかを外してください`);return false}state.shelf.push(k);SFX.unlock();const n=shelfN(k);toast(n>1?`推しの棚に飾りました(この推しは${n}枚目)`:'推しの棚に飾りました');save();update();return true}
+function removeOshi(k){const i=state.shelf.lastIndexOf(k);if(i<0)return false;state.shelf.splice(i,1);SFX.tap();const n=shelfN(k);toast(n?`1枚外しました(残り${n}枚)`:'推しの棚から外しました');save();update();return true}
+function toggleOshi(k){if(shelfCanAdd(k))return addOshi(k);if(shelfN(k)>0&&shelfN(k)>=shelfOwn(k))return removeOshi(k);addOshi(k)}
 function bind(root){root.querySelectorAll('[data-handle]').forEach(b=>b.onclick=()=>{SFX.tap();owns(b.dataset.handle)?viewer(b.dataset.handle):detail(b.dataset.handle)});root.querySelectorAll('[data-oshi]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleOshi(b.dataset.oshi)});root.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav,b)})}
 function detail(k){const a=artists().find(a=>key(a)===k);if(!a)return;const n=owns(k),t=tier(a.followers);
   if(!n){$('#detail-body').innerHTML=`<div class="locked-detail" style="--t:${t.color}"><div class="locked-symbol">?</div><b class="rk big">${t.id}</b><h3>${esc(a.name)}</h3><p>まだ出会っていない歌い手です。</p><p class="dim">フォロワー数：?　プロフィール：? ? ?</p><button class="btn btn-main" id="locked-draw">ガチャで出会う</button></div>`;$('#locked-draw').onclick=()=>{$('#detail').close();show('gacha')};$('#detail-body').insertAdjacentHTML('beforeend',detailActions(a,false));bindActions(a);$('#detail').showModal();return}
@@ -397,9 +402,10 @@ function detailActions(a,owned){const k=key(a),t=tier(a.followers),cost=PICK_COS
   const n=owns(k),ot=isOtaku(k);
   const otakuBox=owned&&n>=OTAKU_N?`<div class="otaku-box${ot?' on':''}"><div class="ob-head"><b>${ot?bond(n,k).en:'オタクになれます'}</b><span>${ot?(n>=TO_N?`あなたはこのカードの${bond(n,k).label}です${bondNext(bond(n,k).lv)?`。次の「${bondNext(bond(n,k).lv).jp}」まであと${bondNext(bond(n,k).lv).n-n}枚`:''}<button class="kosan-share" data-kosan-share="${esc(k)}">${bond(n,k).label}記念をポスト</button>`:`あと${TO_N-n}枚で古参<button class="kosan-share" data-otaku-share="${esc(k)}">オタク記念をポスト</button>`):`${n}枚集めたので、このカードのオタクになれます`}</span></div><button class="btn ${ot?'btn-ghost':'btn-otaku'}" id="act-otaku">${ot?'オタクをやめる':(n>=TO_N?`オタクになる（すぐ${BONDS[bondLvOf(n,true)].jp}）`:'オタクになる')}</button></div>`:'';
   const dress=owned?frameBox(k):'';
-  return `${otakuBox}${dress}${owned&&typeof ptBoxes==='function'?ptBoxes(k):''}<div class="detail-actions">${owned?`<button class="btn ${onShelf?'btn-ghost':'btn-main'}" id="act-shelf">${onShelf?'推しの棚から外す':'推しの棚に飾る'}</button>`:''}</div>`}
+  return `${otakuBox}${dress}${owned&&typeof ptBoxes==='function'?ptBoxes(k):''}<div class="detail-actions">${owned?shelfBtns(k):''}</div>`}
+function shelfBtns(k){const n=shelfN(k),own=shelfOwn(k),more=shelfCanAdd(k);return `<div class="shelf-acts" id="shelf-acts"><button class="btn ${more?'btn-main':'btn-ghost'}" id="act-shelf" ${more?'':'disabled'}>${n?'推しの棚にもう1枚飾る':'推しの棚に飾る'}</button>${n?'<button class="btn btn-ghost" id="act-shelf-rm">1枚外す</button>':''}<p class="shelf-note">飾っている枚数 <b>${n}</b> / 持っている枚数 ${own}　・　棚 ${state.shelf.length} / ${SHELF_MAX}枠</p></div>`}
 function bindActions(a){const k=key(a);bindFrame(a);try{bindPt(a)}catch(e){}const ob=$('#act-otaku');if(ob)ob.onclick=()=>toggleOtaku(a);
-  const sb=$('#act-shelf');if(sb)sb.onclick=()=>{const on=state.shelf.includes(k);toggleOshi(k);const now=state.shelf.includes(k);if(on!==now){sb.textContent=now?'推しの棚から外す':'推しの棚に飾る';sb.className='btn '+(now?'btn-ghost':'btn-main')}}}
+  const bindShelf=()=>{const box=$('#shelf-acts');if(!box)return;$('#act-shelf').onclick=()=>{addOshi(k);box.outerHTML=shelfBtns(k);bindShelf()};const rm=$('#act-shelf-rm');if(rm)rm.onclick=()=>{removeOshi(k);box.outerHTML=shelfBtns(k);bindShelf()}};bindShelf()}
 /* ---------------- 抽選と開封演出 ---------------- */
 if(state.draws==null){state.draws=state.total||0;}
 /* 10連の解放と料金: 1回引くを10回で解放 / 毎日1回目は無料・2回目から少しポイント */
@@ -627,7 +633,7 @@ const SHARE_URL='https://rkun-wolf.github.io/voice-crate/';
 const SHARE_TAGS=['歌い手ガチャ','VOICECRATE'];
 const tagOf=n=>{const t=String(n).split(/[／/（(@＠【\[|｜]/)[0].replace(/[\s　・。！!？?♪☆★]/g,'');return /^[\p{L}\p{N}_ー々〆ヶ]+$/u.test(t)&&t.length<=20?t:''};
 function shareText(kind,list){if(EXTRA_KINDS.includes(kind)){const tg=[...SHARE_TAGS];if((kind==='ur'||kind==='creator')&&list[0]){const nt=tagOf(list[0].name);if(nt&&!tg.includes(nt))tg.push(nt)}return extraText(kind,list)+'\n'+tg.map(x=>'#'+x).join(' ')+'\n'+SHARE_URL}const b=list.reduce((m,a)=>a.followers>m.followers?a:m,list[0]),t=tier(b.followers).id;
-  let s;if(kind==='shelf')s=`わたしの推しの棚。\n${list.map(a=>a.name).slice(0,4).join('、')}${list.length>4?` ほか${list.length-4}人`:''}`;else if(kind==='group')s=`VOICE CRATEで${list[0].group}が全員そろった。\n${list.length}人コンプリート。`;else if(EXTRA_KINDS.includes(kind)){s=extraText(kind,list)}else if(kind==='otaku'){s=`${b.name}のオタクになりました。\n${owns(key(b))}枚集めた推しカード。`}else if(kind==='kosan'){s=`${b.name}の${bond(owns(key(b)),key(b)).label}になりました。\n${owns(key(b))}枚集めた、わたしの推しカード。`}else if(kind==='card'){const n=owns(key(b)),bd=bond(n,key(b));s=`推しカードを自慢させて。\n【${t}】${b.name}${bd.lv>=2?`（${bd.label} ×${n}）`:''}`}
+  let s;if(kind==='shelf'){const nm=[...new Set(list.map(a=>a.name))];s=`わたしの推しの棚。\n${nm.slice(0,4).join('、')}${nm.length>4?` ほか${nm.length-4}人`:''}`}else if(kind==='group')s=`VOICE CRATEで${list[0].group}が全員そろった。\n${list.length}人コンプリート。`;else if(EXTRA_KINDS.includes(kind)){s=extraText(kind,list)}else if(kind==='otaku'){s=`${b.name}のオタクになりました。\n${owns(key(b))}枚集めた推しカード。`}else if(kind==='kosan'){s=`${b.name}の${bond(owns(key(b)),key(b)).label}になりました。\n${owns(key(b))}枚集めた、わたしの推しカード。`}else if(kind==='card'){const n=owns(key(b)),bd=bond(n,key(b));s=`推しカードを自慢させて。\n【${t}】${b.name}${bd.lv>=2?`（${bd.label} ×${n}）`:''}`}
   else if(list.length===1)s=`VOICE CRATEを1回引いたら【${t}】${b.name}さんに出会った。`;
   else{const nw=list.filter(a=>a._new).length;s=`VOICE CRATEで10連。\nNEW ${nw}枚、最高は【${t}】${b.name}さん。`}
   const tags=[...SHARE_TAGS];const nt=kind==='shelf'?'推しの棚':tagOf(kind==='group'?list[0].group:b.name);tags.push(nt&&!tags.includes(nt)?nt:'歌い手');

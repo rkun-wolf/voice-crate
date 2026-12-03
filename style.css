@@ -2976,3 +2976,9 @@ html.lite #gcx.el .e-hex line{filter:none}
 .notice .mn-home-dt{color:#f2c86f}
 .mn-more .mn-body{margin-top:10px;font-size:12.5px}
 .mn-share-mini{margin-top:4px;padding:8px 14px;border-radius:99px;border:1px solid #ffffff33;background:#ffffff0d;color:var(--text);font:inherit;font-size:12px;font-weight:700}
+
+/* 推しの棚: 詳細画面の飾る・外す */
+.detail-actions .shelf-acts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+.shelf-acts .btn{flex:1}.shelf-acts #act-shelf-rm{flex:0 0 34%}
+.shelf-acts .btn:disabled{opacity:.45}
+.shelf-note{flex-basis:100%;margin:0;text-align:center;font-size:11px;color:var(--dim)}.shelf-note b{color:var(--text)}
