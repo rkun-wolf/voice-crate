@@ -1,11 +1,14 @@
-/* 推しの指名パック: 出会った推しから1人を選び、1枚確定で迎える。10,000pt・1日1回 */
+/* 推しの指名パック: 出会った推しから1人を選び、1枚確定で迎える。1日何回でも。1回目10,000pt、2回目から倍々に値上がり(5回目以降は160,000pt)、日付が変わると戻る */
 (function(){
-const COST=10000;
+const BASE_COST=10000,COST_CAP=160000;
+const nToday=()=>state.nomDay===today()?(state.nomN||1):0;
+const costNow=()=>Math.min(COST_CAP,BASE_COST*2**nToday());
 const btn=document.getElementById('nom-open');
 if(!btn)return;
 const $$=s=>document.querySelector(s);
 const snd=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
-const usedToday=()=>state.nomDay===today();
+function paintBtn(){const s=btn.querySelector('.nom-t small');if(s){const n=nToday();s.textContent=n?`出会った推しを1枚確定 ・ 今日${n+1}回目 ${costNow().toLocaleString()}pt`:'出会った推しを1枚確定 ・ 10,000pt〜 ・ 何回でも'}}
+paintBtn();
 let sel=null,q='';
 
 // ダイアログ
@@ -21,11 +24,11 @@ dlg.innerHTML=`<div class="nom-in">
 document.body.appendChild(dlg);
 
 function stat(){
-  const pt=state.points||0,ok=pt>=COST,used=usedToday();
-  $$('#nom-stat').innerHTML=`<span>今のポイント <b class="${ok?'':'short'}">${pt.toLocaleString()}</b>pt</span><span>必要 <b>${COST.toLocaleString()}</b>pt</span><span class="${used?'used':'ok'}">${used?'今日はもう指名しました':'今日の指名 残り1回'}</span>`;
+  const COST=costNow(),pt=state.points||0,ok=pt>=COST,n=nToday();
+  $$('#nom-stat').innerHTML=`<span>今のポイント <b class="${ok?'':'short'}">${pt.toLocaleString()}</b>pt</span><span>必要 <b>${COST.toLocaleString()}</b>pt</span><span class="ok">今日${n+1}回目${n?'（2回目から値上がり）':''}</span>`+(COST<COST_CAP?`<span class="nom-nx">次は ${Math.min(COST_CAP,COST*2).toLocaleString()}pt ・ 日付が変わると10,000ptに戻ります</span>`:`<span class="nom-nx">今日はこれ以上は上がりません ・ 日付が変わると10,000ptに戻ります</span>`);
   const go=$$('#nom-go');
-  go.disabled=!sel||!ok||used;
-  go.textContent=used?'また明日':!ok?`あと${(COST-pt).toLocaleString()}pt`:'指名する';
+  go.disabled=!sel||!ok;
+  go.textContent=!ok?`あと${(COST-pt).toLocaleString()}pt`:'指名する';
 }
 function list(){
   const all=artists().filter(a=>owns(key(a)));
@@ -43,17 +46,18 @@ function render(){
 }
 function open(){if(typeof charging!=='undefined'&&charging)return;sel=null;q='';$$('#nom-q').value='';$$('#nom-pick').textContent='推しを選んでください';stat();render();if(!dlg.open)dlg.showModal();snd('tap')}
 btn.onclick=open;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintBtn()});
 $$('#nom-close').onclick=()=>{dlg.close();snd('close')};
 dlg.addEventListener('click',e=>{if(e.target===dlg){dlg.close();snd('close')}});
 $$('#nom-q').addEventListener('input',e=>{q=e.target.value.trim();render()});
 $$('#nom-go').onclick=()=>{
   if(!sel)return;
-  if(usedToday()){toast('指名パックは1日1回です。また明日どうぞ');return}
+  const COST=costNow();
   if((state.points||0)<COST){toast(`ポイントが足りません（${(state.points||0).toLocaleString()} / ${COST.toLocaleString()}pt）`);return}
   const a=artists().find(x=>key(x)===sel);if(!a)return;
-  state.points-=COST;state.nomDay=today();state.nomCount=(state.nomCount||0)+1;save();
+  state.points-=COST;state.nomN=nToday()+1;state.nomDay=today();state.nomCount=(state.nomCount||0)+1;save();
   const pe=document.getElementById('points');if(pe)pe.textContent=state.points.toLocaleString();
-  dlg.close();cinema(a);
+  dlg.close();paintBtn();cinema(a);
 };
 
 // 指名状の演出 → 1枚確定で引く
