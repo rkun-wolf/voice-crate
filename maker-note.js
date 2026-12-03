@@ -50,19 +50,33 @@ async function makeImage(){const W=1080,H=1350,cv=document.createElement('canvas
   c.fillStyle='#f2c86f';c.font='900 34px '+EN;c.letterSpacing='8px';c.fillText('VOICE CRATE',W/2,H-112);c.letterSpacing='0px';
   c.fillStyle='#9c93ad';c.font='500 24px '+JP;c.fillText('歌い手ガチャ',W/2,H-74);
   return cv}
-const TEXT=`歌い手ガチャ『VOICE CRATE』製作者からのお知らせ\n歌い手様と、歌が好きな方の一期一会の出会いがありますように。\n#歌い手ガチャ #VOICECRATE\nhttps://rkun-wolf.github.io/voice-crate/`;
+/* Xのリンクカード用の横長画像(1200x630)。message.jpg として置いている */
+async function makeCard(){const W=1200,H=630,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  try{await Promise.all(['900 40px Unbounded','700 40px "Zen Kaku Gothic New"','500 40px "Zen Kaku Gothic New"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const JP='"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif',EN='Unbounded,'+JP;
+  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1530');g.addColorStop(1,'#0a0810');c.fillStyle=g;c.fillRect(0,0,W,H);
+  g=c.createRadialGradient(W/2,40,10,W/2,40,620);g.addColorStop(0,'#f2c86f30');g.addColorStop(1,'#f2c86f00');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='#f2c86f66';c.lineWidth=2;c.strokeRect(28,28,W-56,H-56);c.strokeStyle='#f2c86f22';c.strokeRect(40,40,W-80,H-80);
+  c.textAlign='center';c.fillStyle='#f2c86f';c.font='700 20px '+EN;c.letterSpacing='10px';c.fillText('MESSAGE FROM THE MAKER',W/2,98);c.letterSpacing='0px';
+  c.fillStyle='#fff6e4';c.font='900 52px '+JP;c.fillText('製作者からのお知らせ',W/2,168);
+  const box=(x,lines)=>{const y=206,w=520,h=176;c.fillStyle='#ffffff0d';c.strokeStyle='#f2c86f55';c.lineWidth=2;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,22):c.rect(x,y,w,h);c.fill();c.stroke();
+    c.fillStyle='#fff3c4';c.font='700 30px '+JP;lines.forEach((l,i)=>c.fillText(l,x+w/2,y+62+i*44))};
+  box(66,['「たくさんいる歌い手様が、','歌の好きな多くの方の','目に留まるきっかけになれば」']);
+  box(614,['「リスナーの皆さまが、','今の推し様を布教するツールの','ひとつとして使ってくだされば」']);
+  c.fillStyle='#e9e3f2';c.font='500 27px '+JP;c.fillText('一期一会の素敵な出会いがありますように。',W/2,446);
+  g=c.createLinearGradient(W/2-180,0,W/2+180,0);g.addColorStop(0,'#f2c86f00');g.addColorStop(.5,'#f2c86f');g.addColorStop(1,'#f2c86f00');c.fillStyle=g;c.fillRect(W/2-180,478,360,2);
+  c.fillStyle='#fff6e4';c.font='700 28px '+JP;c.fillText('あーるくん。  @rkun_wolf',W/2,526);
+  c.fillStyle='#f2c86f';c.font='900 26px '+EN;c.letterSpacing='7px';c.fillText('VOICE CRATE',W/2-44,572);c.letterSpacing='0px';
+  c.fillStyle='#9c93ad';c.font='500 20px '+JP;c.textAlign='left';c.fillText('歌い手ガチャ',W/2+92,571);
+  return cv}
+window.__mnCard=makeCard;
+const MSG_URL='https://rkun-wolf.github.io/voice-crate/message/';
+const TEXT=`歌い手ガチャ『VOICE CRATE』製作者からのお知らせ\n歌い手様と、歌が好きな方の一期一会の出会いがありますように。\n#歌い手ガチャ #VOICECRATE\n${MSG_URL}`;
 let file=null;
 function prep(){if(file)return Promise.resolve(file);return makeImage().then(cv=>new Promise(ok=>cv.toBlob(b=>{if(b)file=new File([b],'voice-crate-message.jpg',{type:'image/jpeg'});ok(file)},'image/jpeg',.9)))}
-async function share(){try{SFX.tap()}catch(e){}
-  try{const f=await prep();if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:TEXT});return}}catch(e){if(e&&e.name==='AbortError')return}
-  // 画像ごと共有できない端末: 共有画面(画像の保存＋ポスト)を出す
-  const box=document.getElementById('sharebox');
-  if(box){const img=document.getElementById('share-img'),st=document.getElementById('share-status');
-    document.getElementById('share-text').textContent=TEXT;document.getElementById('share-x').href='https://x.com/intent/post?text='+encodeURIComponent(TEXT);
-    img.removeAttribute('src');st.textContent='画像を作っています…';if(!box.open)box.showModal();
-    try{const cv=await makeImage();img.src=cv.toDataURL('image/jpeg',.9);st.innerHTML='<b>1.</b> 画像を長押しして保存　<b>2.</b>「ポストする」を押し、保存した画像を添付'}catch(e){st.textContent='画像を作れませんでした。文章だけでポストできます。'}
-    const sb=document.getElementById('share-native');if(sb)sb.hidden=true;return}
-  window.open('https://x.com/intent/post?text='+encodeURIComponent(TEXT),'_blank','noopener')}
+function share(){try{SFX.tap()}catch(e){}
+  const u='https://x.com/intent/post?text='+encodeURIComponent(TEXT);
+  const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=u}
 window.makerShare=share;
 
 /* 強制表示 */
@@ -86,7 +100,6 @@ function show(){
   d.querySelector('.mn-x').onclick=share;
   d.addEventListener('cancel',e=>e.preventDefault());
   d.showModal();const cd=d.querySelector('.mn-card');try{cd.focus({preventScroll:true})}catch(e){cd.focus()}cd.scrollTop=0;requestAnimationFrame(()=>cd.scrollTop=0);
-  setTimeout(()=>{try{prep()}catch(e){}},1500);
 }
 // ほかのお知らせより先に出す(「ご利用の前に」を閉じたらすぐ)
 if(document.readyState==='complete')setTimeout(show,300);else window.addEventListener('load',()=>setTimeout(show,300));
