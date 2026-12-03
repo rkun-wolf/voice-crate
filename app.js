@@ -4,7 +4,7 @@
 const REMOVED_SET=new Set((typeof REMOVED!=='undefined'?REMOVED:[]).map(h=>String(h).toLowerCase()));
 const BASE=ROSTER.filter(r=>!REMOVED_SET.has(r.h.toLowerCase())).map(r=>({name:r.n,handle:r.h,followers:r.f,source:r.s,asof:r.d,note:r.t===undefined?undefined:NOTES[r.t],event:r.e,featured:!!r.p||undefined,bio:r.b||undefined,group:r.g||undefined,avatarUrl:r.u||undefined}));
 const AVATARS=Object.fromEntries(ROSTER.filter(r=>Number.isInteger(r.a)).map(r=>[r.h.toLowerCase(),r.a]));
-const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=62',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=51';
+const HI_N=225;const atlasUrl=i=>'t/'+Math.floor(i/25)+'.webp?v=63',hiUrl=i=>'hi/'+Math.floor(i/25)+'.webp?v=51';
 function hiUp(root){if(!root||window.__lite)return;root.querySelectorAll('.spr[data-a]').forEach(el=>{const i=+el.dataset.a,u=hiUrl(i);if(el.dataset.hi||i>=HI_N)return;el.dataset.hi='1';const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize='500% 500%';el.style.backgroundPosition=`${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`};im.src=u})}
 const sprStyle=i=>`background-image:url(${atlasUrl(i)});background-size:500% 500%;background-position:${(i%5)*25}% ${Math.floor((i%25)/5)*25}%`;
 const BIOS={};
