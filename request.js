@@ -9,7 +9,6 @@ const REQUEST_FORM={
 
 (function(){
   const KEY='voice-crate-req';
-  const DAY_MAX=10;
   const box=document.getElementById('req');
   if(!box)return;
   const $=s=>box.querySelector(s);
@@ -79,7 +78,6 @@ const REQUEST_FORM={
     }
     st.day=st.day===today()?st.day:today();
     st.n=st.day===today()?(st.n||0):0;
-    if(st.n>=DAY_MAX){say(`リクエストは1日${DAY_MAX}件までです。また明日どうぞ`,'warn');snd('tap');return}
     btn.disabled=true;btn.classList.add('busy');say('送信中…');
     const body=new URLSearchParams();
     body.append(REQUEST_FORM.idEntry,'@'+id.toLowerCase());
