@@ -1,5 +1,8 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-03g',date:'2026.12.03',title:'歌い手様を追加',
+   feats:[],
+   adds:['GOD_PATH_MASTER','humming27311977','aise_xx_n','ornkms','cyoregiii','keke__kn']},
   {id:'2026-12-03f',date:'2026.12.03',title:'歌い手様を追加＋EL6専用演出',
    feats:[
     ['EL6専用のコンプ演出',''],
