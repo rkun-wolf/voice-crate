@@ -1,5 +1,8 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-04a',date:'2026.12.04',at:'2026-12-04T09:11',title:'歌い手様を12名追加',
+   feats:[],
+   adds:["aki_spn46", "livjnq", "miomiopyo", "NeON_lll", "rinnosukeapple", "o_pen_style", "Goma_song319", "gurai220", "Kitami_Coolguy", "shirakawa0127", "mecha_rori", "coro_nn_nu"]},
   {id:'2026-12-03k',date:'2026.12.03',title:'推しの棚が3つに',
    feats:[['推しの棚を3つに','棚は3つ(各12枚)になりました。推しの棚の画面で横にスワイプするか、上の「棚1・棚2・棚3」で切り替えられます。図鑑のカード詳細では、飾る棚を選べます'],['図鑑のページ移動','ページ送りに「最初へ」「最後へ」と、ページ番号を選んで飛べる操作を追加しました']],
    adds:[]},
