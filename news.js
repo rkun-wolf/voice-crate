@@ -1,5 +1,8 @@
 /* アップデート情報: 更新のたびに NEWS の先頭に1件足す(id は重ならない文字列) */
 const NEWS=[
+  {id:'2026-12-05b',date:'2026.12.05',at:'2026-12-05T20:25',title:'歌い手様を1名追加',
+   feats:[],
+   adds:["soulispon"]},
   {id:'2026-12-05a',date:'2026.12.05',at:'2026-12-05T12:00',title:'歌い手様を11名追加',
    feats:[],
    adds:["x_exe_10", "Yukinodayo____", "mugei_v", "Figaro_qpt", "aiao_es", "FlagBreaker", "sleepingseep328", "Lepu_chi", "vector_KOTA", "Ly1z_chan", "amaneshion_uta"]},
